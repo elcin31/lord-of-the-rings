@@ -1,15 +1,30 @@
 {
   "format_version": "1.19.30",
+  "me3a:bench": {
+    "sound": "wood"
+  },
   "me3a:tea_table": {
     "sound": "wood"
   },
   "me3a:star_tile": {
     "sound": "wood"
   },
+  "me3a:arch_n": {
+    "sound": "wood"
+  },
   "me3a:planter": {
     "sound": "wood"
   },
   "me3a:umbrella": {
+    "sound": "wood"
+  },
+  "me3a:folio": {
+    "sound": "wood"
+  },
+  "me3a:arch_w": {
+    "sound": "wood"
+  },
+  "me3a:arch_se": {
     "sound": "wood"
   },
   "me3a:hearth": {
@@ -24,10 +39,22 @@
   "me3a:herbs": {
     "sound": "wood"
   },
+  "me3a:arch_nw": {
+    "sound": "wood"
+  },
   "me3a:millstone": {
     "sound": "wood"
   },
+  "me3a:arch_sw": {
+    "sound": "wood"
+  },
   "me3a:runner": {
+    "sound": "wood"
+  },
+  "me3a:arch_ne": {
+    "sound": "wood"
+  },
+  "me3a:arch_e": {
     "sound": "wood"
   },
   "me3a:pie_table": {

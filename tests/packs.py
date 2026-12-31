@@ -1,0 +1,126 @@
+"""Integrity, scoped schema and cross-pack validation on the distributed files."""
+import hashlib,io,json,re,uuid,zipfile
+from pathlib import Path
+from PIL import Image
+import numpy as np
+root=Path('dist')
+for row in (root/'SHA256SUMS').read_text().splitlines():
+    digest,file=row.split()
+    assert hashlib.sha256((root/file).read_bytes()).hexdigest()==digest,file
+def archive(p):
+    with zipfile.ZipFile(p) as z:
+        names=z.namelist()
+        assert z.testzip()==None and len(names)==len(set(names))
+        assert not any(n.startswith('/') or '..' in n.split('/') for n in names)
+        return {k:z.read(k) for k in names}
+world=archive(next(root.glob('*.mcworld')))
+addon=archive(next(root.glob('*.mcaddon')))
+skin=archive(next(root.glob('*.mcpack')))
+ids=set()
+def check(pack):
+    for k,data in pack.items():
+        if k.endswith('.json'):json.loads(data)
+        if k.endswith('.png'):
+            img=Image.open(io.BytesIO(data))
+            assert img.format=='PNG' and img.width in (32,64,256) and img.height in (32,64,256)
+            img.verify()
+    m=json.loads(pack['manifest.json'])
+    for obj in [m['header'],*m['modules']]:
+        uid=uuid.UUID(obj['uuid'])
+        assert uid not in ids and obj['version']==[0,1,0]
+        ids.add(uid)
+    assert m['format_version']==(1 if pack is skin else 2)
+    if pack is not skin:assert m['header']['min_engine_version']==[1,26,70]
+    return m
+bp,rp=[archive(io.BytesIO(addon[k+'_pack.mcpack'])) for k in ('behavior','resource')]
+bm,rm,sm=map(check,[bp,rp,skin])
+for key,pack,manifest in [('behavior',bp,bm),('resource',rp,rm)]:
+    folder=key+'_packs/ME3A/'
+    assert {k[len(folder):]:d for k,d in world.items() if k.startswith(folder)}==pack
+    assert json.loads(world['world_'+key+'_packs.json'])==[dict(pack_id=manifest['header']['uuid'],version=[0,1,0])]
+assert bm['dependencies']==[dict(uuid=rm['header']['uuid'],version=rm['header']['version']),
+                           dict(module_name='@minecraft/server',version='2.12.0'),dict(module_name='@minecraft/server-ui',version='2.4.0')]
+assert bm['modules'][1]['entry'] in bp and 'scripts/route.js' in bp
+def strings(pack):
+    langs=[]
+    for locale in ('ru_RU','en_US'):
+        lines=pack['texts/'+locale+'.lang'].decode().splitlines()
+        lang=dict(line.split('=',1) for line in lines)
+        assert len(lang)==len(lines) and all(lang.values())
+        langs.append(lang)
+    assert langs[0].keys()==langs[1].keys()
+    return langs[0]
+loc=strings(rp)
+assert loc==strings(bp)
+skloc=strings(skin)
+skins=json.loads(skin['skins.json'])
+for s in skins['skins']:
+    assert s['geometry']=='geometry.humanoid.custom' and s['type']=='free'
+    assert 'skin.ME3A.'+s['localization_name'] in skloc
+    im=np.asarray(Image.open(io.BytesIO(skin[s['texture']])))
+    assert im.shape==(64,64,4)
+    for x,y,w,h in [(0,8,32,8),(8,0,16,8),(16,20,24,12),(20,16,16,4),(40,20,16,12),(0,20,16,12),(16,52,16,12),(32,52,16,12),
+                    (44,16,8,4),(4,16,8,4),(20,48,8,4),(36,48,8,4)]:
+        assert (im[y:y+h,x:x+w,3]==255).all()
+    assert (im[:,:,3]==0).any()
+geo={}
+for k,data in rp.items():
+    if not k.endswith('.geo.json'):continue
+    for g in json.loads(data)['minecraft:geometry']:
+        desc=g['description'];width=desc['texture_width'];height=desc['texture_height']
+        assert desc['identifier'] not in geo
+        geo[desc['identifier']]=g
+        for bone in g['bones']:
+            for c in bone['cubes']:
+                a,b,d=c['size']
+                assert min(a,b,d)>0
+                if isinstance(c['uv'],list):
+                    u,v=c['uv'];assert u+2*(a+d)<=width and v+b+d<=height
+                else:
+                    for side in c['uv'].values():
+                        u,v=side['uv'];du,dv=side['uv_size']
+                        assert 0<=u<=u+du<=width and 0<=v<=v+dv<=height
+tex={}
+for atlas in ['terrain','item']:
+    reg=json.loads(rp['textures/'+atlas+'_texture.json'])['texture_data']
+    for k,v in reg.items():
+        assert v['textures']+'.png' in rp;tex[k]=v
+anims=json.loads(rp['animations/town.animation.json'])['animations']
+ctrls=json.loads(rp['animation_controllers/town.json'])['animation_controllers']
+renders=json.loads(rp['render_controllers/town.json'])['render_controllers']
+entries=set()
+for k,data in bp.items():
+    if not k.startswith(('blocks/','items/','entities/')):continue
+    kind={'blocks':'block','items':'item','entities':'entity'}[k.split('/')[0]]
+    definition=json.loads(data)['minecraft:'+kind]
+    name=definition['description']['identifier'];key=name.split(':')[1];c=definition['components']
+    assert name.startswith('me3a:') and name not in entries
+    entries.add(name)
+    if kind=='block':
+        assert 'tile.'+name+'.name' in loc and name in json.loads(rp['blocks.json'])
+        assert c['minecraft:material_instances']['*']['texture'] in tex
+        assert c['minecraft:geometry'] in {*geo,'minecraft:geometry.full_block'}
+    elif kind=='item':
+        assert c['minecraft:display_name']['value'] in loc and c['minecraft:icon'] in tex
+    else:
+        assert 'entity.'+name+'.name' in loc and 'item.spawn_egg.entity.'+name+'.name' in loc
+        desc=json.loads(rp['entity/'+key+'.entity.json'])['minecraft:client_entity']['description']
+        assert desc['identifier']==name
+        model=geo[desc['geometry']['default']]
+        im=Image.open(io.BytesIO(rp[desc['textures']['default']+'.png']))
+        assert im.size==tuple(model['description']['texture_'+k] for k in ('width','height'))
+        assert set(desc['render_controllers'])<=renders.keys()
+        assert set(desc['animations'].values())<={*anims,*ctrls}
+        for a in anims.values():assert a['bones'].keys()<={b['name'] for b in model['bones']}
+        assert set(desc['scripts']['animate'])<=desc['animations'].keys()
+        for ctrl in ctrls.values():
+            assert ctrl['initial_state'] in ctrl['states']
+            for st in ctrl['states'].values():
+                assert set(st['animations'])<=desc['animations'].keys()
+                assert all(t.keys()<=ctrl['states'].keys() for t in st['transitions'])
+for name in np.load('build/decoded.npz')['names']:
+    if name.startswith('me3a:'):assert name in entries
+for obj in json.load(open('docs/WORLD_ATLAS.json'))['residents']:
+    assert obj['kind'].startswith('minecraft:') or obj['kind'] in entries
+print('CRC, SHA256, UUIDs, embedded packs, manifests, registries, skins, UV bounds, localization: OK')
+print('files',len(world),len(bp),len(rp),len(skin),'definitions',len(entries),'models',len(geo),'labels',len(loc))

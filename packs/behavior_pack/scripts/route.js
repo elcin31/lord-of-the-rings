@@ -73,6 +73,33 @@ export const residents = [
     "name": "Ясен · Ash"
   },
   {
+    "kind": "me3a:pony",
+    "pos": [
+      8,
+      65,
+      2
+    ],
+    "name": "Корица · Cinnamon"
+  },
+  {
+    "kind": "me3a:hare",
+    "pos": [
+      -21,
+      65,
+      24
+    ],
+    "name": "Лист · Leaf"
+  },
+  {
+    "kind": "me3a:goose",
+    "pos": [
+      91,
+      65,
+      7
+    ],
+    "name": "Иней · Frost"
+  },
+  {
     "kind": "minecraft:sheep",
     "pos": [
       44,

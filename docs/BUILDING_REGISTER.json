@@ -193,6 +193,156 @@
             65,
             18,
             "minecraft:bookshelf"
+          ],
+          [
+            -5,
+            65,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -5,
+            66,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -5,
+            67,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -5,
+            65,
+            24,
+            "me3a:bench"
+          ],
+          [
+            -6,
+            65,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -6,
+            66,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -6,
+            67,
+            18,
+            "me3a:folio"
+          ],
+          [
+            -6,
+            65,
+            24,
+            "me3a:bench"
+          ],
+          [
+            -7,
+            65,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -7,
+            66,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -7,
+            67,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -7,
+            65,
+            24,
+            "me3a:bench"
+          ],
+          [
+            -8,
+            65,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -8,
+            66,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -8,
+            67,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -8,
+            65,
+            24,
+            "me3a:herbs"
+          ],
+          [
+            -9,
+            65,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -9,
+            66,
+            18,
+            "minecraft:bookshelf"
+          ],
+          [
+            -9,
+            67,
+            18,
+            "me3a:folio"
+          ],
+          [
+            -9,
+            65,
+            24,
+            "me3a:bench"
+          ],
+          [
+            -10,
+            65,
+            24,
+            "me3a:bench"
+          ],
+          [
+            -11,
+            65,
+            24,
+            "me3a:bench"
+          ],
+          [
+            -12,
+            65,
+            24,
+            "me3a:herbs"
+          ],
+          [
+            -9,
+            65,
+            20,
+            "me3a:ottoman"
+          ],
+          [
+            -9,
+            65,
+            22,
+            "me3a:ottoman"
           ]
         ],
         "lights": [
@@ -315,6 +465,102 @@
             66,
             18,
             "minecraft:cake"
+          ],
+          [
+            5,
+            65,
+            24,
+            "minecraft:barrel"
+          ],
+          [
+            5,
+            66,
+            24,
+            "me3a:folio"
+          ],
+          [
+            6,
+            65,
+            24,
+            "minecraft:barrel"
+          ],
+          [
+            6,
+            66,
+            24,
+            "me3a:herbs"
+          ],
+          [
+            7,
+            65,
+            24,
+            "minecraft:barrel"
+          ],
+          [
+            7,
+            66,
+            24,
+            "me3a:pottery"
+          ],
+          [
+            8,
+            65,
+            24,
+            "minecraft:barrel"
+          ],
+          [
+            8,
+            66,
+            24,
+            "me3a:folio"
+          ],
+          [
+            9,
+            65,
+            24,
+            "minecraft:barrel"
+          ],
+          [
+            9,
+            66,
+            24,
+            "me3a:herbs"
+          ],
+          [
+            10,
+            65,
+            24,
+            "minecraft:barrel"
+          ],
+          [
+            10,
+            66,
+            24,
+            "me3a:pottery"
+          ],
+          [
+            11,
+            65,
+            24,
+            "minecraft:barrel"
+          ],
+          [
+            11,
+            66,
+            24,
+            "me3a:folio"
+          ],
+          [
+            12,
+            65,
+            24,
+            "minecraft:barrel"
+          ],
+          [
+            12,
+            66,
+            24,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -419,6 +665,108 @@
             66,
             30,
             "me3a:herbs"
+          ],
+          [
+            -5,
+            65,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -5,
+            66,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -6,
+            65,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -6,
+            66,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -7,
+            65,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -7,
+            66,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -9,
+            65,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -9,
+            66,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -10,
+            65,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -10,
+            66,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -11,
+            65,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -11,
+            66,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -12,
+            65,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -12,
+            66,
+            26,
+            "minecraft:bookshelf"
+          ],
+          [
+            -9,
+            65,
+            29,
+            "me3a:ottoman"
+          ],
+          [
+            -9,
+            65,
+            31,
+            "me3a:ottoman"
+          ],
+          [
+            -8,
+            65,
+            30,
+            "me3a:tea_table"
           ]
         ],
         "lights": [
@@ -511,6 +859,174 @@
             66,
             26,
             "me3a:pottery"
+          ],
+          [
+            5,
+            65,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            5,
+            66,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            5,
+            67,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            6,
+            65,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            6,
+            66,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            6,
+            67,
+            35,
+            "me3a:folio"
+          ],
+          [
+            7,
+            65,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            7,
+            66,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            7,
+            67,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            8,
+            65,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            8,
+            66,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            8,
+            67,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            9,
+            65,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            9,
+            66,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            9,
+            67,
+            35,
+            "me3a:folio"
+          ],
+          [
+            10,
+            65,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            10,
+            66,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            10,
+            67,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            11,
+            65,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            11,
+            66,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            11,
+            67,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            12,
+            65,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            12,
+            66,
+            35,
+            "minecraft:bookshelf"
+          ],
+          [
+            12,
+            67,
+            35,
+            "me3a:folio"
+          ],
+          [
+            9,
+            65,
+            29,
+            "me3a:ottoman"
+          ],
+          [
+            9,
+            65,
+            31,
+            "me3a:ottoman"
+          ],
+          [
+            13,
+            65,
+            29,
+            "minecraft:crafting_table"
+          ],
+          [
+            13,
+            66,
+            29,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -596,13 +1112,13 @@
           [
             -40,
             65,
-            23,
+            24,
             "me3a:ottoman"
           ],
           [
             -38,
             65,
-            23,
+            24,
             "me3a:ottoman"
           ]
         ],
@@ -738,6 +1254,78 @@
             66,
             17,
             "minecraft:cake"
+          ],
+          [
+            -43,
+            65,
+            22,
+            "minecraft:barrel"
+          ],
+          [
+            -43,
+            66,
+            22,
+            "me3a:folio"
+          ],
+          [
+            -44,
+            65,
+            22,
+            "minecraft:barrel"
+          ],
+          [
+            -44,
+            66,
+            22,
+            "me3a:herbs"
+          ],
+          [
+            -45,
+            65,
+            22,
+            "minecraft:barrel"
+          ],
+          [
+            -45,
+            66,
+            22,
+            "me3a:pottery"
+          ],
+          [
+            -46,
+            65,
+            22,
+            "minecraft:barrel"
+          ],
+          [
+            -46,
+            66,
+            22,
+            "me3a:folio"
+          ],
+          [
+            -47,
+            65,
+            22,
+            "minecraft:barrel"
+          ],
+          [
+            -47,
+            66,
+            22,
+            "me3a:herbs"
+          ],
+          [
+            -48,
+            65,
+            22,
+            "minecraft:barrel"
+          ],
+          [
+            -48,
+            66,
+            22,
+            "me3a:pottery"
           ]
         ],
         "lights": [
@@ -763,12 +1351,12 @@
           17,
           -29,
           68,
-          22
+          23
         ],
         "target": [
           -36,
           65,
-          19
+          20
         ],
         "furniture": [
           [
@@ -786,37 +1374,37 @@
           [
             -29,
             65,
-            22,
+            23,
             "minecraft:bookshelf"
           ],
           [
             -29,
             66,
-            22,
+            23,
             "me3a:pottery"
           ],
           [
             -36,
             65,
-            22,
-            "me3a:herbs"
+            23,
+            "me3a:pottery"
           ],
           [
             -33,
             65,
-            18,
+            19,
+            "me3a:ottoman"
+          ],
+          [
+            -33,
+            65,
+            21,
             "me3a:ottoman"
           ],
           [
             -33,
             65,
             20,
-            "me3a:ottoman"
-          ],
-          [
-            -33,
-            65,
-            19,
             "me3a:tea_table"
           ],
           [
@@ -836,13 +1424,115 @@
             65,
             17,
             "minecraft:bookshelf"
+          ],
+          [
+            -35,
+            65,
+            17,
+            "minecraft:bookshelf"
+          ],
+          [
+            -35,
+            66,
+            17,
+            "minecraft:bookshelf"
+          ],
+          [
+            -35,
+            67,
+            17,
+            "minecraft:bookshelf"
+          ],
+          [
+            -35,
+            65,
+            23,
+            "me3a:herbs"
+          ],
+          [
+            -34,
+            65,
+            17,
+            "minecraft:bookshelf"
+          ],
+          [
+            -34,
+            66,
+            17,
+            "minecraft:bookshelf"
+          ],
+          [
+            -34,
+            67,
+            17,
+            "minecraft:bookshelf"
+          ],
+          [
+            -34,
+            65,
+            23,
+            "me3a:bench"
+          ],
+          [
+            -33,
+            65,
+            17,
+            "minecraft:bookshelf"
+          ],
+          [
+            -33,
+            66,
+            17,
+            "minecraft:bookshelf"
+          ],
+          [
+            -33,
+            67,
+            17,
+            "me3a:folio"
+          ],
+          [
+            -33,
+            65,
+            23,
+            "me3a:bench"
+          ],
+          [
+            -32,
+            65,
+            23,
+            "me3a:bench"
+          ],
+          [
+            -31,
+            65,
+            23,
+            "me3a:herbs"
+          ],
+          [
+            -30,
+            65,
+            23,
+            "me3a:bench"
+          ],
+          [
+            -32,
+            65,
+            19,
+            "me3a:ottoman"
+          ],
+          [
+            -32,
+            65,
+            21,
+            "me3a:ottoman"
           ]
         ],
         "lights": [
           [
             -33,
             68,
-            19,
+            20,
             "minecraft:lantern"
           ],
           [
@@ -854,7 +1544,7 @@
           [
             -29,
             65,
-            19,
+            20,
             "me3a:hearth"
           ]
         ]
@@ -934,6 +1624,90 @@
             66,
             24,
             "me3a:pottery"
+          ],
+          [
+            -43,
+            65,
+            30,
+            "minecraft:barrel"
+          ],
+          [
+            -43,
+            66,
+            30,
+            "me3a:folio"
+          ],
+          [
+            -44,
+            65,
+            30,
+            "minecraft:barrel"
+          ],
+          [
+            -44,
+            66,
+            30,
+            "me3a:herbs"
+          ],
+          [
+            -45,
+            65,
+            30,
+            "minecraft:barrel"
+          ],
+          [
+            -45,
+            66,
+            30,
+            "me3a:pottery"
+          ],
+          [
+            -46,
+            65,
+            30,
+            "minecraft:barrel"
+          ],
+          [
+            -46,
+            66,
+            30,
+            "me3a:folio"
+          ],
+          [
+            -47,
+            65,
+            30,
+            "minecraft:barrel"
+          ],
+          [
+            -47,
+            66,
+            30,
+            "me3a:herbs"
+          ],
+          [
+            -48,
+            65,
+            30,
+            "minecraft:barrel"
+          ],
+          [
+            -48,
+            66,
+            30,
+            "me3a:pottery"
+          ],
+          [
+            -49,
+            65,
+            26,
+            "minecraft:crafting_table"
+          ],
+          [
+            -49,
+            66,
+            26,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -956,7 +1730,7 @@
         "bounds": [
           -36,
           65,
-          24,
+          25,
           -29,
           68,
           30
@@ -970,14 +1744,14 @@
           [
             -29,
             65,
-            24,
+            25,
             "minecraft:bookshelf"
           ],
           [
             -36,
             65,
-            24,
-            "me3a:herbs"
+            25,
+            "me3a:pottery"
           ],
           [
             -29,
@@ -1012,7 +1786,7 @@
           [
             -33,
             65,
-            24,
+            25,
             "me3a:ottoman"
           ],
           [
@@ -1026,6 +1800,84 @@
             66,
             27,
             "me3a:herbs"
+          ],
+          [
+            -35,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -35,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -34,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -34,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -32,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -32,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -31,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -31,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -30,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -30,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -32,
+            65,
+            26,
+            "me3a:ottoman"
+          ],
+          [
+            -32,
+            65,
+            28,
+            "me3a:ottoman"
+          ],
+          [
+            -33,
+            65,
+            27,
+            "me3a:tea_table"
           ]
         ],
         "lights": [
@@ -1038,7 +1890,7 @@
           [
             -29,
             66,
-            24,
+            25,
             "minecraft:lantern"
           ]
         ]
@@ -1235,6 +2087,72 @@
             65,
             13,
             "minecraft:bookshelf"
+          ],
+          [
+            -76,
+            65,
+            13,
+            "minecraft:bookshelf"
+          ],
+          [
+            -76,
+            66,
+            13,
+            "minecraft:bookshelf"
+          ],
+          [
+            -76,
+            67,
+            13,
+            "minecraft:bookshelf"
+          ],
+          [
+            -76,
+            65,
+            18,
+            "me3a:herbs"
+          ],
+          [
+            -77,
+            65,
+            13,
+            "minecraft:bookshelf"
+          ],
+          [
+            -77,
+            66,
+            13,
+            "minecraft:bookshelf"
+          ],
+          [
+            -77,
+            67,
+            13,
+            "minecraft:bookshelf"
+          ],
+          [
+            -77,
+            65,
+            18,
+            "me3a:bench"
+          ],
+          [
+            -78,
+            65,
+            18,
+            "me3a:bench"
+          ],
+          [
+            -79,
+            65,
+            18,
+            "me3a:bench"
+          ],
+          [
+            -80,
+            65,
+            18,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -1357,6 +2275,66 @@
             66,
             13,
             "minecraft:cake"
+          ],
+          [
+            -68,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            -68,
+            66,
+            18,
+            "me3a:herbs"
+          ],
+          [
+            -67,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            -67,
+            66,
+            18,
+            "me3a:pottery"
+          ],
+          [
+            -66,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            -66,
+            66,
+            18,
+            "me3a:folio"
+          ],
+          [
+            -65,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            -65,
+            66,
+            18,
+            "me3a:herbs"
+          ],
+          [
+            -64,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            -64,
+            66,
+            18,
+            "me3a:pottery"
           ]
         ],
         "lights": [
@@ -1535,6 +2513,54 @@
             66,
             22,
             "me3a:herbs"
+          ],
+          [
+            -68,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -68,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -67,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -67,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -65,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -65,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -64,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            -64,
+            66,
+            25,
+            "minecraft:bookshelf"
           ]
         ],
         "lights": [
@@ -1848,6 +2874,66 @@
             66,
             19,
             "minecraft:cake"
+          ],
+          [
+            43,
+            65,
+            14,
+            "minecraft:barrel"
+          ],
+          [
+            43,
+            66,
+            14,
+            "me3a:pottery"
+          ],
+          [
+            44,
+            65,
+            14,
+            "minecraft:barrel"
+          ],
+          [
+            44,
+            66,
+            14,
+            "me3a:folio"
+          ],
+          [
+            45,
+            65,
+            14,
+            "minecraft:barrel"
+          ],
+          [
+            45,
+            66,
+            14,
+            "me3a:herbs"
+          ],
+          [
+            46,
+            65,
+            14,
+            "minecraft:barrel"
+          ],
+          [
+            46,
+            66,
+            14,
+            "me3a:pottery"
+          ],
+          [
+            47,
+            65,
+            14,
+            "minecraft:barrel"
+          ],
+          [
+            47,
+            66,
+            14,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -1940,6 +3026,54 @@
             66,
             24,
             "me3a:herbs"
+          ],
+          [
+            35,
+            65,
+            28,
+            "minecraft:bookshelf"
+          ],
+          [
+            35,
+            66,
+            28,
+            "minecraft:bookshelf"
+          ],
+          [
+            34,
+            65,
+            28,
+            "minecraft:bookshelf"
+          ],
+          [
+            34,
+            66,
+            28,
+            "minecraft:bookshelf"
+          ],
+          [
+            32,
+            65,
+            28,
+            "minecraft:bookshelf"
+          ],
+          [
+            32,
+            66,
+            28,
+            "minecraft:bookshelf"
+          ],
+          [
+            31,
+            65,
+            28,
+            "minecraft:bookshelf"
+          ],
+          [
+            31,
+            66,
+            28,
+            "minecraft:bookshelf"
           ]
         ],
         "lights": [
@@ -2038,6 +3172,72 @@
             65,
             21,
             "minecraft:bookshelf"
+          ],
+          [
+            43,
+            65,
+            21,
+            "minecraft:bookshelf"
+          ],
+          [
+            43,
+            66,
+            21,
+            "minecraft:bookshelf"
+          ],
+          [
+            43,
+            67,
+            21,
+            "minecraft:bookshelf"
+          ],
+          [
+            43,
+            65,
+            28,
+            "me3a:herbs"
+          ],
+          [
+            44,
+            65,
+            21,
+            "minecraft:bookshelf"
+          ],
+          [
+            44,
+            66,
+            21,
+            "minecraft:bookshelf"
+          ],
+          [
+            44,
+            67,
+            21,
+            "minecraft:bookshelf"
+          ],
+          [
+            44,
+            65,
+            28,
+            "me3a:bench"
+          ],
+          [
+            45,
+            65,
+            28,
+            "me3a:bench"
+          ],
+          [
+            46,
+            65,
+            28,
+            "me3a:bench"
+          ],
+          [
+            47,
+            65,
+            28,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -2129,13 +3329,13 @@
           [
             68,
             65,
-            25,
+            26,
             "me3a:ottoman"
           ],
           [
             70,
             65,
-            25,
+            26,
             "me3a:ottoman"
           ]
         ],
@@ -2180,12 +3380,12 @@
           18,
           66,
           68,
-          24
+          23
         ],
         "target": [
           66,
           65,
-          21
+          20
         ],
         "furniture": [
           [
@@ -2203,81 +3403,153 @@
           [
             59,
             65,
-            24,
+            23,
             "minecraft:barrel"
           ],
           [
             59,
             66,
-            24,
+            23,
             "me3a:pottery"
           ],
           [
             66,
             65,
-            24,
-            "me3a:ottoman"
+            23,
+            "minecraft:bookshelf"
           ],
           [
             59,
             65,
-            21,
+            20,
             "minecraft:smoker"
           ],
           [
             59,
             65,
-            20,
+            19,
             "minecraft:barrel"
           ],
           [
             59,
             66,
-            20,
+            19,
             "me3a:herbs"
           ],
           [
             59,
             65,
-            22,
+            21,
             "minecraft:barrel"
           ],
           [
             59,
             66,
-            22,
+            21,
             "me3a:pottery"
           ],
           [
             63,
             65,
-            21,
+            20,
             "me3a:pie_table"
           ],
           [
             64,
             65,
-            22,
+            21,
             "me3a:ottoman"
           ],
           [
             63,
             65,
-            24,
+            23,
             "minecraft:crafting_table"
           ],
           [
             63,
             66,
-            24,
+            23,
             "minecraft:cake"
+          ],
+          [
+            65,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            65,
+            66,
+            18,
+            "me3a:folio"
+          ],
+          [
+            64,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            64,
+            66,
+            18,
+            "me3a:herbs"
+          ],
+          [
+            63,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            63,
+            66,
+            18,
+            "me3a:pottery"
+          ],
+          [
+            62,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            62,
+            66,
+            18,
+            "me3a:folio"
+          ],
+          [
+            61,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            61,
+            66,
+            18,
+            "me3a:herbs"
+          ],
+          [
+            60,
+            65,
+            18,
+            "minecraft:barrel"
+          ],
+          [
+            60,
+            66,
+            18,
+            "me3a:pottery"
           ]
         ],
         "lights": [
           [
             63,
             68,
-            21,
+            20,
             "minecraft:lantern"
           ],
           [
@@ -2296,7 +3568,7 @@
           18,
           79,
           68,
-          24
+          25
         ],
         "target": [
           72,
@@ -2319,20 +3591,20 @@
           [
             79,
             65,
-            24,
+            25,
             "minecraft:bookshelf"
           ],
           [
             79,
             66,
-            24,
+            25,
             "me3a:pottery"
           ],
           [
             72,
             65,
-            24,
-            "me3a:herbs"
+            25,
+            "me3a:pottery"
           ],
           [
             75,
@@ -2355,20 +3627,122 @@
           [
             78,
             65,
-            24,
+            25,
             "minecraft:bookshelf"
           ],
           [
             77,
             65,
-            24,
+            25,
             "minecraft:bookshelf"
           ],
           [
             76,
             65,
-            24,
+            25,
             "minecraft:bookshelf"
+          ],
+          [
+            73,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            73,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            73,
+            67,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            73,
+            65,
+            18,
+            "me3a:herbs"
+          ],
+          [
+            74,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            74,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            74,
+            67,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            74,
+            65,
+            18,
+            "me3a:bench"
+          ],
+          [
+            75,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            75,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            75,
+            67,
+            25,
+            "me3a:folio"
+          ],
+          [
+            75,
+            65,
+            18,
+            "me3a:bench"
+          ],
+          [
+            76,
+            65,
+            18,
+            "me3a:bench"
+          ],
+          [
+            77,
+            65,
+            18,
+            "me3a:herbs"
+          ],
+          [
+            78,
+            65,
+            18,
+            "me3a:bench"
+          ],
+          [
+            76,
+            65,
+            20,
+            "me3a:ottoman"
+          ],
+          [
+            76,
+            65,
+            22,
+            "me3a:ottoman"
           ]
         ],
         "lights": [
@@ -2397,7 +3771,7 @@
         "bounds": [
           59,
           65,
-          26,
+          25,
           66,
           68,
           33
@@ -2411,14 +3785,14 @@
           [
             59,
             65,
-            26,
+            25,
             "minecraft:bookshelf"
           ],
           [
             66,
             65,
-            26,
-            "me3a:ottoman"
+            25,
+            "minecraft:bookshelf"
           ],
           [
             59,
@@ -2467,6 +3841,90 @@
             66,
             33,
             "me3a:pottery"
+          ],
+          [
+            65,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            65,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            64,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            64,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            63,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            63,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            62,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            62,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            61,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            61,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            60,
+            65,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            60,
+            66,
+            25,
+            "minecraft:bookshelf"
+          ],
+          [
+            59,
+            65,
+            28,
+            "minecraft:crafting_table"
+          ],
+          [
+            59,
+            66,
+            28,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -2479,7 +3937,7 @@
           [
             59,
             66,
-            26,
+            25,
             "minecraft:lantern"
           ]
         ]
@@ -2489,7 +3947,7 @@
         "bounds": [
           72,
           65,
-          26,
+          27,
           79,
           68,
           33
@@ -2497,20 +3955,20 @@
         "target": [
           72,
           65,
-          29
+          30
         ],
         "furniture": [
           [
             79,
             65,
-            26,
+            27,
             "minecraft:bookshelf"
           ],
           [
             72,
             65,
-            26,
-            "me3a:herbs"
+            27,
+            "me3a:pottery"
           ],
           [
             79,
@@ -2533,13 +3991,13 @@
           [
             78,
             65,
-            26,
+            27,
             "minecraft:bed"
           ],
           [
             78,
             65,
-            27,
+            28,
             "minecraft:bed"
           ],
           [
@@ -2551,27 +4009,105 @@
           [
             79,
             65,
-            29,
+            30,
             "minecraft:barrel"
           ],
           [
             79,
             66,
-            29,
+            30,
             "me3a:herbs"
+          ],
+          [
+            73,
+            65,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            73,
+            66,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            74,
+            65,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            74,
+            66,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            76,
+            65,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            76,
+            66,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            77,
+            65,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            77,
+            66,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            78,
+            65,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            78,
+            66,
+            33,
+            "minecraft:bookshelf"
+          ],
+          [
+            76,
+            65,
+            29,
+            "me3a:ottoman"
+          ],
+          [
+            76,
+            65,
+            31,
+            "me3a:ottoman"
+          ],
+          [
+            75,
+            65,
+            30,
+            "me3a:tea_table"
           ]
         ],
         "lights": [
           [
             75,
             68,
-            29,
+            30,
             "minecraft:lantern"
           ],
           [
             79,
             66,
-            26,
+            27,
             "minecraft:lantern"
           ]
         ]
@@ -2768,6 +4304,108 @@
             65,
             -21,
             "minecraft:bookshelf"
+          ],
+          [
+            -74,
+            65,
+            -21,
+            "minecraft:bookshelf"
+          ],
+          [
+            -74,
+            66,
+            -21,
+            "minecraft:bookshelf"
+          ],
+          [
+            -74,
+            67,
+            -21,
+            "minecraft:bookshelf"
+          ],
+          [
+            -74,
+            65,
+            -16,
+            "me3a:bench"
+          ],
+          [
+            -75,
+            65,
+            -21,
+            "minecraft:bookshelf"
+          ],
+          [
+            -75,
+            66,
+            -21,
+            "minecraft:bookshelf"
+          ],
+          [
+            -75,
+            67,
+            -21,
+            "me3a:folio"
+          ],
+          [
+            -75,
+            65,
+            -16,
+            "me3a:bench"
+          ],
+          [
+            -76,
+            65,
+            -21,
+            "minecraft:bookshelf"
+          ],
+          [
+            -76,
+            66,
+            -21,
+            "minecraft:bookshelf"
+          ],
+          [
+            -76,
+            67,
+            -21,
+            "minecraft:bookshelf"
+          ],
+          [
+            -76,
+            65,
+            -16,
+            "me3a:bench"
+          ],
+          [
+            -77,
+            65,
+            -16,
+            "me3a:herbs"
+          ],
+          [
+            -78,
+            65,
+            -16,
+            "me3a:bench"
+          ],
+          [
+            -79,
+            65,
+            -16,
+            "me3a:bench"
+          ],
+          [
+            -77,
+            65,
+            -17,
+            "me3a:ottoman"
+          ],
+          [
+            -77,
+            65,
+            -19,
+            "me3a:ottoman"
           ]
         ],
         "lights": [
@@ -2890,6 +4528,78 @@
             66,
             -21,
             "minecraft:cake"
+          ],
+          [
+            -64,
+            65,
+            -16,
+            "minecraft:barrel"
+          ],
+          [
+            -64,
+            66,
+            -16,
+            "me3a:pottery"
+          ],
+          [
+            -63,
+            65,
+            -16,
+            "minecraft:barrel"
+          ],
+          [
+            -63,
+            66,
+            -16,
+            "me3a:folio"
+          ],
+          [
+            -62,
+            65,
+            -16,
+            "minecraft:barrel"
+          ],
+          [
+            -62,
+            66,
+            -16,
+            "me3a:herbs"
+          ],
+          [
+            -61,
+            65,
+            -16,
+            "minecraft:barrel"
+          ],
+          [
+            -61,
+            66,
+            -16,
+            "me3a:pottery"
+          ],
+          [
+            -60,
+            65,
+            -16,
+            "minecraft:barrel"
+          ],
+          [
+            -60,
+            66,
+            -16,
+            "me3a:folio"
+          ],
+          [
+            -59,
+            65,
+            -16,
+            "minecraft:barrel"
+          ],
+          [
+            -59,
+            66,
+            -16,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -2994,6 +4704,84 @@
             66,
             -25,
             "me3a:herbs"
+          ],
+          [
+            -74,
+            65,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -74,
+            66,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -75,
+            65,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -75,
+            66,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -77,
+            65,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -77,
+            66,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -78,
+            65,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -78,
+            66,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -79,
+            65,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -79,
+            66,
+            -28,
+            "minecraft:bookshelf"
+          ],
+          [
+            -77,
+            65,
+            -24,
+            "me3a:ottoman"
+          ],
+          [
+            -77,
+            65,
+            -26,
+            "me3a:ottoman"
+          ],
+          [
+            -76,
+            65,
+            -25,
+            "me3a:tea_table"
           ]
         ],
         "lights": [
@@ -3085,6 +4873,78 @@
             -62,
             66,
             -28,
+            "me3a:herbs"
+          ],
+          [
+            -64,
+            65,
+            -23,
+            "minecraft:barrel"
+          ],
+          [
+            -64,
+            66,
+            -23,
+            "me3a:pottery"
+          ],
+          [
+            -63,
+            65,
+            -23,
+            "minecraft:barrel"
+          ],
+          [
+            -63,
+            66,
+            -23,
+            "me3a:folio"
+          ],
+          [
+            -62,
+            65,
+            -23,
+            "minecraft:barrel"
+          ],
+          [
+            -62,
+            66,
+            -23,
+            "me3a:herbs"
+          ],
+          [
+            -61,
+            65,
+            -23,
+            "minecraft:barrel"
+          ],
+          [
+            -61,
+            66,
+            -23,
+            "me3a:pottery"
+          ],
+          [
+            -60,
+            65,
+            -23,
+            "minecraft:barrel"
+          ],
+          [
+            -60,
+            66,
+            -23,
+            "me3a:folio"
+          ],
+          [
+            -59,
+            65,
+            -23,
+            "minecraft:barrel"
+          ],
+          [
+            -59,
+            66,
+            -23,
             "me3a:herbs"
           ]
         ],
@@ -3295,6 +5155,108 @@
             66,
             -25,
             "me3a:pottery"
+          ],
+          [
+            -40,
+            65,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -40,
+            66,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -40,
+            67,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -41,
+            65,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -41,
+            66,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -41,
+            67,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -42,
+            65,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -42,
+            66,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -42,
+            67,
+            -19,
+            "me3a:folio"
+          ],
+          [
+            -43,
+            65,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -43,
+            66,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -43,
+            67,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -44,
+            65,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -44,
+            66,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -44,
+            67,
+            -19,
+            "minecraft:bookshelf"
+          ],
+          [
+            -45,
+            65,
+            -21,
+            "minecraft:crafting_table"
+          ],
+          [
+            -45,
+            66,
+            -21,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -3411,6 +5373,66 @@
             66,
             -19,
             "minecraft:cake"
+          ],
+          [
+            -32,
+            65,
+            -25,
+            "minecraft:barrel"
+          ],
+          [
+            -32,
+            66,
+            -25,
+            "me3a:pottery"
+          ],
+          [
+            -31,
+            65,
+            -25,
+            "minecraft:barrel"
+          ],
+          [
+            -31,
+            66,
+            -25,
+            "me3a:folio"
+          ],
+          [
+            -30,
+            65,
+            -25,
+            "minecraft:barrel"
+          ],
+          [
+            -30,
+            66,
+            -25,
+            "me3a:herbs"
+          ],
+          [
+            -29,
+            65,
+            -25,
+            "minecraft:barrel"
+          ],
+          [
+            -29,
+            66,
+            -25,
+            "me3a:pottery"
+          ],
+          [
+            -28,
+            65,
+            -25,
+            "minecraft:barrel"
+          ],
+          [
+            -28,
+            66,
+            -25,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -3503,6 +5525,54 @@
             66,
             -31,
             "me3a:herbs"
+          ],
+          [
+            -40,
+            65,
+            -27,
+            "minecraft:bookshelf"
+          ],
+          [
+            -40,
+            66,
+            -27,
+            "minecraft:bookshelf"
+          ],
+          [
+            -41,
+            65,
+            -27,
+            "minecraft:bookshelf"
+          ],
+          [
+            -41,
+            66,
+            -27,
+            "minecraft:bookshelf"
+          ],
+          [
+            -43,
+            65,
+            -27,
+            "minecraft:bookshelf"
+          ],
+          [
+            -43,
+            66,
+            -27,
+            "minecraft:bookshelf"
+          ],
+          [
+            -44,
+            65,
+            -27,
+            "minecraft:bookshelf"
+          ],
+          [
+            -44,
+            66,
+            -27,
+            "minecraft:bookshelf"
           ]
         ],
         "lights": [
@@ -3601,6 +5671,72 @@
             65,
             -35,
             "minecraft:bookshelf"
+          ],
+          [
+            -32,
+            65,
+            -35,
+            "minecraft:bookshelf"
+          ],
+          [
+            -32,
+            66,
+            -35,
+            "minecraft:bookshelf"
+          ],
+          [
+            -32,
+            67,
+            -35,
+            "minecraft:bookshelf"
+          ],
+          [
+            -32,
+            65,
+            -27,
+            "me3a:herbs"
+          ],
+          [
+            -31,
+            65,
+            -35,
+            "minecraft:bookshelf"
+          ],
+          [
+            -31,
+            66,
+            -35,
+            "minecraft:bookshelf"
+          ],
+          [
+            -31,
+            67,
+            -35,
+            "minecraft:bookshelf"
+          ],
+          [
+            -31,
+            65,
+            -27,
+            "me3a:bench"
+          ],
+          [
+            -30,
+            65,
+            -27,
+            "me3a:bench"
+          ],
+          [
+            -29,
+            65,
+            -27,
+            "me3a:bench"
+          ],
+          [
+            -28,
+            65,
+            -27,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -3692,13 +5828,13 @@
           [
             -2,
             65,
-            -29,
+            -30,
             "me3a:ottoman"
           ],
           [
             2,
             65,
-            -29,
+            -30,
             "me3a:ottoman"
           ]
         ],
@@ -3746,7 +5882,7 @@
         "bounds": [
           -13,
           65,
-          -28,
+          -27,
           -4,
           70,
           -21
@@ -3772,20 +5908,20 @@
           [
             -13,
             65,
-            -28,
+            -27,
             "minecraft:barrel"
           ],
           [
             -13,
             66,
-            -28,
+            -27,
             "me3a:pottery"
           ],
           [
             -4,
             65,
-            -28,
-            "me3a:ottoman"
+            -27,
+            "minecraft:bookshelf"
           ],
           [
             -8,
@@ -3902,34 +6038,52 @@
             "me3a:herbs"
           ],
           [
-            -8,
+            -5,
             65,
-            -27,
-            "me3a:pie_table"
+            -21,
+            "me3a:bench"
           ],
           [
-            -9,
+            -6,
             65,
-            -27,
-            "me3a:ottoman"
+            -21,
+            "me3a:bench"
           ],
           [
             -7,
             65,
-            -27,
-            "me3a:ottoman"
+            -21,
+            "me3a:bench"
           ],
           [
-            -13,
+            -8,
             65,
-            -27,
-            "minecraft:barrel"
+            -21,
+            "me3a:herbs"
           ],
           [
-            -13,
-            66,
-            -27,
-            "me3a:pottery"
+            -9,
+            65,
+            -21,
+            "me3a:bench"
+          ],
+          [
+            -10,
+            65,
+            -21,
+            "me3a:bench"
+          ],
+          [
+            -11,
+            65,
+            -21,
+            "me3a:bench"
+          ],
+          [
+            -12,
+            65,
+            -21,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -3952,7 +6106,7 @@
         "bounds": [
           4,
           65,
-          -28,
+          -29,
           13,
           70,
           -21
@@ -3960,7 +6114,7 @@
         "target": [
           4,
           65,
-          -24
+          -25
         ],
         "furniture": [
           [
@@ -3978,20 +6132,20 @@
           [
             13,
             65,
-            -28,
+            -29,
             "minecraft:bookshelf"
           ],
           [
             13,
             66,
-            -28,
+            -29,
             "me3a:pottery"
           ],
           [
             4,
             65,
-            -28,
-            "me3a:herbs"
+            -29,
+            "me3a:pottery"
           ],
           [
             8,
@@ -4064,13 +6218,67 @@
             65,
             -27,
             "me3a:ottoman"
+          ],
+          [
+            8,
+            65,
+            -28,
+            "me3a:tea_table"
+          ],
+          [
+            5,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            6,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            7,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            8,
+            65,
+            -29,
+            "me3a:herbs"
+          ],
+          [
+            9,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            10,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            11,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            12,
+            65,
+            -29,
+            "me3a:herbs"
           ]
         ],
         "lights": [
           [
             8,
             68,
-            -24,
+            -25,
             "minecraft:lantern"
           ],
           [
@@ -4082,7 +6290,7 @@
           [
             13,
             65,
-            -24,
+            -25,
             "me3a:hearth"
           ]
         ]
@@ -4095,25 +6303,25 @@
           -38,
           -4,
           70,
-          -30
+          -29
         ],
         "target": [
           -4,
           65,
-          -34
+          -33
         ],
         "furniture": [
           [
             -13,
             65,
-            -30,
+            -29,
             "minecraft:barrel"
           ],
           [
             -4,
             65,
-            -30,
-            "me3a:ottoman"
+            -29,
+            "minecraft:bookshelf"
           ],
           [
             -13,
@@ -4136,69 +6344,165 @@
           [
             -13,
             65,
-            -34,
+            -33,
             "minecraft:smoker"
           ],
           [
             -13,
             65,
-            -33,
+            -32,
             "minecraft:barrel"
           ],
           [
             -13,
             66,
-            -33,
+            -32,
             "me3a:herbs"
           ],
           [
             -13,
             65,
-            -35,
+            -34,
             "minecraft:barrel"
           ],
           [
             -13,
             66,
-            -35,
+            -34,
             "me3a:pottery"
           ],
           [
             -8,
             65,
-            -34,
+            -33,
             "me3a:pie_table"
           ],
           [
             -7,
             65,
-            -35,
+            -34,
             "me3a:ottoman"
           ],
           [
             -8,
             65,
-            -30,
+            -29,
             "minecraft:crafting_table"
           ],
           [
             -8,
             66,
-            -30,
+            -29,
             "minecraft:cake"
+          ],
+          [
+            -5,
+            65,
+            -38,
+            "minecraft:barrel"
+          ],
+          [
+            -5,
+            66,
+            -38,
+            "me3a:herbs"
+          ],
+          [
+            -6,
+            65,
+            -38,
+            "minecraft:barrel"
+          ],
+          [
+            -6,
+            66,
+            -38,
+            "me3a:pottery"
+          ],
+          [
+            -7,
+            65,
+            -38,
+            "minecraft:barrel"
+          ],
+          [
+            -7,
+            66,
+            -38,
+            "me3a:folio"
+          ],
+          [
+            -8,
+            65,
+            -38,
+            "minecraft:barrel"
+          ],
+          [
+            -8,
+            66,
+            -38,
+            "me3a:herbs"
+          ],
+          [
+            -9,
+            65,
+            -38,
+            "minecraft:barrel"
+          ],
+          [
+            -9,
+            66,
+            -38,
+            "me3a:pottery"
+          ],
+          [
+            -10,
+            65,
+            -38,
+            "minecraft:barrel"
+          ],
+          [
+            -10,
+            66,
+            -38,
+            "me3a:folio"
+          ],
+          [
+            -11,
+            65,
+            -38,
+            "minecraft:barrel"
+          ],
+          [
+            -11,
+            66,
+            -38,
+            "me3a:herbs"
+          ],
+          [
+            -12,
+            65,
+            -38,
+            "minecraft:barrel"
+          ],
+          [
+            -12,
+            66,
+            -38,
+            "me3a:pottery"
           ]
         ],
         "lights": [
           [
             -8,
             68,
-            -34,
+            -33,
             "minecraft:lantern"
           ],
           [
             -13,
             66,
-            -30,
+            -29,
             "minecraft:lantern"
           ]
         ]
@@ -4211,7 +6515,7 @@
           -38,
           13,
           70,
-          -30
+          -31
         ],
         "target": [
           4,
@@ -4222,14 +6526,14 @@
           [
             13,
             65,
-            -30,
+            -31,
             "minecraft:barrel"
           ],
           [
             4,
             65,
-            -30,
-            "me3a:herbs"
+            -31,
+            "me3a:pottery"
           ],
           [
             13,
@@ -4258,37 +6562,37 @@
           [
             8,
             65,
-            -32,
+            -33,
             "minecraft:barrel"
           ],
           [
             9,
             65,
-            -32,
+            -33,
             "minecraft:barrel"
           ],
           [
             8,
             66,
-            -32,
+            -33,
             "minecraft:hay_block"
           ],
           [
             8,
             65,
-            -35,
+            -36,
             "minecraft:barrel"
           ],
           [
             9,
             65,
-            -35,
+            -36,
             "minecraft:barrel"
           ],
           [
             8,
             66,
-            -35,
+            -36,
             "minecraft:hay_block"
           ]
         ],
@@ -4302,7 +6606,7 @@
           [
             13,
             66,
-            -30,
+            -31,
             "minecraft:lantern"
           ]
         ]
@@ -4517,6 +6821,78 @@
             66,
             -22,
             "minecraft:cake"
+          ],
+          [
+            34,
+            65,
+            -17,
+            "minecraft:barrel"
+          ],
+          [
+            34,
+            66,
+            -17,
+            "me3a:herbs"
+          ],
+          [
+            33,
+            65,
+            -17,
+            "minecraft:barrel"
+          ],
+          [
+            33,
+            66,
+            -17,
+            "me3a:pottery"
+          ],
+          [
+            32,
+            65,
+            -17,
+            "minecraft:barrel"
+          ],
+          [
+            32,
+            66,
+            -17,
+            "me3a:folio"
+          ],
+          [
+            31,
+            65,
+            -17,
+            "minecraft:barrel"
+          ],
+          [
+            31,
+            66,
+            -17,
+            "me3a:herbs"
+          ],
+          [
+            30,
+            65,
+            -17,
+            "minecraft:barrel"
+          ],
+          [
+            30,
+            66,
+            -17,
+            "me3a:pottery"
+          ],
+          [
+            29,
+            65,
+            -17,
+            "minecraft:barrel"
+          ],
+          [
+            29,
+            66,
+            -17,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -4609,6 +6985,78 @@
             66,
             -17,
             "me3a:herbs"
+          ],
+          [
+            42,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            42,
+            66,
+            -22,
+            "me3a:herbs"
+          ],
+          [
+            43,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            43,
+            66,
+            -22,
+            "me3a:pottery"
+          ],
+          [
+            44,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            44,
+            66,
+            -22,
+            "me3a:folio"
+          ],
+          [
+            45,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            45,
+            66,
+            -22,
+            "me3a:herbs"
+          ],
+          [
+            46,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            46,
+            66,
+            -22,
+            "me3a:pottery"
+          ],
+          [
+            47,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            47,
+            66,
+            -22,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -4707,6 +7155,108 @@
             65,
             -24,
             "minecraft:bookshelf"
+          ],
+          [
+            34,
+            65,
+            -24,
+            "minecraft:bookshelf"
+          ],
+          [
+            34,
+            66,
+            -24,
+            "minecraft:bookshelf"
+          ],
+          [
+            34,
+            67,
+            -24,
+            "minecraft:bookshelf"
+          ],
+          [
+            34,
+            65,
+            -29,
+            "me3a:herbs"
+          ],
+          [
+            33,
+            65,
+            -24,
+            "minecraft:bookshelf"
+          ],
+          [
+            33,
+            66,
+            -24,
+            "minecraft:bookshelf"
+          ],
+          [
+            33,
+            67,
+            -24,
+            "minecraft:bookshelf"
+          ],
+          [
+            33,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            32,
+            65,
+            -24,
+            "minecraft:bookshelf"
+          ],
+          [
+            32,
+            66,
+            -24,
+            "minecraft:bookshelf"
+          ],
+          [
+            32,
+            67,
+            -24,
+            "me3a:folio"
+          ],
+          [
+            32,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            31,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            30,
+            65,
+            -29,
+            "me3a:herbs"
+          ],
+          [
+            29,
+            65,
+            -29,
+            "me3a:bench"
+          ],
+          [
+            31,
+            65,
+            -25,
+            "me3a:ottoman"
+          ],
+          [
+            31,
+            65,
+            -27,
+            "me3a:ottoman"
           ]
         ],
         "lights": [
@@ -4805,6 +7355,84 @@
             66,
             -26,
             "me3a:herbs"
+          ],
+          [
+            42,
+            65,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            42,
+            66,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            43,
+            65,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            43,
+            66,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            45,
+            65,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            45,
+            66,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            46,
+            65,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            46,
+            66,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            47,
+            65,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            47,
+            66,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            45,
+            65,
+            -25,
+            "me3a:ottoman"
+          ],
+          [
+            45,
+            65,
+            -27,
+            "me3a:ottoman"
+          ],
+          [
+            44,
+            65,
+            -26,
+            "me3a:tea_table"
           ]
         ],
         "lights": [
@@ -5014,6 +7642,72 @@
             65,
             -20,
             "minecraft:bookshelf"
+          ],
+          [
+            64,
+            65,
+            -20,
+            "minecraft:bookshelf"
+          ],
+          [
+            64,
+            66,
+            -20,
+            "minecraft:bookshelf"
+          ],
+          [
+            64,
+            67,
+            -20,
+            "minecraft:bookshelf"
+          ],
+          [
+            64,
+            65,
+            -15,
+            "me3a:herbs"
+          ],
+          [
+            63,
+            65,
+            -20,
+            "minecraft:bookshelf"
+          ],
+          [
+            63,
+            66,
+            -20,
+            "minecraft:bookshelf"
+          ],
+          [
+            63,
+            67,
+            -20,
+            "minecraft:bookshelf"
+          ],
+          [
+            63,
+            65,
+            -15,
+            "me3a:bench"
+          ],
+          [
+            62,
+            65,
+            -15,
+            "me3a:bench"
+          ],
+          [
+            61,
+            65,
+            -15,
+            "me3a:bench"
+          ],
+          [
+            60,
+            65,
+            -15,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -5136,6 +7830,66 @@
             66,
             -20,
             "minecraft:cake"
+          ],
+          [
+            72,
+            65,
+            -15,
+            "minecraft:barrel"
+          ],
+          [
+            72,
+            66,
+            -15,
+            "me3a:pottery"
+          ],
+          [
+            73,
+            65,
+            -15,
+            "minecraft:barrel"
+          ],
+          [
+            73,
+            66,
+            -15,
+            "me3a:folio"
+          ],
+          [
+            74,
+            65,
+            -15,
+            "minecraft:barrel"
+          ],
+          [
+            74,
+            66,
+            -15,
+            "me3a:herbs"
+          ],
+          [
+            75,
+            65,
+            -15,
+            "minecraft:barrel"
+          ],
+          [
+            75,
+            66,
+            -15,
+            "me3a:pottery"
+          ],
+          [
+            76,
+            65,
+            -15,
+            "minecraft:barrel"
+          ],
+          [
+            76,
+            66,
+            -15,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -5228,6 +7982,54 @@
             66,
             -25,
             "me3a:herbs"
+          ],
+          [
+            64,
+            65,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            64,
+            66,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            63,
+            65,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            63,
+            66,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            61,
+            65,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            61,
+            66,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            60,
+            65,
+            -29,
+            "minecraft:bookshelf"
+          ],
+          [
+            60,
+            66,
+            -29,
+            "minecraft:bookshelf"
           ]
         ],
         "lights": [
@@ -5320,6 +8122,78 @@
             66,
             -29,
             "me3a:pottery"
+          ],
+          [
+            72,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            72,
+            66,
+            -22,
+            "me3a:pottery"
+          ],
+          [
+            73,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            73,
+            66,
+            -22,
+            "me3a:folio"
+          ],
+          [
+            74,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            74,
+            66,
+            -22,
+            "me3a:herbs"
+          ],
+          [
+            75,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            75,
+            66,
+            -22,
+            "me3a:pottery"
+          ],
+          [
+            76,
+            65,
+            -22,
+            "minecraft:barrel"
+          ],
+          [
+            76,
+            66,
+            -22,
+            "me3a:folio"
+          ],
+          [
+            77,
+            65,
+            -24,
+            "minecraft:crafting_table"
+          ],
+          [
+            77,
+            66,
+            -24,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -5405,13 +8279,13 @@
           [
             -23,
             65,
-            77,
+            78,
             "me3a:ottoman"
           ],
           [
             -21,
             65,
-            77,
+            78,
             "me3a:ottoman"
           ]
         ],
@@ -5456,12 +8330,12 @@
           70,
           -25,
           68,
-          76
+          75
         ],
         "target": [
           -25,
           65,
-          73
+          72
         ],
         "furniture": [
           [
@@ -5479,81 +8353,153 @@
           [
             -32,
             65,
-            76,
+            75,
             "minecraft:barrel"
           ],
           [
             -32,
             66,
-            76,
+            75,
             "me3a:pottery"
           ],
           [
             -25,
             65,
-            76,
-            "me3a:pottery"
-          ],
-          [
-            -32,
-            65,
-            73,
-            "minecraft:smoker"
-          ],
-          [
-            -32,
-            65,
-            72,
-            "minecraft:barrel"
-          ],
-          [
-            -32,
-            66,
-            72,
+            75,
             "me3a:herbs"
           ],
           [
             -32,
             65,
-            74,
+            72,
+            "minecraft:smoker"
+          ],
+          [
+            -32,
+            65,
+            71,
             "minecraft:barrel"
           ],
           [
             -32,
             66,
-            74,
+            71,
+            "me3a:herbs"
+          ],
+          [
+            -32,
+            65,
+            73,
+            "minecraft:barrel"
+          ],
+          [
+            -32,
+            66,
+            73,
             "me3a:pottery"
           ],
           [
             -28,
             65,
-            73,
+            72,
             "me3a:pie_table"
           ],
           [
             -27,
             65,
-            74,
+            73,
             "me3a:ottoman"
           ],
           [
             -28,
             65,
-            76,
+            75,
             "minecraft:crafting_table"
           ],
           [
             -28,
             66,
-            76,
+            75,
             "minecraft:cake"
+          ],
+          [
+            -26,
+            65,
+            70,
+            "minecraft:barrel"
+          ],
+          [
+            -26,
+            66,
+            70,
+            "me3a:folio"
+          ],
+          [
+            -27,
+            65,
+            70,
+            "minecraft:barrel"
+          ],
+          [
+            -27,
+            66,
+            70,
+            "me3a:herbs"
+          ],
+          [
+            -28,
+            65,
+            70,
+            "minecraft:barrel"
+          ],
+          [
+            -28,
+            66,
+            70,
+            "me3a:pottery"
+          ],
+          [
+            -29,
+            65,
+            70,
+            "minecraft:barrel"
+          ],
+          [
+            -29,
+            66,
+            70,
+            "me3a:folio"
+          ],
+          [
+            -30,
+            65,
+            70,
+            "minecraft:barrel"
+          ],
+          [
+            -30,
+            66,
+            70,
+            "me3a:herbs"
+          ],
+          [
+            -31,
+            65,
+            70,
+            "minecraft:barrel"
+          ],
+          [
+            -31,
+            66,
+            70,
+            "me3a:pottery"
           ]
         ],
         "lights": [
           [
             -28,
             68,
-            73,
+            72,
             "minecraft:lantern"
           ],
           [
@@ -5572,7 +8518,7 @@
           70,
           -12,
           68,
-          76
+          77
         ],
         "target": [
           -19,
@@ -5595,20 +8541,20 @@
           [
             -12,
             65,
-            76,
+            77,
             "minecraft:bookshelf"
           ],
           [
             -12,
             66,
-            76,
+            77,
             "me3a:pottery"
           ],
           [
             -19,
             65,
-            76,
-            "minecraft:bookshelf"
+            77,
+            "me3a:ottoman"
           ],
           [
             -16,
@@ -5631,20 +8577,122 @@
           [
             -13,
             65,
-            76,
+            77,
             "minecraft:bookshelf"
           ],
           [
             -14,
             65,
-            76,
+            77,
             "minecraft:bookshelf"
           ],
           [
             -15,
             65,
-            76,
+            77,
             "minecraft:bookshelf"
+          ],
+          [
+            -18,
+            65,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -18,
+            66,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -18,
+            67,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -18,
+            65,
+            70,
+            "me3a:herbs"
+          ],
+          [
+            -17,
+            65,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -17,
+            66,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -17,
+            67,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -17,
+            65,
+            70,
+            "me3a:bench"
+          ],
+          [
+            -16,
+            65,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -16,
+            66,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -16,
+            67,
+            77,
+            "me3a:folio"
+          ],
+          [
+            -16,
+            65,
+            70,
+            "me3a:bench"
+          ],
+          [
+            -15,
+            65,
+            70,
+            "me3a:bench"
+          ],
+          [
+            -14,
+            65,
+            70,
+            "me3a:herbs"
+          ],
+          [
+            -13,
+            65,
+            70,
+            "me3a:bench"
+          ],
+          [
+            -15,
+            65,
+            72,
+            "me3a:ottoman"
+          ],
+          [
+            -15,
+            65,
+            74,
+            "me3a:ottoman"
           ]
         ],
         "lights": [
@@ -5673,7 +8721,7 @@
         "bounds": [
           -32,
           65,
-          78,
+          77,
           -25,
           68,
           84
@@ -5681,20 +8729,20 @@
         "target": [
           -25,
           65,
-          81
+          80
         ],
         "furniture": [
           [
             -32,
             65,
-            78,
+            77,
             "minecraft:bookshelf"
           ],
           [
             -25,
             65,
-            78,
-            "me3a:pottery"
+            77,
+            "me3a:herbs"
           ],
           [
             -32,
@@ -5729,33 +8777,111 @@
           [
             -28,
             65,
-            78,
+            77,
             "me3a:ottoman"
           ],
           [
             -32,
             65,
-            81,
+            80,
             "minecraft:barrel"
           ],
           [
             -32,
             66,
-            81,
+            80,
             "me3a:herbs"
+          ],
+          [
+            -26,
+            65,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -26,
+            66,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -27,
+            65,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -27,
+            66,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -29,
+            65,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -29,
+            66,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -30,
+            65,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -30,
+            66,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -31,
+            65,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -31,
+            66,
+            77,
+            "minecraft:bookshelf"
+          ],
+          [
+            -29,
+            65,
+            79,
+            "me3a:ottoman"
+          ],
+          [
+            -29,
+            65,
+            81,
+            "me3a:ottoman"
+          ],
+          [
+            -28,
+            65,
+            80,
+            "me3a:tea_table"
           ]
         ],
         "lights": [
           [
             -28,
             68,
-            81,
+            80,
             "minecraft:lantern"
           ],
           [
             -32,
             66,
-            78,
+            77,
             "minecraft:lantern"
           ]
         ]
@@ -5765,7 +8891,7 @@
         "bounds": [
           -19,
           65,
-          78,
+          79,
           -12,
           68,
           84
@@ -5779,14 +8905,14 @@
           [
             -12,
             65,
-            78,
+            79,
             "minecraft:bookshelf"
           ],
           [
             -19,
             65,
-            78,
-            "minecraft:bookshelf"
+            79,
+            "me3a:ottoman"
           ],
           [
             -12,
@@ -5827,14 +8953,26 @@
           [
             -16,
             65,
-            78,
+            79,
             "minecraft:bookshelf"
           ],
           [
             -16,
             66,
-            78,
+            79,
             "me3a:pottery"
+          ],
+          [
+            -12,
+            65,
+            80,
+            "minecraft:crafting_table"
+          ],
+          [
+            -12,
+            66,
+            80,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -5847,7 +8985,7 @@
           [
             -12,
             66,
-            78,
+            79,
             "minecraft:lantern"
           ]
         ]
@@ -6038,6 +9176,66 @@
             66,
             71,
             "me3a:herbs"
+          ],
+          [
+            15,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            15,
+            66,
+            76,
+            "me3a:herbs"
+          ],
+          [
+            14,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            14,
+            66,
+            76,
+            "me3a:pottery"
+          ],
+          [
+            13,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            13,
+            66,
+            76,
+            "me3a:folio"
+          ],
+          [
+            12,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            12,
+            66,
+            76,
+            "me3a:herbs"
+          ],
+          [
+            11,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            11,
+            66,
+            76,
+            "me3a:pottery"
           ]
         ],
         "lights": [
@@ -6136,6 +9334,72 @@
             65,
             71,
             "minecraft:bookshelf"
+          ],
+          [
+            23,
+            65,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            23,
+            66,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            23,
+            67,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            23,
+            65,
+            76,
+            "me3a:herbs"
+          ],
+          [
+            24,
+            65,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            24,
+            66,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            24,
+            67,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            24,
+            65,
+            76,
+            "me3a:bench"
+          ],
+          [
+            25,
+            65,
+            76,
+            "me3a:bench"
+          ],
+          [
+            26,
+            65,
+            76,
+            "me3a:bench"
+          ],
+          [
+            27,
+            65,
+            76,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -6258,6 +9522,66 @@
             66,
             78,
             "minecraft:cake"
+          ],
+          [
+            15,
+            65,
+            84,
+            "minecraft:barrel"
+          ],
+          [
+            15,
+            66,
+            84,
+            "me3a:herbs"
+          ],
+          [
+            14,
+            65,
+            84,
+            "minecraft:barrel"
+          ],
+          [
+            14,
+            66,
+            84,
+            "me3a:pottery"
+          ],
+          [
+            13,
+            65,
+            84,
+            "minecraft:barrel"
+          ],
+          [
+            13,
+            66,
+            84,
+            "me3a:folio"
+          ],
+          [
+            12,
+            65,
+            84,
+            "minecraft:barrel"
+          ],
+          [
+            12,
+            66,
+            84,
+            "me3a:herbs"
+          ],
+          [
+            11,
+            65,
+            84,
+            "minecraft:barrel"
+          ],
+          [
+            11,
+            66,
+            84,
+            "me3a:pottery"
           ]
         ],
         "lights": [
@@ -6350,6 +9674,54 @@
             66,
             81,
             "me3a:herbs"
+          ],
+          [
+            23,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            23,
+            66,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            24,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            24,
+            66,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            26,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            26,
+            66,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            27,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            27,
+            66,
+            78,
+            "minecraft:bookshelf"
           ]
         ],
         "lights": [
@@ -6669,6 +10041,18 @@
             66,
             -72,
             "me3a:pottery"
+          ],
+          [
+            -19,
+            65,
+            -76,
+            "minecraft:crafting_table"
+          ],
+          [
+            -19,
+            66,
+            -76,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -7323,6 +10707,60 @@
             65,
             -26,
             "me3a:ottoman"
+          ],
+          [
+            424,
+            65,
+            -27,
+            "me3a:bench"
+          ],
+          [
+            423,
+            65,
+            -27,
+            "me3a:bench"
+          ],
+          [
+            422,
+            65,
+            -27,
+            "me3a:bench"
+          ],
+          [
+            421,
+            65,
+            -27,
+            "me3a:herbs"
+          ],
+          [
+            420,
+            65,
+            -27,
+            "me3a:bench"
+          ],
+          [
+            419,
+            65,
+            -27,
+            "me3a:bench"
+          ],
+          [
+            418,
+            65,
+            -27,
+            "me3a:bench"
+          ],
+          [
+            417,
+            65,
+            -27,
+            "me3a:herbs"
+          ],
+          [
+            416,
+            65,
+            -27,
+            "me3a:bench"
           ]
         ],
         "lights": [
@@ -7583,6 +11021,60 @@
             66,
             -26,
             "me3a:pottery"
+          ],
+          [
+            434,
+            65,
+            -18,
+            "me3a:bench"
+          ],
+          [
+            435,
+            65,
+            -18,
+            "me3a:bench"
+          ],
+          [
+            436,
+            65,
+            -18,
+            "me3a:bench"
+          ],
+          [
+            437,
+            65,
+            -18,
+            "me3a:herbs"
+          ],
+          [
+            438,
+            65,
+            -18,
+            "me3a:bench"
+          ],
+          [
+            439,
+            65,
+            -18,
+            "me3a:bench"
+          ],
+          [
+            440,
+            65,
+            -18,
+            "me3a:bench"
+          ],
+          [
+            441,
+            65,
+            -18,
+            "me3a:herbs"
+          ],
+          [
+            442,
+            65,
+            -18,
+            "me3a:bench"
           ]
         ],
         "lights": [
@@ -7699,6 +11191,114 @@
             66,
             -36,
             "minecraft:cake"
+          ],
+          [
+            424,
+            65,
+            -29,
+            "minecraft:barrel"
+          ],
+          [
+            424,
+            66,
+            -29,
+            "me3a:pottery"
+          ],
+          [
+            423,
+            65,
+            -29,
+            "minecraft:barrel"
+          ],
+          [
+            423,
+            66,
+            -29,
+            "me3a:folio"
+          ],
+          [
+            422,
+            65,
+            -29,
+            "minecraft:barrel"
+          ],
+          [
+            422,
+            66,
+            -29,
+            "me3a:herbs"
+          ],
+          [
+            421,
+            65,
+            -29,
+            "minecraft:barrel"
+          ],
+          [
+            421,
+            66,
+            -29,
+            "me3a:pottery"
+          ],
+          [
+            420,
+            65,
+            -29,
+            "minecraft:barrel"
+          ],
+          [
+            420,
+            66,
+            -29,
+            "me3a:folio"
+          ],
+          [
+            419,
+            65,
+            -29,
+            "minecraft:barrel"
+          ],
+          [
+            419,
+            66,
+            -29,
+            "me3a:herbs"
+          ],
+          [
+            418,
+            65,
+            -29,
+            "minecraft:barrel"
+          ],
+          [
+            418,
+            66,
+            -29,
+            "me3a:pottery"
+          ],
+          [
+            417,
+            65,
+            -29,
+            "minecraft:barrel"
+          ],
+          [
+            417,
+            66,
+            -29,
+            "me3a:folio"
+          ],
+          [
+            416,
+            65,
+            -29,
+            "minecraft:barrel"
+          ],
+          [
+            416,
+            66,
+            -29,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -7803,6 +11403,120 @@
             66,
             -32,
             "me3a:herbs"
+          ],
+          [
+            434,
+            65,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            434,
+            66,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            435,
+            65,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            435,
+            66,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            436,
+            65,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            436,
+            66,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            437,
+            65,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            437,
+            66,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            439,
+            65,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            439,
+            66,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            440,
+            65,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            440,
+            66,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            441,
+            65,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            441,
+            66,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            442,
+            65,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            442,
+            66,
+            -36,
+            "minecraft:bookshelf"
+          ],
+          [
+            439,
+            65,
+            -31,
+            "me3a:ottoman"
+          ],
+          [
+            439,
+            65,
+            -33,
+            "me3a:ottoman"
+          ],
+          [
+            438,
+            65,
+            -32,
+            "me3a:tea_table"
           ]
         ],
         "lights": [
@@ -8000,6 +11714,18 @@
             66,
             -14,
             "me3a:pottery"
+          ],
+          [
+            383,
+            65,
+            -19,
+            "minecraft:crafting_table"
+          ],
+          [
+            383,
+            66,
+            -19,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -8092,6 +11818,18 @@
             66,
             -26,
             "me3a:pottery"
+          ],
+          [
+            401,
+            65,
+            -19,
+            "minecraft:crafting_table"
+          ],
+          [
+            401,
+            66,
+            -19,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -8680,6 +12418,72 @@
             65,
             24,
             "minecraft:bookshelf"
+          ],
+          [
+            424,
+            65,
+            24,
+            "minecraft:bookshelf"
+          ],
+          [
+            424,
+            66,
+            24,
+            "minecraft:bookshelf"
+          ],
+          [
+            424,
+            67,
+            24,
+            "minecraft:bookshelf"
+          ],
+          [
+            424,
+            65,
+            19,
+            "me3a:herbs"
+          ],
+          [
+            423,
+            65,
+            24,
+            "minecraft:bookshelf"
+          ],
+          [
+            423,
+            66,
+            24,
+            "minecraft:bookshelf"
+          ],
+          [
+            423,
+            67,
+            24,
+            "minecraft:bookshelf"
+          ],
+          [
+            423,
+            65,
+            19,
+            "me3a:bench"
+          ],
+          [
+            422,
+            65,
+            19,
+            "me3a:bench"
+          ],
+          [
+            421,
+            65,
+            19,
+            "me3a:bench"
+          ],
+          [
+            420,
+            65,
+            19,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -8802,6 +12606,66 @@
             66,
             24,
             "minecraft:cake"
+          ],
+          [
+            432,
+            65,
+            19,
+            "minecraft:barrel"
+          ],
+          [
+            432,
+            66,
+            19,
+            "me3a:herbs"
+          ],
+          [
+            433,
+            65,
+            19,
+            "minecraft:barrel"
+          ],
+          [
+            433,
+            66,
+            19,
+            "me3a:pottery"
+          ],
+          [
+            434,
+            65,
+            19,
+            "minecraft:barrel"
+          ],
+          [
+            434,
+            66,
+            19,
+            "me3a:folio"
+          ],
+          [
+            435,
+            65,
+            19,
+            "minecraft:barrel"
+          ],
+          [
+            435,
+            66,
+            19,
+            "me3a:herbs"
+          ],
+          [
+            436,
+            65,
+            19,
+            "minecraft:barrel"
+          ],
+          [
+            436,
+            66,
+            19,
+            "me3a:pottery"
           ]
         ],
         "lights": [
@@ -8894,6 +12758,54 @@
             66,
             29,
             "me3a:herbs"
+          ],
+          [
+            424,
+            65,
+            32,
+            "minecraft:bookshelf"
+          ],
+          [
+            424,
+            66,
+            32,
+            "minecraft:bookshelf"
+          ],
+          [
+            423,
+            65,
+            32,
+            "minecraft:bookshelf"
+          ],
+          [
+            423,
+            66,
+            32,
+            "minecraft:bookshelf"
+          ],
+          [
+            421,
+            65,
+            32,
+            "minecraft:bookshelf"
+          ],
+          [
+            421,
+            66,
+            32,
+            "minecraft:bookshelf"
+          ],
+          [
+            420,
+            65,
+            32,
+            "minecraft:bookshelf"
+          ],
+          [
+            420,
+            66,
+            32,
+            "minecraft:bookshelf"
           ]
         ],
         "lights": [
@@ -8986,6 +12898,78 @@
             66,
             32,
             "me3a:pottery"
+          ],
+          [
+            432,
+            65,
+            26,
+            "minecraft:barrel"
+          ],
+          [
+            432,
+            66,
+            26,
+            "me3a:herbs"
+          ],
+          [
+            433,
+            65,
+            26,
+            "minecraft:barrel"
+          ],
+          [
+            433,
+            66,
+            26,
+            "me3a:pottery"
+          ],
+          [
+            434,
+            65,
+            26,
+            "minecraft:barrel"
+          ],
+          [
+            434,
+            66,
+            26,
+            "me3a:folio"
+          ],
+          [
+            435,
+            65,
+            26,
+            "minecraft:barrel"
+          ],
+          [
+            435,
+            66,
+            26,
+            "me3a:herbs"
+          ],
+          [
+            436,
+            65,
+            26,
+            "minecraft:barrel"
+          ],
+          [
+            436,
+            66,
+            26,
+            "me3a:pottery"
+          ],
+          [
+            437,
+            65,
+            28,
+            "minecraft:crafting_table"
+          ],
+          [
+            437,
+            66,
+            28,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -9189,6 +13173,90 @@
             66,
             21,
             "me3a:pottery"
+          ],
+          [
+            459,
+            65,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            459,
+            66,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            65,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            66,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            457,
+            65,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            457,
+            66,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            456,
+            65,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            456,
+            66,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            455,
+            65,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            455,
+            66,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            454,
+            65,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            454,
+            66,
+            16,
+            "minecraft:bookshelf"
+          ],
+          [
+            453,
+            65,
+            17,
+            "minecraft:crafting_table"
+          ],
+          [
+            453,
+            66,
+            17,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -9305,6 +13373,78 @@
             66,
             16,
             "minecraft:cake"
+          ],
+          [
+            467,
+            65,
+            21,
+            "minecraft:barrel"
+          ],
+          [
+            467,
+            66,
+            21,
+            "me3a:pottery"
+          ],
+          [
+            468,
+            65,
+            21,
+            "minecraft:barrel"
+          ],
+          [
+            468,
+            66,
+            21,
+            "me3a:folio"
+          ],
+          [
+            469,
+            65,
+            21,
+            "minecraft:barrel"
+          ],
+          [
+            469,
+            66,
+            21,
+            "me3a:herbs"
+          ],
+          [
+            470,
+            65,
+            21,
+            "minecraft:barrel"
+          ],
+          [
+            470,
+            66,
+            21,
+            "me3a:pottery"
+          ],
+          [
+            471,
+            65,
+            21,
+            "minecraft:barrel"
+          ],
+          [
+            471,
+            66,
+            21,
+            "me3a:folio"
+          ],
+          [
+            472,
+            65,
+            21,
+            "minecraft:barrel"
+          ],
+          [
+            472,
+            66,
+            21,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -9403,6 +13543,108 @@
             65,
             23,
             "minecraft:bookshelf"
+          ],
+          [
+            459,
+            65,
+            23,
+            "minecraft:bookshelf"
+          ],
+          [
+            459,
+            66,
+            23,
+            "minecraft:bookshelf"
+          ],
+          [
+            459,
+            67,
+            23,
+            "minecraft:bookshelf"
+          ],
+          [
+            459,
+            65,
+            31,
+            "me3a:herbs"
+          ],
+          [
+            458,
+            65,
+            23,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            66,
+            23,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            67,
+            23,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            65,
+            31,
+            "me3a:bench"
+          ],
+          [
+            457,
+            65,
+            23,
+            "minecraft:bookshelf"
+          ],
+          [
+            457,
+            66,
+            23,
+            "minecraft:bookshelf"
+          ],
+          [
+            457,
+            67,
+            23,
+            "me3a:folio"
+          ],
+          [
+            457,
+            65,
+            31,
+            "me3a:bench"
+          ],
+          [
+            456,
+            65,
+            31,
+            "me3a:bench"
+          ],
+          [
+            455,
+            65,
+            31,
+            "me3a:herbs"
+          ],
+          [
+            454,
+            65,
+            31,
+            "me3a:bench"
+          ],
+          [
+            456,
+            65,
+            26,
+            "me3a:ottoman"
+          ],
+          [
+            456,
+            65,
+            28,
+            "me3a:ottoman"
           ]
         ],
         "lights": [
@@ -9501,6 +13743,84 @@
             66,
             27,
             "me3a:herbs"
+          ],
+          [
+            467,
+            65,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            467,
+            66,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            468,
+            65,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            468,
+            66,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            470,
+            65,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            470,
+            66,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            471,
+            65,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            471,
+            66,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            472,
+            65,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            472,
+            66,
+            31,
+            "minecraft:bookshelf"
+          ],
+          [
+            470,
+            65,
+            26,
+            "me3a:ottoman"
+          ],
+          [
+            470,
+            65,
+            28,
+            "me3a:ottoman"
+          ],
+          [
+            469,
+            65,
+            27,
+            "me3a:tea_table"
           ]
         ],
         "lights": [
@@ -9692,6 +14012,138 @@
             66,
             -17,
             "me3a:pottery"
+          ],
+          [
+            464,
+            65,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            464,
+            66,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            464,
+            67,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            463,
+            65,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            463,
+            66,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            463,
+            67,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            462,
+            65,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            462,
+            66,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            462,
+            67,
+            -30,
+            "me3a:folio"
+          ],
+          [
+            461,
+            65,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            461,
+            66,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            461,
+            67,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            460,
+            65,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            460,
+            66,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            460,
+            67,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            459,
+            65,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            459,
+            66,
+            -30,
+            "minecraft:bookshelf"
+          ],
+          [
+            459,
+            67,
+            -30,
+            "me3a:folio"
+          ],
+          [
+            461,
+            65,
+            -22,
+            "me3a:ottoman"
+          ],
+          [
+            461,
+            65,
+            -24,
+            "me3a:ottoman"
+          ],
+          [
+            458,
+            65,
+            -22,
+            "minecraft:crafting_table"
+          ],
+          [
+            458,
+            66,
+            -22,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -10059,6 +14511,78 @@
             66,
             78,
             "minecraft:cake"
+          ],
+          [
+            406,
+            65,
+            71,
+            "minecraft:barrel"
+          ],
+          [
+            406,
+            66,
+            71,
+            "me3a:pottery"
+          ],
+          [
+            405,
+            65,
+            71,
+            "minecraft:barrel"
+          ],
+          [
+            405,
+            66,
+            71,
+            "me3a:folio"
+          ],
+          [
+            404,
+            65,
+            71,
+            "minecraft:barrel"
+          ],
+          [
+            404,
+            66,
+            71,
+            "me3a:herbs"
+          ],
+          [
+            403,
+            65,
+            71,
+            "minecraft:barrel"
+          ],
+          [
+            403,
+            66,
+            71,
+            "me3a:pottery"
+          ],
+          [
+            402,
+            65,
+            71,
+            "minecraft:barrel"
+          ],
+          [
+            402,
+            66,
+            71,
+            "me3a:folio"
+          ],
+          [
+            401,
+            65,
+            71,
+            "minecraft:barrel"
+          ],
+          [
+            401,
+            66,
+            71,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -10157,6 +14681,108 @@
             65,
             78,
             "minecraft:bookshelf"
+          ],
+          [
+            416,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            416,
+            66,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            416,
+            67,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            416,
+            65,
+            71,
+            "me3a:bench"
+          ],
+          [
+            417,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            417,
+            66,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            417,
+            67,
+            78,
+            "me3a:folio"
+          ],
+          [
+            417,
+            65,
+            71,
+            "me3a:bench"
+          ],
+          [
+            418,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            418,
+            66,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            418,
+            67,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            418,
+            65,
+            71,
+            "me3a:bench"
+          ],
+          [
+            419,
+            65,
+            71,
+            "me3a:herbs"
+          ],
+          [
+            420,
+            65,
+            71,
+            "me3a:bench"
+          ],
+          [
+            421,
+            65,
+            71,
+            "me3a:bench"
+          ],
+          [
+            419,
+            65,
+            73,
+            "me3a:ottoman"
+          ],
+          [
+            419,
+            65,
+            75,
+            "me3a:ottoman"
           ]
         ],
         "lights": [
@@ -10255,6 +14881,138 @@
             66,
             85,
             "me3a:pottery"
+          ],
+          [
+            406,
+            65,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            406,
+            66,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            406,
+            67,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            405,
+            65,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            405,
+            66,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            405,
+            67,
+            80,
+            "me3a:folio"
+          ],
+          [
+            404,
+            65,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            404,
+            66,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            404,
+            67,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            403,
+            65,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            403,
+            66,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            403,
+            67,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            402,
+            65,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            402,
+            66,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            402,
+            67,
+            80,
+            "me3a:folio"
+          ],
+          [
+            401,
+            65,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            401,
+            66,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            401,
+            67,
+            80,
+            "minecraft:bookshelf"
+          ],
+          [
+            403,
+            65,
+            81,
+            "me3a:ottoman"
+          ],
+          [
+            403,
+            65,
+            83,
+            "me3a:ottoman"
+          ],
+          [
+            400,
+            65,
+            81,
+            "minecraft:crafting_table"
+          ],
+          [
+            400,
+            66,
+            81,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -10359,6 +15117,84 @@
             66,
             82,
             "me3a:herbs"
+          ],
+          [
+            416,
+            65,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            416,
+            66,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            417,
+            65,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            417,
+            66,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            419,
+            65,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            419,
+            66,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            420,
+            65,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            420,
+            66,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            421,
+            65,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            421,
+            66,
+            85,
+            "minecraft:bookshelf"
+          ],
+          [
+            419,
+            65,
+            81,
+            "me3a:ottoman"
+          ],
+          [
+            419,
+            65,
+            83,
+            "me3a:ottoman"
+          ],
+          [
+            418,
+            65,
+            82,
+            "me3a:tea_table"
           ]
         ],
         "lights": [
@@ -10586,6 +15422,66 @@
             66,
             71,
             "minecraft:cake"
+          ],
+          [
+            446,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            446,
+            66,
+            76,
+            "me3a:pottery"
+          ],
+          [
+            445,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            445,
+            66,
+            76,
+            "me3a:folio"
+          ],
+          [
+            444,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            444,
+            66,
+            76,
+            "me3a:herbs"
+          ],
+          [
+            443,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            443,
+            66,
+            76,
+            "me3a:pottery"
+          ],
+          [
+            442,
+            65,
+            76,
+            "minecraft:barrel"
+          ],
+          [
+            442,
+            66,
+            76,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -10684,6 +15580,72 @@
             65,
             71,
             "minecraft:bookshelf"
+          ],
+          [
+            454,
+            65,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            454,
+            66,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            454,
+            67,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            454,
+            65,
+            76,
+            "me3a:herbs"
+          ],
+          [
+            455,
+            65,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            455,
+            66,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            455,
+            67,
+            71,
+            "minecraft:bookshelf"
+          ],
+          [
+            455,
+            65,
+            76,
+            "me3a:bench"
+          ],
+          [
+            456,
+            65,
+            76,
+            "me3a:bench"
+          ],
+          [
+            457,
+            65,
+            76,
+            "me3a:bench"
+          ],
+          [
+            458,
+            65,
+            76,
+            "me3a:herbs"
           ]
         ],
         "lights": [
@@ -10868,6 +15830,54 @@
             66,
             80,
             "me3a:herbs"
+          ],
+          [
+            454,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            454,
+            66,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            455,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            455,
+            66,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            457,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            457,
+            66,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            65,
+            78,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            66,
+            78,
+            "minecraft:bookshelf"
           ]
         ],
         "lights": [
@@ -11065,6 +16075,18 @@
             66,
             -84,
             "me3a:pottery"
+          ],
+          [
+            401,
+            65,
+            -77,
+            "minecraft:crafting_table"
+          ],
+          [
+            401,
+            66,
+            -77,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -11157,6 +16179,138 @@
             66,
             -72,
             "me3a:pottery"
+          ],
+          [
+            415,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            415,
+            66,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            415,
+            67,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            416,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            416,
+            66,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            416,
+            67,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            417,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            417,
+            66,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            417,
+            67,
+            -84,
+            "me3a:folio"
+          ],
+          [
+            418,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            418,
+            66,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            418,
+            67,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            419,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            419,
+            66,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            419,
+            67,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            420,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            420,
+            66,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            420,
+            67,
+            -84,
+            "me3a:folio"
+          ],
+          [
+            418,
+            65,
+            -77,
+            "me3a:ottoman"
+          ],
+          [
+            418,
+            65,
+            -79,
+            "me3a:ottoman"
+          ],
+          [
+            421,
+            65,
+            -77,
+            "minecraft:crafting_table"
+          ],
+          [
+            421,
+            66,
+            -77,
+            "me3a:folio"
           ]
         ],
         "lights": [
@@ -11360,6 +16514,66 @@
             66,
             -70,
             "me3a:herbs"
+          ],
+          [
+            449,
+            65,
+            -77,
+            "minecraft:barrel"
+          ],
+          [
+            449,
+            66,
+            -77,
+            "me3a:herbs"
+          ],
+          [
+            448,
+            65,
+            -77,
+            "minecraft:barrel"
+          ],
+          [
+            448,
+            66,
+            -77,
+            "me3a:pottery"
+          ],
+          [
+            447,
+            65,
+            -77,
+            "minecraft:barrel"
+          ],
+          [
+            447,
+            66,
+            -77,
+            "me3a:folio"
+          ],
+          [
+            446,
+            65,
+            -77,
+            "minecraft:barrel"
+          ],
+          [
+            446,
+            66,
+            -77,
+            "me3a:herbs"
+          ],
+          [
+            445,
+            65,
+            -77,
+            "minecraft:barrel"
+          ],
+          [
+            445,
+            66,
+            -77,
+            "me3a:pottery"
           ]
         ],
         "lights": [
@@ -11476,6 +16690,66 @@
             66,
             -77,
             "minecraft:cake"
+          ],
+          [
+            457,
+            65,
+            -70,
+            "minecraft:barrel"
+          ],
+          [
+            457,
+            66,
+            -70,
+            "me3a:herbs"
+          ],
+          [
+            458,
+            65,
+            -70,
+            "minecraft:barrel"
+          ],
+          [
+            458,
+            66,
+            -70,
+            "me3a:pottery"
+          ],
+          [
+            459,
+            65,
+            -70,
+            "minecraft:barrel"
+          ],
+          [
+            459,
+            66,
+            -70,
+            "me3a:folio"
+          ],
+          [
+            460,
+            65,
+            -70,
+            "minecraft:barrel"
+          ],
+          [
+            460,
+            66,
+            -70,
+            "me3a:herbs"
+          ],
+          [
+            461,
+            65,
+            -70,
+            "minecraft:barrel"
+          ],
+          [
+            461,
+            66,
+            -70,
+            "me3a:pottery"
           ]
         ],
         "lights": [
@@ -11568,6 +16842,54 @@
             66,
             -81,
             "me3a:herbs"
+          ],
+          [
+            449,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            449,
+            66,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            448,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            448,
+            66,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            446,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            446,
+            66,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            445,
+            65,
+            -84,
+            "minecraft:bookshelf"
+          ],
+          [
+            445,
+            66,
+            -84,
+            "minecraft:bookshelf"
           ]
         ],
         "lights": [
@@ -11666,6 +16988,72 @@
             65,
             -79,
             "minecraft:bookshelf"
+          ],
+          [
+            457,
+            65,
+            -79,
+            "minecraft:bookshelf"
+          ],
+          [
+            457,
+            66,
+            -79,
+            "minecraft:bookshelf"
+          ],
+          [
+            457,
+            67,
+            -79,
+            "minecraft:bookshelf"
+          ],
+          [
+            457,
+            65,
+            -84,
+            "me3a:herbs"
+          ],
+          [
+            458,
+            65,
+            -79,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            66,
+            -79,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            67,
+            -79,
+            "minecraft:bookshelf"
+          ],
+          [
+            458,
+            65,
+            -84,
+            "me3a:bench"
+          ],
+          [
+            459,
+            65,
+            -84,
+            "me3a:bench"
+          ],
+          [
+            460,
+            65,
+            -84,
+            "me3a:bench"
+          ],
+          [
+            461,
+            65,
+            -84,
+            "me3a:herbs"
           ]
         ],
         "lights": [

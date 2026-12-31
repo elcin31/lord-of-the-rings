@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "me3a:hare",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/hare"
+      },
+      "geometry": {
+        "default": "geometry.me3a.hare"
+      },
+      "animations": {
+        "idle": "animation.me3a.idle",
+        "walk": "animation.me3a.walk",
+        "town": "controller.animation.me3a.town"
+      },
+      "scripts": {
+        "animate": [
+          "town"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.me3a.town"
+      ],
+      "spawn_egg": {
+        "base_color": "#a7805f",
+        "overlay_color": "#fae6c6"
+      }
+    }
+  }
+}

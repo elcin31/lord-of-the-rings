@@ -93,10 +93,43 @@ def house(w,p,i):
             box(u,1,-1,u,3,-1,'stripped_spruce_log')
             put(u,4,-1,'spruce_stairs',weirdo_direction=0 if u<0 else 1,upside_down_bit=True)
         for u in (-1,1):
-            for h in (1,2,3):put(u,h,0,'me3a:greenwood')
-            put(u,1,-1,'oak_stairs',weirdo_direction=1 if u<0 else 0)
-            put(u,3,-1,'oak_stairs',weirdo_direction=1 if u<0 else 0,upside_down_bit=True)
-        put(0,3,0,'me3a:greenwood')
+            for h,prefix in enumerate(['s','','n'],1):
+                put(u,h,0,'me3a:arch_'+prefix+('w' if u<0 else 'e'))
+
+
+        put(0,3,0,'me3a:arch_n')
+        # Gardens, stepped eaves and earthen wings.
+        for side in (-1,1):
+            for k in range(4,a+1):
+                u=k*side
+                if (k+i)%5<3:put(u,6,-1,'azalea_leaves_flowered' if (k+i)%2 else 'oak_leaves')
+                if (k+i)%6==0:
+                    put(u,5,-2,'azalea_leaves')
+                    put(u,4,-2,'azalea_leaves_flowered')
+                if k>=a-1:
+                    for v in range(-4,0):
+                        top=max(1,5+v-(k-a+1))
+                        box(u,1,v,u,top,v,'dirt')
+                        put(u,top,v,'grass_block')
+                        if v%2:put(u,top+1,v,'azalea_leaves_flowered')
+                elif k<a-2:
+                    put(u,1,-5,'mossy_cobblestone' if k%4==0 else 'cobblestone_slab')
+                    if k%4==0:put(u,2,-5,'lantern')
+                    if k%3==0:put(u,1,-3,'me3a:herbs')
+            if i%3==0:
+                box(side*3,1,-3,side*3,4,-3,beam)
+                box(side*3,4,-3,side*3,4,-1,'dark_oak_planks')
+                put(side*3,1,-4,'me3a:planter')
+            elif i%3==1:
+                put(side*4,2,-1,'me3a:greenwood')
+                put(side*4,3,-1,'me3a:greenwood')
+            else:
+                put(side*3,3,-1,'me3a:star_tile')
+        if i%3==0:
+            box(-3,4,-3,3,4,-3,'spruce_planks')
+            box(-2,5,-3,2,5,-1,'moss_block')
+            for u in (-2,2):put(u,3,-3,'lantern',hanging=True)
+
         put(0,4,-1,'me3a:star_tile')
     else:
         # Enclosed rafters. The ridge follows the short span for a steeper silhouette.
@@ -118,6 +151,48 @@ def house(w,p,i):
         box(-3,ceiling-1,-2,3,ceiling-1,-2,'spruce_planks')
         put(0,ceiling-1,-3,'me3a:star_tile')
         for u in (-1,1):box(u,1,0,u,4,0,'dark_oak_log')
+        # Carved gables and lit dormers. These are roof ornaments over closed rafters.
+        for side in (-1,1):
+            for t in range(1,d,3):
+                put(side*(a+1),ceiling-1,t,'stripped_spruce_log')
+                if t+2<d:
+                    for m in range(3):put(side*(a+1),ceiling-2-m,t+m,beam)
+            for t in range(1,d):
+                put(side*(a+1),ceiling,t,beam)
+            for t in range(-2,3):
+                put(side*(a+1),ceiling+3-abs(t),d//2+t,'me3a:star_tile' if not t else 'stripped_oak_log')
+            # Projecting mullions and solid shutters.
+            center=side*((a+1)//2+1)
+            for t in (-2,2):
+                box(center+t,2,-1,center+t,4,-1,'me3a:greenwood' if inn else 'stripped_spruce_log')
+            if p.style in ('house','post','inn','watch'):
+                u=(a-5)*side
+                if inn or i%2==0 or side<0:
+                    for t in range(-2,3):
+                        box(u+t,ceiling+2,0,u+t,ceiling+5-abs(t),2,wall)
+                        put(u+t,ceiling+3,0,'yellow_stained_glass' if abs(t)<2 else beam)
+                        box(u+t,ceiling+6-abs(t),-1,u+t,ceiling+6-abs(t),3,'dark_oak_planks')
+                    put(u,ceiling+4,0,'me3a:star_tile')
+        if inn:
+            for t in range(-6,7):
+                box(t,ceiling-2,-4,t,ceiling-2,-2,'dark_oak_planks')
+                put(t,ceiling-3,-4,'green_wool' if p.key=='dragon' else 'red_wool')
+                if t%3==0:put(t,ceiling-3,-4,'me3a:star_tile')
+            for t in (-6,6):
+                box(t,1,-4,t,ceiling-2,-4,'stripped_oak_log')
+                put(t,1,-4,'stone_bricks')
+                put(t,2,-5,'lantern')
+                box(t,1,-5,t,1,-5,'stone_bricks')
+            for t in (-5,-4,4,5):put(t,1,-3,'me3a:bench')
+        if p.style in ('forge','mill','barn','stable'):
+            for t in (-6,6):
+                put(t,1,-3,'hay_block' if p.style!='forge' else 'anvil')
+                put(t+1,1,-3,'me3a:millstone' if p.style=='mill' else 'crafting_table')
+        if p.style=='forge' or inn:
+            u=a-3
+            box(u,ceiling,4,u+1,ceiling+9,5,'brick_block')
+            box(u,ceiling+10,4,u+1,ceiling+10,5,'stone_bricks')
+            put(u,ceiling+11,4,'campfire')
     # A two-part vanilla door retains the game's interaction and collision.
     for h in (1,2):
         put(0,h,0,'warped_door' if hob else 'spruce_door',
@@ -135,7 +210,9 @@ def house(w,p,i):
     hall=3 if a>=12 else 2
     partition=len(p.rooms)==4
     if not partition:mid=d
+    split={s:(mid if not partition else max(7,min(d-7,mid+(s if i%3==1 else 0)))) for s in (-1,1)}
     for side in (-1,1):
+        mid=split[side]
         u=side*hall
         box(u,1,1,u,ceiling-1,d-1,wall)
         if partition:box(side*(hall+1),1,mid,side*(a-1),ceiling-1,mid,wall)
@@ -155,6 +232,7 @@ def house(w,p,i):
     hearth=False
     for j,role in enumerate(p.rooms):
         side=-1 if j%2==0 else 1
+        mid=split[side]
         lo,hi=(1,mid-1) if j<2 else (mid+1,d-1)
         cv=(lo+hi)//2
         outer=(a-1)*side
@@ -168,7 +246,13 @@ def house(w,p,i):
         put(hall*side,4,cv,'me3a:star_tile')
         for u in range(hall+1,a-1):
             for v in range(lo+1,hi):
-                if abs(v-cv)<=2:put(u*side,1,v,accent if (u+v+i)%5 else 'me3a:runner')
+                if abs(v-cv)<=2:
+                    border=u in (hall+1,a-2) or v in (lo+1,hi-1)
+                    put(u*side,1,v,'me3a:runner' if border else accent)
+        if i%3==2 and role in 'LKDT':
+            for t in (-2,2):box(hall*side,1,cv+t,hall*side,3,cv+t,AIR)
+        if role in 'LBKDS':
+            for t in (lo,hi):box(inner,ceiling-1,t,outer,ceiling-1,t,beam)
         lamp(center,cv,4)
         # Work wall, corner shelves and seating vary with trade and parcel.
         for v in (lo,hi):
@@ -235,6 +319,29 @@ def house(w,p,i):
                 furnish(center,2,first,'me3a:herbs' if role=='G' else 'me3a:pottery')
                 if role=='S':
                     box(outer,1,cv+1,outer,3,hi-1,'bookshelf')
+        # Supplemental built-ins keep a two-block line of sight from the passage.
+        def free(uu,vv):
+            val=NAMES[w.get(*xyz(uu,1,vv))]
+            return val.endswith((':air','_carpet',':runner'))
+        for k in range(hall+2,a-1):
+            u=k*side
+            if role in 'BSLW' and free(u,last):
+                furnish(u,1,last,'bookshelf')
+                for t in range(2,4 if role in 'SL' else 3):
+                    furnish(u,t,last,'bookshelf' if k%3 or t==2 else 'me3a:folio')
+            if role in 'KGA' and free(u,last):
+                furnish(u,1,last,'barrel')
+                furnish(u,2,last,['me3a:herbs','me3a:pottery','me3a:folio'][(k+i)%3])
+            if role in 'LDT' and free(u,first):
+                furnish(u,1,first,'me3a:bench' if k%4 else 'me3a:herbs')
+        if role in 'LBS' and a>=11:
+            for t in (-1,1):
+                if free(center+side,cv+t):furnish(center+side,1,cv+t,'me3a:ottoman')
+            if role=='B' and free(center,cv):
+                furnish(center,1,cv,'me3a:tea_table')
+        if role in 'FSWCA' and free(outer,cv-1):
+            furnish(outer,1,cv-1,'crafting_table')
+            furnish(outer,2,cv-1,'me3a:folio')
     x,z,X,Z=p.limits
-    w.buildings.append(dict(id=p.key,region=p.town,name=p.name,type=p.style,bounds=[x,64,z,X,64+ceiling+(5 if hob else d//2+6),Z],
+    w.buildings.append(dict(id=p.key,region=p.town,name=p.name,type=p.style,bounds=[x,64,z,X,64+ceiling+(5 if hob else max(d//2+6,11)),Z],
        entrances=[pos(0,0)],rooms=rooms,status='built; see validation report',frame='checks/'+p.key+'.png'))

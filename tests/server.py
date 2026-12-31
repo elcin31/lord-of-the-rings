@@ -52,7 +52,7 @@ max-threads=2
                     for x,z,b in [(-16,-16,'oak_planks'),(16,-16,'spruce_planks'),(16,16,'brick_block'),(-16,16,'stone_bricks')]:
                         command(f'testforblock {x} 69 {z} {b}')
                 else:
-                    for x,y,z,b in [(0,65,17,'warped_door'),(1,66,17,'me3a:greenwood'),(-2,65,18,'me3a:herbs'),(-13,65,21,'me3a:hearth'),(104,64,0,'oak_log'),(239,64,0,'spruce_planks'),(429,65,-17,'spruce_door')]:
+                    for x,y,z,b in [(0,65,17,'warped_door'),(1,66,17,'me3a:arch_e'),(-2,65,18,'me3a:herbs'),(-13,65,21,'me3a:hearth'),(104,64,0,'oak_log'),(239,64,0,'spruce_planks'),(429,65,-17,'spruce_door')]:
                         command(f'testforblock {x} {y} {z} {b}')
                     for i,key in enumerate(['atlas','light','ring','knife','sword','staff']):
                         command(f'replaceitem block 13 65 18 slot.container {i} me3a:{key}')

@@ -101,6 +101,9 @@ def landmarks(w,h):
         tree(w,x,64,47,r)
     for x,z in [(-18,10),(18,10),(-23,-10),(24,-11),(53,7),(54,-7),(-53,7),(-54,-8)]:
         tree(w,x,64,z,r)
+    for x,z in [(373,11),(372,-15),(406,-9),(411,12),(445,-12),(477,10),(481,-12),
+                (416,46),(439,45),(466,43),(434,-48),(462,-45),(388,-48)]:
+        tree(w,x,64,z,r)
     for x in [-86,-59,-27,8,31,59,83,382,404,446,475]:
         for z in (-4,4):lamp(x,z)
     for x,z in [(137,14),(164,26),(193,16),(265,-8),(307,-18),(339,-10),(515,3)]:lamp(x,z,ground(x,z))
@@ -121,6 +124,7 @@ def landmarks(w,h):
     for job,x,z,name in [('gardener',4,10,'Ива · Ivy'),('baker',-11,-4,'Тим · Tim'),('miller',73,-64,'Рут · Ruth'),
       ('host',2,-15,'Рябин · Rowan'),('watch',368,2,'Олден · Alden'),('smith',393,-8,'Терн · Thorn'),
       ('merchant',422,4,'Лина · Lina'),('host',427,-11,'Ясен · Ash'),
+      ('pony',8,2,'Корица · Cinnamon'),('hare',-21,24,'Лист · Leaf'),('goose',91,7,'Иней · Frost'),
       ('minecraft:sheep',44,-72,'Мята · Mint'),('minecraft:chicken',-60,44,'Пух · Down'),
       ('minecraft:horse',392,46,'Каштан · Chestnut'),('minecraft:horse',48,-80,'Овёс · Oats')]:
         box(x,65,z,x,67,z,'air')

@@ -87,8 +87,29 @@ add('pottery','Кувшин и миска','Pitcher and bowl',[C(2,0,4,9,8,11,7)
 add('umbrella','Трости у двери','Walking sticks',pot+[C(5,5,6,7,15,8,0),C(5,14,6,10,16,8,2),C(9,6,9,11,14,11,1)],8)
 add('millstone','Мельничный жёрнов','Quern',[C(2,0,2,14,5,14,7),C(1,5,1,15,10,15,6),C(6,10,6,10,14,10,0),
     C(7,13,7,16,15,9,1)],10)
-dump(RP/'textures/terrain_texture.json',dict(resource_pack_name='ME3A',texture_name='atlas.terrain',padding=8,num_mip_levels=4,texture_data=materials))
-dump(RP/'blocks.json',{'format_version':'1.19.30',**{p.stem.replace(p.stem,'me3a:'+p.stem):{'sound':'wood'} for p in (BP/'blocks').glob('*.json')}})
+# Seven carved sections around the real hinged 1x2 opening. Symmetric front/back relief.
+for u,h,part in [(-1,1,'sw'),(1,1,'se'),(-1,2,'w'),(1,2,'e'),(-1,3,'nw'),(1,3,'ne'),(0,3,'n')]:
+    parts=[]
+    for j in range(8):
+        dy=h-2+(j-3.5)/8
+        runs=[]
+        for k in range(8):
+            dx=u+(k-3.5)/8
+            radius=(dx*dx+dy*dy)**.5
+            m=11 if radius<1.26 else 2 if radius<1.36 else 0 if radius<1.56 else 1
+            if runs and runs[-1][1]==m:continue
+            runs.append((k,m))
+        runs.append((8,-1))
+        for (start,m),(end,_) in zip(runs,runs[1:]):
+            bevel={0:0,1:2,2:.5,11:1.75}[m]
+            parts.append(C(start*2,j*2,bevel,end*2,j*2+2,16-bevel,m))
+    add('arch_'+part,'Круглый наличник · '+part.upper(),'Round surround · '+part.upper(),parts)
+add('bench','Садовая скамья','Garden bench',table[1:]+[C(0,6,0,16,9,16,0),C(0,9,1,16,11,15,4),
+      C(0,8,13,16,16,16,1),C(0,12,12,16,15,14,4)],10)
+add('folio','Книги и свеча','Books and taper',[C(1,0,3,11,2,13,4),C(3,2,1,10,5,12,3),
+      C(1,5,4,12,7,14,0),C(2,7,5,11,8,13,5),C(12,0,7,16,2,11,2),C(13,2,8,15,11,10,5),C(13,11,8,15,14,10,8)],7,10)
+dump(RP/'textures/terrain_texture.json' ,dict(resource_pack_name='ME3A',texture_name='atlas.terrain',padding=8,num_mip_levels=4,texture_data=materials))
+dump(RP/'blocks.json',{'format_version':'1.19.30',**{'me3a:'+p.stem:{'sound':'wood'} for p in (BP/'blocks').glob('*.json')}})
 dump(Path('build/block_names.json'),labels)
 icon=Image.open(RP/'textures/blocks/star_tile.png').resize((256,256),Image.Resampling.NEAREST)
 for pack in [RP,BP,SK]:icon.save(pack/'pack_icon.png')

@@ -67,7 +67,7 @@ system.runInterval(()=>{
 world.afterEvents.playerLeave.subscribe(({playerId})=>{rings.delete(playerId);delay.delete(playerId);});
 world.afterEvents.entityDie.subscribe(({deadEntity})=>{rings.delete(deadEntity.id);});
 world.beforeEvents.playerInteractWithEntity.subscribe(({player,target})=>{
-  if (!target.typeId.startsWith("me3a:")) return;
+  if (!target.typeId.startsWith("me3a:") || ["me3a:goose","me3a:hare","me3a:pony"].includes(target.typeId)) return;
   const text={rawtext:[{text:(target.nameTag||"")+"  "},message(target.typeId.slice(5))]};
   system.run(()=>{if(player.isValid && ready(player,"talk",20)) player.sendMessage(text);});
 });
@@ -97,7 +97,7 @@ function town() {
     if (typeof saved==="string") {
       // Unloaded actors must never trigger a second spawn.
       const e=world.getEntity(saved);
-      if (e && kind.startsWith("me3a:") && Math.hypot(e.location.x-anchor.x,e.location.z-anchor.z)>9)
+      if (e && kind!=="me3a:pony" && kind.startsWith("me3a:") && Math.hypot(e.location.x-anchor.x,e.location.z-anchor.z)>9)
         e.tryTeleport(anchor,{checkForBlocks:true});
       return;
     }
