@@ -1,0 +1,22 @@
+[2026-12-31 13:05:52:460 INFO] Version: 1.26.70.3
+[2026-12-31 13:05:52:866 INFO] Pack Stack - [00] Middle-earth · The Third Age | Shire – Bree 0.1.0 · data (id: f1e0a9ea-4fc7-427e-bcc9-26be74fe5d6e, version: 0.1.0) @ worlds/Test/behavior_packs/ME3A
+[2026-12-31 13:05:54:237 INFO] Server started.
+[2026-12-31 13:05:58:473 INFO] Successfully found the block at 0,62,6.
+[2026-12-31 13:05:58:528 INFO] Successfully found the block at 0,65,6.
+[2026-12-31 13:05:58:578 INFO] Successfully found the block at 0,65,17.
+[2026-12-31 13:05:58:624 INFO] Successfully found the block at 1,66,17.
+[2026-12-31 13:05:58:678 INFO] Successfully found the block at -2,65,18.
+[2026-12-31 13:05:58:728 INFO] Successfully found the block at -13,65,21.
+[2026-12-31 13:05:58:778 INFO] Successfully found the block at 104,64,0.
+[2026-12-31 13:05:58:828 INFO] Successfully found the block at 239,64,0.
+[2026-12-31 13:05:58:879 INFO] Successfully found the block at 429,65,-17.
+[2026-12-31 13:05:58:928 INFO] Successfully found the block at 702,92,-32.
+[2026-12-31 13:05:58:979 INFO] Replaced slot.container slot 0 with 1 * item.me3a:atlas.name
+[2026-12-31 13:05:59:028 INFO] Replaced slot.container slot 1 with 1 * item.me3a:light.name
+[2026-12-31 13:05:59:078 INFO] Replaced slot.container slot 2 with 1 * item.me3a:ring.name
+[2026-12-31 13:05:59:128 INFO] Replaced slot.container slot 3 with 1 * item.me3a:knife.name
+[2026-12-31 13:05:59:179 INFO] Replaced slot.container slot 4 with 1 * item.me3a:sword.name
+[2026-12-31 13:05:59:228 INFO] Replaced slot.container slot 5 with 1 * item.me3a:staff.name
+[2026-12-31 13:05:59:278 INFO] Replaced slot.container slot 6 with 1 * Oak Boat
+[2026-12-31 13:05:59:328 INFO] Found Корица · Cinnamon, Тим · Tim, Ива · Ivy, Рябин · Rowan, Лист · Leaf, Пух · Down, Мята · Mint, Иней · Frost, Овёс · Oats, Рут · Ruth, Олден · Alden, Терн · Thorn, Каштан · Chestnut, Лина · Lina, Ясен · Ash
+Quit correctly

@@ -44,7 +44,7 @@ vm.runInNewContext(source,{world,system,stops,residents,ItemStack,EquipmentSlot:
 startup({itemComponentRegistry:{registerCustomComponent:(id,c)=>{assert.equal(id,"me3a:activate");use=c.onUse;}}});
 events[40]();events[40]();
 assert.equal(people.length,residents.length);
-assert.equal(a.inventory.length,6);assert.equal(b.inventory.length,6);
+assert.equal(a.inventory.length,7);assert.equal(b.inventory.length,7);
 function activate(source,k){source.held=new ItemStack("me3a:"+k);use({source,itemStack:source.held});}
 activate(a,"light");activate(a,"light");activate(b,"staff");activate(a,"ring");events[8]();
 assert.deepEqual(a.effects.map(e=>e[0]),["night_vision","invisibility"]);

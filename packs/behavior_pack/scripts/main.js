@@ -75,8 +75,9 @@ world.beforeEvents.playerInteractWithEntity.subscribe(({player,target})=>{
 function welcome(p) {
   if (p.getDynamicProperty("me3a:welcome")) return;
   const bag=p.getComponent("minecraft:inventory")?.container;
-  if (!bag || bag.emptySlotsCount<6) return;
+  if (!bag || bag.emptySlotsCount<7) return;
   for (const k of ["atlas","light","ring","staff","sword","knife"]) bag.addItem(new ItemStack("me3a:"+k));
+  bag.addItem(new ItemStack("minecraft:oak_boat"));
   p.setDynamicProperty("me3a:welcome",true);
   p.sendMessage(message("welcome"));
 }

@@ -24,6 +24,16 @@ def landmarks(w,h):
                     put(x,66,z,'lantern')
                     box(x,61,-2,x,63,2,'mossy_stone_bricks')
                 else:put(x,65,z,'spruce_fence')
+    # A low landing, accessible from the west bank of the Brandywine.
+    box(220,65,6,234,67,10,'air')
+    box(220,64,7,225,64,9,'oak_planks')
+    box(226,63,7,234,63,9,'spruce_planks')
+    box(226,64,7,234,64,9,'air')
+    for u in (226,230,234):
+        for v in (7,9):
+            box(u,59,v,u,64,v,'oak_log')
+            put(u,65,v,'lantern')
+    board(222,6,'Пристань\nBoats\nBrandywine')
     # Field walks around irrigation furrows.
     for x1,z1,x2,z2 in [(-86,-92,-48,-65),(-85,62,-41,90),(44,67,81,91),(1,-92,25,-67)]:
         for x in range(x1,x2+1):
@@ -109,7 +119,7 @@ def landmarks(w,h):
     for x,z in [(137,14),(164,26),(193,16),(265,-8),(307,-18),(339,-10),(515,3)]:lamp(x,z,ground(x,z))
     for x,z,msg in [(4,4,'Шир · Shire\nБэг-Энд +Z\nBag End  ↑\nБри / Bree +X'),(78,-5,'Мельница −Z\nMill 75 −70\nБри +X →'),
                    (215,4,'Брендивайн\nBrandywine\nБри → 214'),(348,3,'Бри →\nBree\nПони / Pony\n429 −17'),
-                   (434,-5,'Гарцующий\nпони −Z\nPrancing Pony'),(488,4,'Край карты\nEnd of map\n← Shire')]:
+                   (434,-5,'Гарцующий\nпони −Z\nPrancing Pony'),(488,4,'Заверть →\nWeathertop\n← Shire')]:
         board(x,z,msg,ground(x,z))
     for x,z in [(342,101),(373,119),(361,92)]:
         for dx,dz in [(-4,-5),(4,-5),(-4,5),(4,5)]:

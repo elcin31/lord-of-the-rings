@@ -11,7 +11,7 @@ from pathlib import Path
 
 FLOWERS='dandelion dandelion pink_tulip red_tulip oxeye_daisy cornflower allium poppy azure_bluet'.split()
 BOUNDS=(-176,-208,592,240)
-ROAD=[(-152,-12),(-118,-5),(-94,0),(110,0),(132,6),(153,19),(173,21),(198,8),(225,0),(256,0),(281,-11),(303,-13),(325,-9),(354,0),(494,0),(520,-3),(559,-14)]
+ROAD=[(-152,-12),(-118,-5),(-94,0),(110,0),(132,6),(153,19),(173,21),(198,8),(225,0),(256,0),(281,-11),(303,-13),(325,-9),(354,0),(494,0),(520,-3),(559,-14),(591,-14)]
 RIVERS=[[(119,-210),(114,-128),(98,-90),(97,-65),(106,-27),(104,0),(100,33),(104,58),(122,120),(137,180),(145,240)],
         [(238,-210),(252,-143),(228,-78),(239,-21),(239,22),(219,87),(231,131),(203,240)]]
 
@@ -125,8 +125,11 @@ def build():
             links={'minecraft:connection_'+side:bool(w.blocks[i+dx,j+dz,k]) for side,dx,dz in
                    [('north',0,-1),('south',0,1),('west',-1,0),('east',1,0)]}
             w.blocks[i,j,k]=block(name[10:],**links)
+    from .weather import extend,EAST
+    w,new_trees=extend(w)
+    trees+=new_trees
     dump(Path('docs/BUILDING_REGISTER.json'),w.buildings)
-    dump(Path('docs/WORLD_ATLAS.json'),dict(bounds=BOUNDS,seed=SEED,spawn=SPAWN,road=ROAD,rivers=RIVERS,
+    dump(Path('docs/WORLD_ATLAS.json'),dict(bounds=[w.x0,w.z0,w.x1,w.z1],seed=SEED,spawn=SPAWN,road=ROAD+EAST,rivers=RIVERS,
         trees=trees,waypoints=w.sites,residents=w.people,biomes=[1,3,4,7,29]))
     import json
     Path('packs/behavior_pack/scripts/route.js').write_text(

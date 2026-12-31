@@ -1,5 +1,5 @@
 from pathlib import Path
-import tempfile,sys
+import tempfile,sys,subprocess
 sys.path.insert(0,'src')
 from worldgen.bedrock import World,SPAWN
 from content import bundle
@@ -27,5 +27,7 @@ if __name__=='__main__':
     else:
         from worldgen.land import build
         w=build()
+    for tool in ('carpentry','fauna','satchel'):
+        subprocess.run([sys.executable,'art/source/'+tool+'.py'],check=True)
     with tempfile.TemporaryDirectory(dir='build') as temp:
         bundle(w,Path(temp)/'world',Path('build/proof' if is_proof else 'dist'))

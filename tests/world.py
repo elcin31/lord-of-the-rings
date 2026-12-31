@@ -79,8 +79,8 @@ def verify(vox,names,actors):
     # Conservative walk test. Doors may open, rugs pass, furniture is always solid.
     clear=np.array([s.endswith(('_carpet','_door',':runner',':air',':short_grass',':poppy',':dandelion',':cornflower',
             ':allium',':azure_bluet','_daisy','_tulip',':standing_sign')) for s in names])
-    support=np.array([s.split(':')[1] in 'grass_block stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
-    layer=vox[:,:,127:140]
+    support=np.array([s.split(':')[1] in 'grass_block star_tile cracked_stone_bricks stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
+    layer=vox[:,:,127:165]
     walk=support[layer[:,:,:-2]]&clear[layer[:,:,1:-1]]&clear[layer[:,:,2:]]
     valid=walk.any(axis=2)
     height=np.argmax(walk,axis=2).astype(int)+64
@@ -127,8 +127,10 @@ def verify(vox,names,actors):
     xc,zc=np.mgrid[x0:x1,z0:z1]
     near=np.abs(zc-np.interp(xc,*zip(*atlas['road'])))<3
     east=trace((-x0,-z0),valid&near)
+    print('furthest X',max(i+x0 for i,j in east))
     target([430,65,0],'East Road',east)
-    point=(430-x0,-z0); path=[]
+    target([702,93,-32],'Tower path',east)
+    point=(702-x0,-32-z0); path=[]
     while point in east:
         i,j=point;path.append([i+x0,int(height[i,j]),j+z0]);point=east[point]
     print('road steps',len(path)-1,'buildings',len(buildings),'rooms',sum(len(b['rooms']) for b in buildings),'errors',len(err))

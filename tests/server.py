@@ -1,5 +1,5 @@
 """Start the official BDS in a disposable directory on an empty allowlist."""
-import os, re, subprocess, sys, tempfile, time, zipfile
+import json, os, re, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path
 src=Path(sys.argv[1]).resolve()
 package=Path(sys.argv[2])
@@ -43,7 +43,7 @@ max-threads=2
                     if 'Server started.' in log.read_text() or p.poll()!=None:break
                     time.sleep(.25)
                 assert p.poll()==None and 'Server started.' in log.read_text(),log.read_text()[-2000:]
-                for idx,(x,z) in enumerate([(0,0)] if proof else [(0,0),(64,-80),(240,0),(432,0),(384,16),(-64,48),(104,0)]):
+                for idx,(x,z) in enumerate([(0,0)] if proof else [(0,0),(64,-80),(240,0),(432,0),(384,16),(-64,48),(104,0),(702,-32)]):
                     command(f'tickingarea add circle {x} 65 {z} 2 a{idx}')
                 time.sleep(4)
                 command('testforblock 0 62 6 gold_block')
@@ -52,10 +52,11 @@ max-threads=2
                     for x,z,b in [(-16,-16,'oak_planks'),(16,-16,'spruce_planks'),(16,16,'brick_block'),(-16,16,'stone_bricks')]:
                         command(f'testforblock {x} 69 {z} {b}')
                 else:
-                    for x,y,z,b in [(0,65,17,'warped_door'),(1,66,17,'me3a:arch_e'),(-2,65,18,'me3a:herbs'),(-13,65,21,'me3a:hearth'),(104,64,0,'oak_log'),(239,64,0,'spruce_planks'),(429,65,-17,'spruce_door')]:
+                    for x,y,z,b in [(0,65,17,'warped_door'),(1,66,17,'me3a:arch_e'),(-2,65,18,'me3a:herbs'),(-13,65,21,'me3a:hearth'),(104,64,0,'oak_log'),(239,64,0,'spruce_planks'),(429,65,-17,'spruce_door'),(702,92,-32,'me3a:star_tile')]:
                         command(f'testforblock {x} {y} {z} {b}')
                     for i,key in enumerate(['atlas','light','ring','knife','sword','staff']):
                         command(f'replaceitem block 13 65 18 slot.container {i} me3a:{key}')
+                    command('replaceitem block 13 65 18 slot.container 6 minecraft:oak_boat')
                 command('testfor @e')
                 command('tickingarea remove_all')
                 time.sleep(2)
@@ -64,3 +65,15 @@ max-threads=2
             finally:
                 if p.poll()==None:p.kill()
         print('\n'.join(s for s in log.read_text().splitlines() if re.search('ERROR|Error|Scripting|WARN|found|Found|match|correctly|Pack Stack|successfully tested|Block at',s))[:4500])
+
+        text=log.read_text()
+        assert 'ERROR]' not in text and 'Quit correctly' in text
+        assert text.count('Successfully found the block at')==(6 if proof else 10)
+        if proof:
+            assert 'Found Aster' in text
+        else:
+            assert text.count('Replaced slot.container slot')==7
+            found=next(s.split('Found ')[1] for s in text.splitlines() if ' INFO] Found ' in s)
+            assert sorted(found.split(', '))==sorted(p['name'] for p in json.load(open('docs/WORLD_ATLAS.json'))['residents'])
+            report=[line for line in text.splitlines() if re.search('Version: |Server started|Successfully found|Replaced slot| INFO] Found |Quit correctly|Remaining|Pack Stack',line)]
+            Path('docs/checks/bds-'+str(run)+'.txt').write_text('\n'.join(report)+'\n')
