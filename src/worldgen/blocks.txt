@@ -5,3 +5,4 @@ glass yellow_stained_glass orange_stained_glass lime_stained_glass white_terraco
 red_carpet yellow_carpet green_carpet blue_carpet brown_carpet white_carpet magenta_carpet cyan_carpet red_wool green_wool yellow_wool white_wool blue_wool cyan_wool
 short_grass dandelion allium pink_tulip red_tulip oxeye_daisy cornflower poppy azure_bluet wheat farmland hay_block pumpkin melon_block
 barrel bookshelf bed crafting_table smoker blast_furnace cartography_table loom anvil composter cake lantern campfire standing_sign glowstone shroomlight sea_lantern gold_block copper_block lapis_block blackstone
+warped_door stripped_dark_oak_log polished_granite mud_bricks dark_oak_stairs acacia_stairs dark_oak_slab

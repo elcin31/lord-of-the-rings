@@ -1,4 +1,9 @@
 {
+  "acacia_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": false,
+    "weirdo_direction": 0
+  },
   "air": {},
   "allium": {},
   "andesite": {},
@@ -89,6 +94,14 @@
     "pillar_axis": "y"
   },
   "dark_oak_planks": {},
+  "dark_oak_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "dark_oak_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": false,
+    "weirdo_direction": 0
+  },
   "deepslate_bricks": {},
   "dirt": {},
   "farmland": {
@@ -122,6 +135,7 @@
   "moss_block": {},
   "mossy_cobblestone": {},
   "mossy_stone_bricks": {},
+  "mud_bricks": {},
   "oak_fence": {
     "minecraft:connection_east": false,
     "minecraft:connection_north": false,
@@ -147,6 +161,7 @@
   "pink_tulip": {},
   "polished_andesite": {},
   "polished_deepslate": {},
+  "polished_granite": {},
   "poppy": {},
   "pumpkin": {
     "minecraft:cardinal_direction": "south"
@@ -195,6 +210,9 @@
     "weirdo_direction": 0
   },
   "stone_bricks": {},
+  "stripped_dark_oak_log": {
+    "pillar_axis": "y"
+  },
   "stripped_oak_log": {
     "pillar_axis": "y"
   },
@@ -202,6 +220,12 @@
     "pillar_axis": "y"
   },
   "tuff": {},
+  "warped_door": {
+    "door_hinge_bit": false,
+    "minecraft:cardinal_direction": "south",
+    "open_bit": false,
+    "upper_block_bit": false
+  },
   "water": {
     "liquid_depth": 0
   },

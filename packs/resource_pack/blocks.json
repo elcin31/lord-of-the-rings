@@ -1,0 +1,39 @@
+{
+  "format_version": "1.19.30",
+  "me3a:tea_table": {
+    "sound": "wood"
+  },
+  "me3a:star_tile": {
+    "sound": "wood"
+  },
+  "me3a:planter": {
+    "sound": "wood"
+  },
+  "me3a:umbrella": {
+    "sound": "wood"
+  },
+  "me3a:hearth": {
+    "sound": "wood"
+  },
+  "me3a:greenwood": {
+    "sound": "wood"
+  },
+  "me3a:pottery": {
+    "sound": "wood"
+  },
+  "me3a:herbs": {
+    "sound": "wood"
+  },
+  "me3a:millstone": {
+    "sound": "wood"
+  },
+  "me3a:runner": {
+    "sound": "wood"
+  },
+  "me3a:pie_table": {
+    "sound": "wood"
+  },
+  "me3a:ottoman": {
+    "sound": "wood"
+  }
+}

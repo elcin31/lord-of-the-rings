@@ -41,6 +41,7 @@ def bundle(w,folder,dest):
         uid=json.loads((p/'manifest.json').read_text())['header']['uuid']
         dump(folder/('world_'+name+'_packs.json'),[dict(pack_id=uid,version=VER)])
         shutil.copytree(p,folder/(name+'_packs')/'ME3A')
+    if dest.name=='proof':shutil.copyfile('tests/proof.js',folder/'behavior_packs/ME3A/scripts/main.js')
     if Path('build/world_icon.jpeg').exists():shutil.copyfile('build/world_icon.jpeg',folder/'world_icon.jpeg')
     out=dest/(BASE+'.mcworld')
     archive(out,tree(folder))

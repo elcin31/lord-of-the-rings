@@ -1,0 +1,20 @@
+{
+  "resource_pack_name": "ME3A",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "me3a_craft": {
+      "textures": "textures/blocks/craft"
+    },
+    "me3a_greenwood": {
+      "textures": "textures/blocks/greenwood"
+    },
+    "me3a_star_tile": {
+      "textures": "textures/blocks/star_tile"
+    },
+    "me3a_hearth": {
+      "textures": "textures/blocks/hearth"
+    }
+  }
+}
