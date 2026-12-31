@@ -110,6 +110,11 @@ class Painter:
         self.k=list(CAST).index(key)
         self.c=CAST[key]
         self.pal=colors(self.c)
+        # Dark curls catch a warm glint without turning into silver flecks.
+        if key not in ('mage','elf'):
+            base=self.pal['h'][4]
+            for i,t in enumerate((.13,.31,.48),5):
+                self.pal['h'][i]=mix(base,(247,171,93),t)
         self.out=Image.new('RGBA',(64,64))
     def pigment(self,s,q):
         return self.pal[s.lower()][max(0,min(7,q+2*s.isupper()))]+(255,)

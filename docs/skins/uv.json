@@ -472,7 +472,7 @@
           "bottom": 3
         }
       },
-      "sha256": "96c32ffd9a7721ca6654218515b37369f6e5d16abb0ee7c07f209f855f0d0149"
+      "sha256": "99bafd49490c901c0f8de9d634da06a8aa621ca39f67d2b2f8bbca0ea1b94c5e"
     },
     "baker": {
       "outer": {
@@ -531,7 +531,7 @@
           "bottom": 3
         }
       },
-      "sha256": "929b2d5b6206ed4d7b756bb2ceda2bc25e4f16070d52c12f6052ea173cd5cb01"
+      "sha256": "de625cc3a5d553566d349ea5118b2230f873916632ce31491cef3a68613737b6"
     },
     "miller": {
       "outer": {
@@ -590,7 +590,7 @@
           "bottom": 3
         }
       },
-      "sha256": "7eb8395857b5d56d844a311945c2c8fc4f5e4e53645924de26fcf4157fb485c7"
+      "sha256": "b95bb24d482da6934ddbf6ef4778a915869eaacabf7fa634fa0b0cc5a3932041"
     },
     "host": {
       "outer": {
@@ -649,7 +649,7 @@
           "bottom": 3
         }
       },
-      "sha256": "7b7a3e828b4b140d515ac3096c2d6d8433cc025071744f6e2593087f65f257fa"
+      "sha256": "6d43299912ff54557a6cea3e60f4dedf2a05123e54a3d8ccc598fdad7fd6bbd8"
     },
     "watch": {
       "outer": {
@@ -708,7 +708,7 @@
           "bottom": 3
         }
       },
-      "sha256": "6fb68fb91938eafc5ca05845f55c77b3cb2e2c81a7d97f1528928026c80e23de"
+      "sha256": "8ba9e62b0ffd22bceaf2b5c389d92a72b10d411aba74780560009b7a0adaaeb7"
     },
     "smith": {
       "outer": {
@@ -826,7 +826,7 @@
           "bottom": 3
         }
       },
-      "sha256": "f8a092b0d629aa3cc7713f0ad5e9450a0ca5fd63df478eb428e84cf3158e290d"
+      "sha256": "792b0c730f5e39bd425d1f25a1c5008448ad436fa490db1352d676d055daff8a"
     },
     "hobbit": {
       "outer": {
@@ -885,7 +885,7 @@
           "bottom": 3
         }
       },
-      "sha256": "3d5458486453a36f0e9f227fe16d51f2563ae57ea340168f11a69bb8bd2e2d88"
+      "sha256": "757253faf7dc147b9e79b405597d86bc3caa16e7b63c116df211ce54a9fc7949"
     },
     "elf": {
       "outer": {
@@ -1003,7 +1003,7 @@
           "bottom": 3
         }
       },
-      "sha256": "82510dbfd00db2c013dbf0dc9b741e4f1e9dac91971bba8f928227b1594c8c3d"
+      "sha256": "b0245e49ed7f16b97f11638dcf73dedd012651c59c38e04dc6709059e2bf908f"
     },
     "gondor": {
       "outer": {
@@ -1062,7 +1062,7 @@
           "bottom": 3
         }
       },
-      "sha256": "1b29223548aa5ffab0ab78a31d21aaa9582501ff9d97c2a5f30e935883c21d77"
+      "sha256": "e42eae683b2cf3007e933ab962a36bc6d9af737d4359717ead9040030e3f563a"
     },
     "mage": {
       "outer": {
@@ -1180,7 +1180,7 @@
           "bottom": 3
         }
       },
-      "sha256": "4455d1a6c9689074bec70bcf29d7183b74072950f2fe34232da52ef8df122e91"
+      "sha256": "e536c9cee270ed6a267f271266563d54963b8a77ecc3178d97a2b8982cb0125f"
     }
   }
 }

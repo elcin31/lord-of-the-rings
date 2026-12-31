@@ -69,3 +69,25 @@ if __name__=='__main__':
     assert all(after[k]['sha256']!=before[k]['sha256'] for k in before)
     Path('docs/skins').mkdir(exist_ok=True)
     Path('docs/skins/uv.json').write_text(json.dumps({'0.1.0':before,'0.2.0':after},indent=2)+'\n')
+
+    # Relate the UV boxes used by the depth-buffer renderer to the measured
+    # regions. The west side is the wearer's right when looking toward -Z.
+    import sys
+    sys.path.insert(0,'tools')
+    import portraits
+    normal={(0,0,-1):'front',(0,0,1):'back',(-1,0,0):'right',(1,0,0):'left',
+            (0,1,0):'top',(0,-1,0):'bottom'}
+    for idx,box in enumerate(portraits.classic()):
+        table=regions(list(UV)[idx//2],idx%2)
+        actual={}
+        for vertices,n,uv in portraits.faces(box):
+            assert np.dot(np.cross(*vertices[1:]),n)!=0
+            name=normal[tuple(n)]
+            if name in ('front','back'):
+                assert np.sign(vertices[1,0])==(1 if name=='front' else -1)
+            if name in ('left','right'):
+                assert np.sign(vertices[1,2])==(1 if name=='left' else -1)
+            if not n[1]:assert vertices[2,1]<0
+            actual[name]=tuple(uv)
+        assert actual==table
+    print('13 Classic skins, 936 UV faces, both layers, alpha and projection: OK')
