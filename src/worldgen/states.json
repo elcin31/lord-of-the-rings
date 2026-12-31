@@ -1,0 +1,224 @@
+{
+  "air": {},
+  "allium": {},
+  "andesite": {},
+  "anvil": {
+    "minecraft:cardinal_direction": "south"
+  },
+  "azalea_leaves": {
+    "persistent_bit": true,
+    "update_bit": false
+  },
+  "azalea_leaves_flowered": {
+    "persistent_bit": true,
+    "update_bit": false
+  },
+  "azure_bluet": {},
+  "barrel": {
+    "facing_direction": 1,
+    "open_bit": false
+  },
+  "bed": {
+    "direction": 0,
+    "head_piece_bit": false,
+    "occupied_bit": false
+  },
+  "bedrock": {
+    "infiniburn_bit": false
+  },
+  "birch_leaves": {
+    "persistent_bit": true,
+    "update_bit": false
+  },
+  "birch_log": {
+    "pillar_axis": "y"
+  },
+  "birch_planks": {},
+  "blackstone": {},
+  "blast_furnace": {
+    "minecraft:cardinal_direction": "south"
+  },
+  "blue_carpet": {},
+  "blue_wool": {},
+  "bookshelf": {},
+  "brick_block": {},
+  "brown_carpet": {},
+  "cake": {
+    "bite_counter": 0
+  },
+  "calcite": {},
+  "campfire": {
+    "extinguished": false,
+    "minecraft:cardinal_direction": "south"
+  },
+  "cartography_table": {},
+  "cherry_leaves": {
+    "persistent_bit": true,
+    "update_bit": false
+  },
+  "cherry_log": {
+    "pillar_axis": "y"
+  },
+  "cherry_planks": {},
+  "coarse_dirt": {},
+  "cobblestone": {},
+  "cobblestone_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "composter": {
+    "composter_fill_level": 0
+  },
+  "copper_block": {},
+  "cornflower": {},
+  "cracked_stone_bricks": {},
+  "crafting_table": {},
+  "cyan_carpet": {},
+  "cyan_wool": {},
+  "dandelion": {},
+  "dark_oak_door": {
+    "door_hinge_bit": false,
+    "minecraft:cardinal_direction": "south",
+    "open_bit": false,
+    "upper_block_bit": false
+  },
+  "dark_oak_leaves": {
+    "persistent_bit": true,
+    "update_bit": false
+  },
+  "dark_oak_log": {
+    "pillar_axis": "y"
+  },
+  "dark_oak_planks": {},
+  "deepslate_bricks": {},
+  "dirt": {},
+  "farmland": {
+    "moisturized_amount": 7
+  },
+  "glass": {},
+  "glowstone": {},
+  "gold_block": {},
+  "grass_block": {},
+  "grass_path": {},
+  "gravel": {},
+  "green_carpet": {},
+  "green_terracotta": {},
+  "green_wool": {},
+  "hay_block": {
+    "deprecated": 0,
+    "pillar_axis": "y"
+  },
+  "lantern": {
+    "hanging": false
+  },
+  "lapis_block": {},
+  "light_gray_terracotta": {},
+  "lime_stained_glass": {},
+  "loom": {
+    "direction": 0
+  },
+  "magenta_carpet": {},
+  "mangrove_planks": {},
+  "melon_block": {},
+  "moss_block": {},
+  "mossy_cobblestone": {},
+  "mossy_stone_bricks": {},
+  "oak_fence": {
+    "minecraft:connection_east": false,
+    "minecraft:connection_north": false,
+    "minecraft:connection_south": false,
+    "minecraft:connection_west": false
+  },
+  "oak_leaves": {
+    "persistent_bit": true,
+    "update_bit": false
+  },
+  "oak_log": {
+    "pillar_axis": "y"
+  },
+  "oak_planks": {},
+  "oak_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": false,
+    "weirdo_direction": 0
+  },
+  "orange_stained_glass": {},
+  "orange_terracotta": {},
+  "oxeye_daisy": {},
+  "pink_tulip": {},
+  "polished_andesite": {},
+  "polished_deepslate": {},
+  "poppy": {},
+  "pumpkin": {
+    "minecraft:cardinal_direction": "south"
+  },
+  "red_carpet": {},
+  "red_tulip": {},
+  "red_wool": {},
+  "sand": {},
+  "sea_lantern": {},
+  "short_grass": {},
+  "shroomlight": {},
+  "smoker": {
+    "minecraft:cardinal_direction": "south"
+  },
+  "spruce_door": {
+    "door_hinge_bit": false,
+    "minecraft:cardinal_direction": "south",
+    "open_bit": false,
+    "upper_block_bit": false
+  },
+  "spruce_fence": {
+    "minecraft:connection_east": false,
+    "minecraft:connection_north": false,
+    "minecraft:connection_south": false,
+    "minecraft:connection_west": false
+  },
+  "spruce_log": {
+    "pillar_axis": "y"
+  },
+  "spruce_planks": {},
+  "spruce_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "spruce_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": false,
+    "weirdo_direction": 0
+  },
+  "standing_sign": {
+    "ground_sign_direction": 0
+  },
+  "stone": {},
+  "stone_brick_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": false,
+    "weirdo_direction": 0
+  },
+  "stone_bricks": {},
+  "stripped_oak_log": {
+    "pillar_axis": "y"
+  },
+  "stripped_spruce_log": {
+    "pillar_axis": "y"
+  },
+  "tuff": {},
+  "water": {
+    "liquid_depth": 0
+  },
+  "wheat": {
+    "growth": 7
+  },
+  "white_carpet": {},
+  "white_terracotta": {},
+  "white_wool": {},
+  "wooden_door": {
+    "door_hinge_bit": false,
+    "minecraft:cardinal_direction": "south",
+    "open_bit": false,
+    "upper_block_bit": false
+  },
+  "yellow_carpet": {},
+  "yellow_stained_glass": {},
+  "yellow_terracotta": {},
+  "yellow_wool": {}
+}

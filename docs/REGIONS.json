@@ -1,0 +1,29 @@
+{
+  "epoch": "3018 T.A., early September",
+  "coordinates": "+X east, +Z south. Design anchors only. See WORLD_ATLAS.json for built locations.",
+  "extent_goal": [-1024,-1024,3071,2047],
+  "routes": [
+    ["Grey Havens","Hobbiton","Bree","Weathertop","Rivendell","Caradhras","Lorien"],
+    ["Rivendell","West Gate","Moria","Lorien","Fangorn","Edoras","Minas Tirith","Osgiliath","Minas Morgul","Cirith Ungol","Mount Doom"],
+    ["Edoras","Helm's Deep","Isengard","Dunland"],
+    ["Lorien","Mirkwood","Woodland Realm","Lake-town","Dale","Erebor"],
+    ["Bree","Fornost","Annuminas"],
+    ["Osgiliath","Ithilien","Black Gate","Udun","Barad-dur"]
+  ],
+  "anchors": {
+    "Grey Havens":[-720,26],"Annuminas":[110,-480],"Fornost":[420,-540],
+    "Hobbiton":[0,0],"Bree":[432,0],"Old Forest":[295,100],"Barrows":[360,96],
+    "Weathertop":[702,-32],"Rivendell":[1120,-222],"Caradhras":[1420,142],
+    "West Gate":[1290,232],"Moria":[1450,252],"Lorien":[1690,350],
+    "Dunland":[1010,690],"Fangorn":[1536,780],"Isengard":[1240,880],
+    "Helm's Deep":[1280,1140],"Edoras":[1510,1190],"Minas Tirith":[2020,1510],
+    "Osgiliath":[2240,1490],"Pelargir":[1900,1860],"Ithilien":[2310,1220],
+    "Minas Morgul":[2420,1480],"Cirith Ungol":[2500,1470],"Black Gate":[2400,940],
+    "Udun":[2530,1030],"Barad-dur":[2840,1200],"Mount Doom":[2700,1290],
+    "Mirkwood":[2100,-170],"Woodland Realm":[2250,-660],"Lake-town":[2520,-515],
+    "Dale":[2580,-690],"Erebor":[2590,-845]
+  },
+  "rivers": {"Anduin":[[1720,-1010],[1830,70],[1820,520],[2120,860],[2240,1490],[1900,1860],[1510,2030]],"Brandywine":[[245,-445],[239,0],[189,250],[-95,640]]},
+  "ridges": {"Misty Mountains":[[1350,-980],[1420,142],[1450,252],[1280,833]],"White Mountains":[[1050,1290],[1730,1350],[2010,1500]],"Mordor":[[2970,1020],[2400,940],[2420,1480],[2460,1730],[3020,1820]]},
+  "coast":[[-620,-1020],[-730,0],[-450,570],[120,1060],[950,1650],[1510,2030]]
+}
