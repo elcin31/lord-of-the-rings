@@ -1,12 +1,12 @@
 {
   "format_version": 1,
   "header": {
-    "name": "Middle-earth · The Third Age | Shire – Bree 0.1.0 · skin_pack",
+    "name": "Middle-earth · The Third Age | Shire – Bree 0.2.0 · skin_pack",
     "description": "Shire – Bree | Шир – Бри",
     "uuid": "7791b5b3-ec5c-4425-84bf-11c46d570867",
     "version": [
       0,
-      1,
+      2,
       0
     ]
   },
@@ -16,7 +16,7 @@
       "uuid": "249bd8de-d6d7-46b9-9af0-7358f2fdf35a",
       "version": [
         0,
-        1,
+        2,
         0
       ]
     }

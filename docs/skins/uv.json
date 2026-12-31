@@ -1,0 +1,1186 @@
+{
+  "0.1.0": {
+    "gardener": {
+      "outer": {
+        "head": {
+          "total": 253,
+          "front": 20,
+          "back": 64,
+          "right": 22,
+          "left": 19,
+          "top": 64,
+          "bottom": 64
+        },
+        "coat": {
+          "total": 120,
+          "front": 24,
+          "back": 96,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        }
+      },
+      "sha256": "62c68ab233087ae5ef91f55b8a07e86056ee7e949dd5d9e2c2d59d8ffb4e2b96"
+    },
+    "baker": {
+      "outer": {
+        "head": {
+          "total": 204,
+          "front": 19,
+          "back": 19,
+          "right": 19,
+          "left": 19,
+          "top": 64,
+          "bottom": 64
+        },
+        "coat": {
+          "total": 60,
+          "front": 60,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        }
+      },
+      "sha256": "a0b29da5b94eb851a13b3c84865f1f8c178dea326e87b5daae4d7b7e10a0e4b4"
+    },
+    "miller": {
+      "outer": {
+        "head": {
+          "total": 254,
+          "front": 21,
+          "back": 64,
+          "right": 23,
+          "left": 18,
+          "top": 64,
+          "bottom": 64
+        },
+        "coat": {
+          "total": 120,
+          "front": 24,
+          "back": 96,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        }
+      },
+      "sha256": "f5b4c24181514ae6d25efdd485907b54ec4375b4fa8b10d37363176942646528"
+    },
+    "host": {
+      "outer": {
+        "head": {
+          "total": 227,
+          "front": 36,
+          "back": 20,
+          "right": 23,
+          "left": 20,
+          "top": 64,
+          "bottom": 64
+        },
+        "coat": {
+          "total": 60,
+          "front": 60,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        }
+      },
+      "sha256": "88630d1d79b99a6e2fdeb154230fe65a4249ca5d1cf680aad5f3ad2f332614bc"
+    },
+    "watch": {
+      "outer": {
+        "head": {
+          "total": 226,
+          "front": 34,
+          "back": 20,
+          "right": 22,
+          "left": 22,
+          "top": 64,
+          "bottom": 64
+        },
+        "coat": {
+          "total": 120,
+          "front": 24,
+          "back": 96,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        }
+      },
+      "sha256": "7e256620ad32d54b576a29c5754fbb31f4711d1b99405fd48fa3af173fcb6c87"
+    },
+    "smith": {
+      "outer": {
+        "head": {
+          "total": 221,
+          "front": 35,
+          "back": 20,
+          "right": 19,
+          "left": 19,
+          "top": 64,
+          "bottom": 64
+        },
+        "coat": {
+          "total": 60,
+          "front": 60,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        }
+      },
+      "sha256": "789e71a93929ed5b563c539f180da97a5f30a9c09ec240ae76bac771166fc432"
+    },
+    "merchant": {
+      "outer": {
+        "head": {
+          "total": 257,
+          "front": 21,
+          "back": 64,
+          "right": 23,
+          "left": 21,
+          "top": 64,
+          "bottom": 64
+        },
+        "coat": {
+          "total": 120,
+          "front": 24,
+          "back": 96,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_arm": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "right_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "left_leg": {
+          "total": 0,
+          "front": 0,
+          "back": 0,
+          "right": 0,
+          "left": 0,
+          "top": 0,
+          "bottom": 0
+        }
+      },
+      "sha256": "d5493443816024667141433550934c80b38c5851c607eb7b9eeaec1a527ab84e"
+    }
+  },
+  "0.2.0": {
+    "gardener": {
+      "outer": {
+        "head": {
+          "total": 218,
+          "front": 17,
+          "back": 48,
+          "right": 50,
+          "left": 50,
+          "top": 45,
+          "bottom": 8
+        },
+        "coat": {
+          "total": 205,
+          "front": 63,
+          "back": 58,
+          "right": 24,
+          "left": 20,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 90,
+          "front": 18,
+          "back": 17,
+          "right": 20,
+          "left": 17,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 125,
+          "front": 26,
+          "back": 26,
+          "right": 26,
+          "left": 29,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 77,
+          "front": 20,
+          "back": 12,
+          "right": 26,
+          "left": 8,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 77,
+          "front": 20,
+          "back": 12,
+          "right": 8,
+          "left": 26,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "96c32ffd9a7721ca6654218515b37369f6e5d16abb0ee7c07f209f855f0d0149"
+    },
+    "baker": {
+      "outer": {
+        "head": {
+          "total": 256,
+          "front": 28,
+          "back": 51,
+          "right": 53,
+          "left": 52,
+          "top": 64,
+          "bottom": 8
+        },
+        "coat": {
+          "total": 198,
+          "front": 72,
+          "back": 42,
+          "right": 20,
+          "left": 24,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 90,
+          "front": 18,
+          "back": 17,
+          "right": 20,
+          "left": 17,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 89,
+          "front": 17,
+          "back": 17,
+          "right": 17,
+          "left": 20,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 80,
+          "front": 23,
+          "back": 12,
+          "right": 26,
+          "left": 8,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 80,
+          "front": 23,
+          "back": 12,
+          "right": 8,
+          "left": 26,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "929b2d5b6206ed4d7b756bb2ceda2bc25e4f16070d52c12f6052ea173cd5cb01"
+    },
+    "miller": {
+      "outer": {
+        "head": {
+          "total": 267,
+          "front": 26,
+          "back": 55,
+          "right": 53,
+          "left": 53,
+          "top": 64,
+          "bottom": 16
+        },
+        "coat": {
+          "total": 195,
+          "front": 54,
+          "back": 57,
+          "right": 24,
+          "left": 20,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 122,
+          "front": 24,
+          "back": 28,
+          "right": 28,
+          "left": 24,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 106,
+          "front": 20,
+          "back": 24,
+          "right": 20,
+          "left": 24,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 82,
+          "front": 25,
+          "back": 12,
+          "right": 26,
+          "left": 8,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 82,
+          "front": 25,
+          "back": 12,
+          "right": 8,
+          "left": 26,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "7eb8395857b5d56d844a311945c2c8fc4f5e4e53645924de26fcf4157fb485c7"
+    },
+    "host": {
+      "outer": {
+        "head": {
+          "total": 255,
+          "front": 32,
+          "back": 47,
+          "right": 53,
+          "left": 53,
+          "top": 46,
+          "bottom": 24
+        },
+        "coat": {
+          "total": 191,
+          "front": 56,
+          "back": 51,
+          "right": 20,
+          "left": 24,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 89,
+          "front": 17,
+          "back": 17,
+          "right": 20,
+          "left": 17,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 89,
+          "front": 17,
+          "back": 17,
+          "right": 17,
+          "left": 20,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 62,
+          "front": 17,
+          "back": 12,
+          "right": 14,
+          "left": 8,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 71,
+          "front": 17,
+          "back": 12,
+          "right": 8,
+          "left": 23,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "7b7a3e828b4b140d515ac3096c2d6d8433cc025071744f6e2593087f65f257fa"
+    },
+    "watch": {
+      "outer": {
+        "head": {
+          "total": 296,
+          "front": 44,
+          "back": 52,
+          "right": 56,
+          "left": 56,
+          "top": 64,
+          "bottom": 24
+        },
+        "coat": {
+          "total": 220,
+          "front": 60,
+          "back": 56,
+          "right": 34,
+          "left": 30,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 170,
+          "front": 38,
+          "back": 38,
+          "right": 38,
+          "left": 38,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 170,
+          "front": 38,
+          "back": 38,
+          "right": 38,
+          "left": 38,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 124,
+          "front": 29,
+          "back": 30,
+          "right": 36,
+          "left": 18,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 125,
+          "front": 29,
+          "back": 31,
+          "right": 18,
+          "left": 36,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "6fb68fb91938eafc5ca05845f55c77b3cb2e2c81a7d97f1528928026c80e23de"
+    },
+    "smith": {
+      "outer": {
+        "head": {
+          "total": 259,
+          "front": 36,
+          "back": 47,
+          "right": 53,
+          "left": 53,
+          "top": 46,
+          "bottom": 24
+        },
+        "coat": {
+          "total": 176,
+          "front": 56,
+          "back": 36,
+          "right": 20,
+          "left": 24,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 126,
+          "front": 27,
+          "back": 26,
+          "right": 29,
+          "left": 26,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 114,
+          "front": 24,
+          "back": 24,
+          "right": 24,
+          "left": 24,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 120,
+          "front": 33,
+          "back": 22,
+          "right": 36,
+          "left": 18,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 120,
+          "front": 33,
+          "back": 22,
+          "right": 18,
+          "left": 36,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "94c61e18f6200dd393cd26bc4d59bb55166454bcc92d4aaecf4e881de1ea4c2f"
+    },
+    "merchant": {
+      "outer": {
+        "head": {
+          "total": 270,
+          "front": 30,
+          "back": 55,
+          "right": 53,
+          "left": 52,
+          "top": 64,
+          "bottom": 16
+        },
+        "coat": {
+          "total": 209,
+          "front": 61,
+          "back": 50,
+          "right": 31,
+          "left": 27,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 122,
+          "front": 24,
+          "back": 28,
+          "right": 28,
+          "left": 24,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 126,
+          "front": 25,
+          "back": 29,
+          "right": 25,
+          "left": 29,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 134,
+          "front": 35,
+          "back": 34,
+          "right": 36,
+          "left": 18,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 133,
+          "front": 35,
+          "back": 33,
+          "right": 18,
+          "left": 36,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "f8a092b0d629aa3cc7713f0ad5e9450a0ca5fd63df478eb428e84cf3158e290d"
+    },
+    "hobbit": {
+      "outer": {
+        "head": {
+          "total": 221,
+          "front": 21,
+          "back": 47,
+          "right": 50,
+          "left": 50,
+          "top": 45,
+          "bottom": 8
+        },
+        "coat": {
+          "total": 234,
+          "front": 64,
+          "back": 72,
+          "right": 27,
+          "left": 31,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 106,
+          "front": 20,
+          "back": 24,
+          "right": 24,
+          "left": 20,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 106,
+          "front": 20,
+          "back": 24,
+          "right": 20,
+          "left": 24,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 79,
+          "front": 17,
+          "back": 29,
+          "right": 14,
+          "left": 8,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 89,
+          "front": 17,
+          "back": 30,
+          "right": 8,
+          "left": 23,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "3d5458486453a36f0e9f227fe16d51f2563ae57ea340168f11a69bb8bd2e2d88"
+    },
+    "elf": {
+      "outer": {
+        "head": {
+          "total": 237,
+          "front": 22,
+          "back": 52,
+          "right": 50,
+          "left": 51,
+          "top": 46,
+          "bottom": 16
+        },
+        "coat": {
+          "total": 246,
+          "front": 75,
+          "back": 67,
+          "right": 34,
+          "left": 30,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 138,
+          "front": 29,
+          "back": 32,
+          "right": 31,
+          "left": 28,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 124,
+          "front": 25,
+          "back": 29,
+          "right": 24,
+          "left": 28,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 135,
+          "front": 35,
+          "back": 35,
+          "right": 36,
+          "left": 18,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 135,
+          "front": 35,
+          "back": 35,
+          "right": 18,
+          "left": 36,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "7bf398ec3c4032916474225a69585f0b0932b2791c7bb517aafa779404c2abc1"
+    },
+    "dwarf": {
+      "outer": {
+        "head": {
+          "total": 278,
+          "front": 41,
+          "back": 52,
+          "right": 54,
+          "left": 54,
+          "top": 45,
+          "bottom": 32
+        },
+        "coat": {
+          "total": 230,
+          "front": 82,
+          "back": 64,
+          "right": 20,
+          "left": 24,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 170,
+          "front": 38,
+          "back": 38,
+          "right": 38,
+          "left": 38,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 170,
+          "front": 38,
+          "back": 38,
+          "right": 38,
+          "left": 38,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 117,
+          "front": 30,
+          "back": 22,
+          "right": 36,
+          "left": 18,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 117,
+          "front": 30,
+          "back": 22,
+          "right": 18,
+          "left": 36,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "82510dbfd00db2c013dbf0dc9b741e4f1e9dac91971bba8f928227b1594c8c3d"
+    },
+    "gondor": {
+      "outer": {
+        "head": {
+          "total": 260,
+          "front": 36,
+          "back": 48,
+          "right": 53,
+          "left": 53,
+          "top": 46,
+          "bottom": 24
+        },
+        "coat": {
+          "total": 216,
+          "front": 70,
+          "back": 54,
+          "right": 28,
+          "left": 24,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 170,
+          "front": 38,
+          "back": 38,
+          "right": 38,
+          "left": 38,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 170,
+          "front": 38,
+          "back": 38,
+          "right": 38,
+          "left": 38,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 122,
+          "front": 35,
+          "back": 22,
+          "right": 36,
+          "left": 18,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 122,
+          "front": 35,
+          "back": 22,
+          "right": 18,
+          "left": 36,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "1b29223548aa5ffab0ab78a31d21aaa9582501ff9d97c2a5f30e935883c21d77"
+    },
+    "mage": {
+      "outer": {
+        "head": {
+          "total": 277,
+          "front": 42,
+          "back": 54,
+          "right": 52,
+          "left": 51,
+          "top": 46,
+          "bottom": 32
+        },
+        "coat": {
+          "total": 245,
+          "front": 65,
+          "back": 76,
+          "right": 30,
+          "left": 34,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 126,
+          "front": 26,
+          "back": 30,
+          "right": 28,
+          "left": 24,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 110,
+          "front": 22,
+          "back": 26,
+          "right": 20,
+          "left": 24,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 139,
+          "front": 38,
+          "back": 36,
+          "right": 36,
+          "left": 18,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 140,
+          "front": 38,
+          "back": 37,
+          "right": 18,
+          "left": 36,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "f4d2125eeb609dd243aa2ce634c99c1d6dc1f7e3c8bc9ef8d885febc9c3460e7"
+    },
+    "orc": {
+      "outer": {
+        "head": {
+          "total": 241,
+          "front": 24,
+          "back": 54,
+          "right": 51,
+          "left": 50,
+          "top": 46,
+          "bottom": 16
+        },
+        "coat": {
+          "total": 201,
+          "front": 57,
+          "back": 60,
+          "right": 24,
+          "left": 20,
+          "top": 20,
+          "bottom": 20
+        },
+        "right_arm": {
+          "total": 134,
+          "front": 29,
+          "back": 29,
+          "right": 29,
+          "left": 29,
+          "top": 15,
+          "bottom": 3
+        },
+        "left_arm": {
+          "total": 170,
+          "front": 38,
+          "back": 38,
+          "right": 38,
+          "left": 38,
+          "top": 15,
+          "bottom": 3
+        },
+        "right_leg": {
+          "total": 116,
+          "front": 29,
+          "back": 22,
+          "right": 36,
+          "left": 18,
+          "top": 8,
+          "bottom": 3
+        },
+        "left_leg": {
+          "total": 119,
+          "front": 32,
+          "back": 22,
+          "right": 18,
+          "left": 36,
+          "top": 8,
+          "bottom": 3
+        }
+      },
+      "sha256": "4455d1a6c9689074bec70bcf29d7183b74072950f2fe34232da52ef8df122e91"
+    }
+  }
+}

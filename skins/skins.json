@@ -43,6 +43,42 @@
       "geometry": "geometry.humanoid.custom",
       "texture": "merchant.png",
       "type": "free"
+    },
+    {
+      "localization_name": "hobbit",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "hobbit.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "elf",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "elf.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "dwarf",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "dwarf.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "gondor",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "gondor.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "mage",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "mage.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "orc",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "orc.png",
+      "type": "free"
     }
   ]
 }
