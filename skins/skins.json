@@ -1,0 +1,48 @@
+{
+  "serialize_name": "ME3A",
+  "localization_name": "ME3A",
+  "skins": [
+    {
+      "localization_name": "gardener",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "gardener.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "baker",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "baker.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "miller",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "miller.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "host",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "host.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "watch",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "watch.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "smith",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "smith.png",
+      "type": "free"
+    },
+    {
+      "localization_name": "merchant",
+      "geometry": "geometry.humanoid.custom",
+      "texture": "merchant.png",
+      "type": "free"
+    }
+  ]
+}

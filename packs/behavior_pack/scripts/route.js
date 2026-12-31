@@ -1,0 +1,111 @@
+export const stops = [[0, 65, 6], [0, 65, -12], [75, 65, -59], [104, 65, 0], [239, 65, 0], [365, 65, 0], [430, 65, 0], [429, 65, -10]];
+export const residents = [
+  {
+    "kind": "me3a:gardener",
+    "pos": [
+      4,
+      65,
+      10
+    ],
+    "name": "Ива · Ivy"
+  },
+  {
+    "kind": "me3a:baker",
+    "pos": [
+      -11,
+      65,
+      -4
+    ],
+    "name": "Тим · Tim"
+  },
+  {
+    "kind": "me3a:miller",
+    "pos": [
+      73,
+      65,
+      -64
+    ],
+    "name": "Рут · Ruth"
+  },
+  {
+    "kind": "me3a:host",
+    "pos": [
+      2,
+      65,
+      -15
+    ],
+    "name": "Рябин · Rowan"
+  },
+  {
+    "kind": "me3a:watch",
+    "pos": [
+      368,
+      65,
+      2
+    ],
+    "name": "Олден · Alden"
+  },
+  {
+    "kind": "me3a:smith",
+    "pos": [
+      393,
+      65,
+      -8
+    ],
+    "name": "Терн · Thorn"
+  },
+  {
+    "kind": "me3a:merchant",
+    "pos": [
+      422,
+      65,
+      4
+    ],
+    "name": "Лина · Lina"
+  },
+  {
+    "kind": "me3a:host",
+    "pos": [
+      427,
+      65,
+      -11
+    ],
+    "name": "Ясен · Ash"
+  },
+  {
+    "kind": "minecraft:sheep",
+    "pos": [
+      44,
+      65,
+      -72
+    ],
+    "name": "Мята · Mint"
+  },
+  {
+    "kind": "minecraft:chicken",
+    "pos": [
+      -60,
+      65,
+      44
+    ],
+    "name": "Пух · Down"
+  },
+  {
+    "kind": "minecraft:horse",
+    "pos": [
+      392,
+      65,
+      46
+    ],
+    "name": "Каштан · Chestnut"
+  },
+  {
+    "kind": "minecraft:horse",
+    "pos": [
+      48,
+      65,
+      -80
+    ],
+    "name": "Овёс · Oats"
+  }
+];

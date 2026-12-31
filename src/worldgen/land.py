@@ -128,5 +128,9 @@ def build():
     dump(Path('docs/BUILDING_REGISTER.json'),w.buildings)
     dump(Path('docs/WORLD_ATLAS.json'),dict(bounds=BOUNDS,seed=SEED,spawn=SPAWN,road=ROAD,rivers=RIVERS,
         trees=trees,waypoints=w.sites,residents=w.people,biomes=[1,3,4,7,29]))
-    print('trees',trees,'buildings',len(w.buildings),'rooms',sum(len(b['rooms']) for b in w.buildings))
+    import json
+    Path('packs/behavior_pack/scripts/route.js').write_text(
+        'export const stops = '+json.dumps([s['pos'] for s in w.sites])+';\n'+
+        'export const residents = '+json.dumps(w.people,ensure_ascii=False,indent=2)+';\n')
+    print('trees' ,trees,'buildings',len(w.buildings),'rooms',sum(len(b['rooms']) for b in w.buildings))
     return w

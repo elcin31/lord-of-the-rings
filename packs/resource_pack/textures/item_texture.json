@@ -1,0 +1,24 @@
+{
+  "resource_pack_name": "ME3A",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "me3a_atlas": {
+      "textures": "textures/items/atlas"
+    },
+    "me3a_light": {
+      "textures": "textures/items/light"
+    },
+    "me3a_ring": {
+      "textures": "textures/items/ring"
+    },
+    "me3a_sword": {
+      "textures": "textures/items/sword"
+    },
+    "me3a_knife": {
+      "textures": "textures/items/knife"
+    },
+    "me3a_staff": {
+      "textures": "textures/items/staff"
+    }
+  }
+}

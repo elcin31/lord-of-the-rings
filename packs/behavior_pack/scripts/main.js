@@ -1,11 +1,109 @@
-import { world, system } from "@minecraft/server";
+import { world, system, ItemStack, EquipmentSlot } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-system.runInterval(() => {
-  const d = world.getDimension("overworld");
-  if (world.getDynamicProperty("me3a:proof")) return;
-  if (d.getBlock({x:0,y:62,z:6})?.typeId !== "minecraft:gold_block") return;
-  const npc = d.spawnEntity("minecraft:villager_v2", {x:2.5,y:65,z:0.5});
-  npc.nameTag = "Aster";
-  world.setDynamicProperty("me3a:proof", true);
-  console.warn("Proof: " + npc.nameTag + " / " + typeof ActionFormData);
-}, 40);
+import { stops, residents } from "./route.js";
+
+/** @param {number[]} coords */
+const point = coords => ({x:coords[0]+0.5,y:coords[1],z:coords[2]+0.5});
+const message = key => ({translate:"me3a."+key});
+const inMap = () => world.getDynamicProperty("me3a:shire") === true;
+const delay = new Map(), rings = new Map();
+
+function ready(player, key, ticks) {
+  const timers = delay.get(player.id) ?? {};
+  if ((timers[key] ?? 0) > system.currentTick) {
+    player.onScreenDisplay.setActionBar(message("wait"));
+    return false;
+  }
+  timers[key] = system.currentTick + ticks;
+  delay.set(player.id, timers);
+  return true;
+}
+
+async function atlas(player) {
+  if (!inMap()) return player.sendMessage(message("only"));
+  if (!ready(player,"map",20)) return;
+  const form = new ActionFormData().title({translate:"item.me3a:atlas.name"})
+    .body({translate:"me3a.route",with:["\n"]});
+  stops.forEach(([x,y,z],i) => form.button({rawtext:[message("stop"+i),{text:"\n"+[x,y,z].join("  ")}]}));
+  try {
+    const {canceled,selection} = await form.show(player);
+    if (canceled || selection === undefined || !player.isValid || !ready(player,"travel",100)) return;
+    const dest = point(stops[selection]);
+    const d = world.getDimension("overworld");
+    // All landing pads were checked on export. Reject player edits on loaded pads.
+    if (d.isChunkLoaded(dest) && (![0,1].every(dy => d.getBlock({...dest,y:dest.y+dy})?.isAir)
+        || d.getBlock({...dest,y:dest.y-1})?.isAir)) {
+      player.sendMessage(message("wait"));
+      return;
+    }
+    player.teleport(dest, {dimension:d,rotation:{x:0,y:selection===7||selection===1||selection===2?180:0}});
+  } catch (e) {console.warn("ME3A atlas: "+e);}
+}
+
+function activate({source:p,itemStack}) {
+  const k=itemStack?.typeId.split(":")[1];
+  if (k==="atlas") { system.run(()=>atlas(p)); return; }
+  if (!k || !ready(p,k,k==="ring"?320:600)) return;
+  if (k==="ring") rings.set(p.id,system.currentTick+240);
+  if (k==="light") p.addEffect("night_vision",500,{showParticles:false});
+  if (k==="staff") p.addEffect("resistance",300,{amplifier:1,showParticles:false});
+  p.onScreenDisplay.setActionBar(message(k));
+  p.playSound("random.orb",{volume:0.4,pitch:k==="ring"?0.6:1.3});
+  p.dimension.spawnParticle("minecraft:basic_flame_particle",p.getHeadLocation());
+}
+system.beforeEvents.startup.subscribe(({itemComponentRegistry})=>{
+  itemComponentRegistry.registerCustomComponent("me3a:activate",{onUse:activate});
+});
+system.runInterval(()=>{
+  if (!rings.size) return;
+  for (const p of world.getPlayers()) {
+    const until = rings.get(p.id);
+    if (until===undefined) continue;
+    if (until<=system.currentTick || p.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand)?.typeId!=="me3a:ring") {
+      rings.delete(p.id);
+    } else p.addEffect("invisibility",12,{showParticles:false});
+  }
+}, 8);
+world.afterEvents.playerLeave.subscribe(({playerId})=>{rings.delete(playerId);delay.delete(playerId);});
+world.afterEvents.entityDie.subscribe(({deadEntity})=>{rings.delete(deadEntity.id);});
+world.beforeEvents.playerInteractWithEntity.subscribe(({player,target})=>{
+  if (!target.typeId.startsWith("me3a:")) return;
+  const text={rawtext:[{text:(target.nameTag||"")+"  "},message(target.typeId.slice(5))]};
+  system.run(()=>{if(player.isValid && ready(player,"talk",20)) player.sendMessage(text);});
+});
+
+function welcome(p) {
+  if (p.getDynamicProperty("me3a:welcome")) return;
+  const bag=p.getComponent("minecraft:inventory")?.container;
+  if (!bag || bag.emptySlotsCount<6) return;
+  for (const k of ["atlas","light","ring","staff","sword","knife"]) bag.addItem(new ItemStack("me3a:"+k));
+  p.setDynamicProperty("me3a:welcome",true);
+  p.sendMessage(message("welcome"));
+}
+function town() {
+  const d=world.getDimension("overworld");
+  if (!inMap()) {
+    if (!d.isChunkLoaded({x:0,y:62,z:6}) ||
+        d.getBlock({x:0,y:62,z:6})?.typeId!=="minecraft:gold_block" ||
+        d.getBlock({x:0,y:61,z:6})?.typeId!=="minecraft:lapis_block") return;
+    world.setDynamicProperty("me3a:shire",true);
+  }
+  for(const p of world.getPlayers()) welcome(p);
+  residents.forEach(({kind,name,pos},i)=>{
+    const anchor=point(pos);
+    if (!d.isChunkLoaded(anchor)) return;
+    const key="me3a:resident_"+i;
+    const saved=world.getDynamicProperty(key);
+    if (typeof saved==="string") {
+      // Unloaded actors must never trigger a second spawn.
+      const e=world.getEntity(saved);
+      if (e && kind.startsWith("me3a:") && Math.hypot(e.location.x-anchor.x,e.location.z-anchor.z)>9)
+        e.tryTeleport(anchor,{checkForBlocks:true});
+      return;
+    }
+    const e=d.spawnEntity(kind,anchor);
+    e.nameTag=name;
+    world.setDynamicProperty(key,e.id);
+  });
+}
+system.runInterval(town,40);

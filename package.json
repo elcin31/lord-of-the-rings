@@ -1,0 +1,7 @@
+{
+  "name": "me3a-build",
+  "private": true,
+  "type": "module",
+  "scripts": {"check": "tsc --allowJs --checkJs --noEmit --target es2022 --module nodenext --skipLibCheck packs/behavior_pack/scripts/*.js"},
+  "devDependencies": {"@minecraft/server":"2.12.0","@minecraft/server-ui":"2.4.0","typescript":"5.9.3"}
+}
