@@ -1,0 +1,25 @@
+https://raw.githubusercontent.com/elcin31/lord-of-the-rings/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0/
+MiddleEarth-0.4.0-Skins.mcpack: OK
+MiddleEarth-0.4.0.mcaddon: OK
+MiddleEarth-0.4.0.mcworld: OK
+CRC, SHA256, UUIDs, embedded packs, manifests, registries, skins, UV bounds, localization: OK
+files 270 95 165 19 definitions 87 models 71 labels 195
+0.3.0 regression: pack and module UUIDs, 13 skins, 7 retained attachables, previous entities, animations, atlas and spawns retained
+blocks, items, entities, clips: 50 14 23 12
+southern doors 13
+chunks 4843 biomes Counter({1: 1776, 3: 1759, 4: 842, 29: 306, 7: 160}) states 232 actors Counter({'Barrel': 433, 'Bed': 106, 'Sign': 81, 'Campfire': 29, 'Smoker': 18, 'BlastFurnace': 18})
+furthest X 1683
+road steps 1886 buildings 65 rooms 152 errors 0
+stair blocks 2151 Moria steps 68
+Local bidirectional walks {'west stairs': 18, 'east stairs': 18, 'wall': 109, 'horn': 58, 'treasury': 81, 'orthanc': 96, 'ring stair 1224': 16, 'ring stair 1256': 16, 'fork': 273, 'horses': 168}
+South survey 7203 samples 63 landings / entrances / room targets, saddle steps 1332
+placed 179705916 custom 135622
+0.3.0 chunks unchanged 3320 south road seam [(1568, 48), (1568, 64), (1568, 80), (1568, 96), (1568, 112), (1568, 128), (1568, 144), (1568, 160), (1568, 176), (1568, 192), (1568, 208), (1568, 224)]
+previous West route 1886 steps, 128 rooms retained
+PASS doubles: once-only kit, spawn deduplication, separate effects, cooldowns, ring switch/death, dialogue and atlas.
+PASS doubles: upper and underground stops, opt-in, cancellation, exit, timeout.
+PASS doubles: atlas hints follow junction, height and held slot without repeating.
+PASS doubles: delayed load, clearance, failed capacity, yaw, temporary area cleanup.
+> check
+> tsc --allowJs --checkJs --noEmit --target es2022 --module nodenext --skipLibCheck packs/behavior_pack/scripts/*.js
+BDS west and south completed

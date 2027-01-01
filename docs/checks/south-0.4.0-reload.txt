@@ -1,0 +1,10 @@
+[2027-01-01 16:48:09:961 INFO] Version: 1.26.70.3
+[2027-01-01 16:48:28:067 WARN] [Scripting] DTEST MOUNT Заря · Dawn is_tamed,is_saddled,rideable,can_power_jump=[true,true,true,true] seats=1
+[2027-01-01 16:48:31:153 WARN] [Scripting] DTEST barrel=me3a:horse_crest
+[2027-01-01 16:48:40:940 WARN] [Scripting] DTEST MOUNT Сокол · Hawk is_tamed,is_saddled,rideable,can_power_jump=[true,true,true,true] seats=1
+[2027-01-01 16:48:57:283 WARN] [Scripting] DTEST SEAM direction=1 checked=29
+[2027-01-01 16:48:57:283 WARN] [Scripting] DTEST SEAM direction=-1 checked=29
+[2027-01-01 16:49:00:883 WARN] [Scripting] DTEST LIGHT {"walks":{"min":7,"n":606,"dark":0},"stairs":{"min":9,"n":699,"dark":0},"Isengard":{"min":8,"n":6,"dark":0},"entrances":{"min":8,"n":24,"dark":0},"branch":{"min":10,"n":1555,"dark":0},"Helm":{"min":7,"n":8,"dark":0},"Rohan":{"min":9,"n":10,"dark":0},"paddock":{"min":15,"n":78,"dark":0},"riding":{"min":12,"n":778,"dark":0},"Fangorn":{"min":15,"n":317,"dark":0},"seam":{"min":13,"n":229,"dark":0}}
+[2027-01-01 16:49:00:883 WARN] [Scripting] DTEST SOUTH samples=9828 stairStates=745 pads=15 stored=12 movement={"elder":"0.31"} errors=0 []
+[2027-01-01 16:49:00:883 WARN] [Scripting] DTEST OK
+Quit correctly

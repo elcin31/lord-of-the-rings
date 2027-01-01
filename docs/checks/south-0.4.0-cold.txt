@@ -1,0 +1,8 @@
+[2027-01-01 16:47:40:485 INFO] Version: 1.26.70.3
+[2027-01-01 16:47:47:137 WARN] [Scripting] DTEST LAND index=20 initial=false ok=true xyz=1619.5,87,48.5 yaw=-90
+[2027-01-01 16:47:47:662 WARN] [Scripting] DTEST LAND index=28 initial=false ok=true xyz=1510.5,85,1190.5 yaw=0
+[2027-01-01 16:47:48:161 WARN] [Scripting] DTEST LAND index=34 initial=false ok=true xyz=1240.5,67,907.5 yaw=-180
+[2027-01-01 16:47:48:957 WARN] [Scripting] DTEST LAND index=33 initial=false ok=true xyz=1280.5,57,1216.5 yaw=0
+[2027-01-01 16:47:51:337 WARN] [Scripting] DTEST cleanup=0
+[2027-01-01 16:47:51:337 WARN] [Scripting] DTEST OK
+Quit correctly

@@ -1,0 +1,8 @@
+[2027-01-01 16:47:52:961 INFO] Version: 1.26.70.3
+[2027-01-01 16:48:06:942 INFO] Found Корица · Cinnamon, Тим · Tim, Ива · Ivy, Морошка · Cloudberry, Рябин · Rowan, Лист · Leaf, Смотритель · Keeper, Сажа · Cinder, Грач · Rook, Кремень · Flint, Клин · Wedge, Кряж · Burl, Заря · Dawn, Остролист · Holly, Лён · Flax, Чабрец · Thyme, Сокол · Hawk, Буря · Gale
+[2027-01-01 16:48:06:993 INFO] Successfully found the block at 1576,64,239.
+[2027-01-01 16:48:07:043 INFO] Successfully found the block at 1576,64,240.
+[2027-01-01 16:48:07:143 INFO] Replaced slot.armor.head slot 0 of RidingTest with 1 * item.me3a:horse_crest.name
+[2027-01-01 16:48:07:194 INFO] Found RidingTest
+[2027-01-01 16:48:07:244 INFO] Replaced slot.armor.head slot 0 of RidingTest with 1 * Air
+Quit correctly

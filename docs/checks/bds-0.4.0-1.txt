@@ -1,0 +1,61 @@
+[2027-01-01 16:48:01:891 INFO] Version: 1.26.70.3
+[2027-01-01 16:48:03:486 INFO] Pack Stack - [00] Middle-earth · The Third Age | Shire – Isengard 0.4.0 · data (id: f1e0a9ea-4fc7-427e-bcc9-26be74fe5d6e, version: 0.4.0) @ worlds/Test/behavior_packs/ME3A
+[2027-01-01 16:48:05:481 INFO] Server started.
+[2027-01-01 16:48:20:695 INFO] Successfully found the block at 0,62,6.
+[2027-01-01 16:48:20:745 INFO] Successfully found the block at 0,65,6.
+[2027-01-01 16:48:20:796 INFO] Successfully found the block at 0,65,17.
+[2027-01-01 16:48:20:845 INFO] Successfully found the block at 1,66,17.
+[2027-01-01 16:48:20:895 INFO] Successfully found the block at -2,65,18.
+[2027-01-01 16:48:20:945 INFO] Successfully found the block at -13,65,21.
+[2027-01-01 16:48:20:996 INFO] Successfully found the block at 104,64,0.
+[2027-01-01 16:48:21:045 INFO] Successfully found the block at 239,64,0.
+[2027-01-01 16:48:21:096 INFO] Successfully found the block at 429,65,-17.
+[2027-01-01 16:48:21:145 INFO] Successfully found the block at 702,92,-32.
+[2027-01-01 16:48:21:196 INFO] Successfully found the block at 938,79,0.
+[2027-01-01 16:48:21:243 INFO] Successfully found the block at 940,99,-53.
+[2027-01-01 16:48:21:295 INFO] Successfully found the block at 938,64,0.
+[2027-01-01 16:48:21:348 INFO] Successfully found the block at 935,79,-38.
+[2027-01-01 16:48:21:395 INFO] Successfully found the block at 1008,81,28.
+[2027-01-01 16:48:21:445 INFO] Successfully found the block at 1008,80,33.
+[2027-01-01 16:48:21:495 INFO] Successfully found the block at 988,83,22.
+[2027-01-01 16:48:21:548 INFO] Successfully found the block at 981,80,-21.
+[2027-01-01 16:48:21:595 INFO] Successfully found the block at 1042,80,-21.
+[2027-01-01 16:48:21:646 INFO] Successfully found the block at 980,80,31.
+[2027-01-01 16:48:21:695 INFO] Successfully found the block at 1036,81,28.
+[2027-01-01 16:48:21:745 INFO] Successfully found the block at 1175,110,21.
+[2027-01-01 16:48:21:795 INFO] Successfully found the block at 1238,68,71.
+[2027-01-01 16:48:21:845 INFO] Successfully found the block at 1263,83,48.
+[2027-01-01 16:48:21:895 INFO] Successfully found the block at 1348,47,42.
+[2027-01-01 16:48:21:945 INFO] Successfully found the block at 1368,49,11.
+[2027-01-01 16:48:21:995 INFO] Successfully found the block at 1328,48,5.
+[2027-01-01 16:48:22:045 INFO] Successfully found the block at 1402,35,5.
+[2027-01-01 16:48:22:095 INFO] Successfully found the block at 1434,34,48.
+[2027-01-01 16:48:22:145 INFO] Successfully found the block at 1434,15,48.
+[2027-01-01 16:48:22:195 INFO] Successfully found the block at 1403,35,75.
+[2027-01-01 16:48:22:245 INFO] Successfully found the block at 1602,65,29.
+[2027-01-01 16:48:22:295 INFO] Successfully found the block at 1650,97,13.
+[2027-01-01 16:48:22:345 INFO] Successfully found the block at 1619,91,11.
+[2027-01-01 16:48:22:395 INFO] Successfully found the block at 1615,90,86.
+[2027-01-01 16:48:22:445 INFO] Successfully found the block at 1654,96,81.
+[2027-01-01 16:48:22:495 INFO] Successfully found the block at 1682,98,48.
+[2027-01-01 16:48:22:545 INFO] Replaced slot.container slot 0 with 1 * item.me3a:atlas.name
+[2027-01-01 16:48:22:595 INFO] Replaced slot.container slot 1 with 1 * item.me3a:light.name
+[2027-01-01 16:48:22:645 INFO] Replaced slot.container slot 2 with 1 * item.me3a:ring.name
+[2027-01-01 16:48:22:695 INFO] Replaced slot.container slot 3 with 1 * item.me3a:knife.name
+[2027-01-01 16:48:22:745 INFO] Replaced slot.container slot 4 with 1 * item.me3a:sword.name
+[2027-01-01 16:48:22:795 INFO] Replaced slot.container slot 5 with 1 * item.me3a:staff.name
+[2027-01-01 16:48:22:845 INFO] Replaced slot.container slot 6 with 1 * Oak Boat
+[2027-01-01 16:48:22:895 INFO] Found Корица · Cinnamon, Тим · Tim, Ива · Ivy, Морошка · Cloudberry, Рябин · Rowan, Лист · Leaf, Пух · Down, Мята · Mint, Иней · Frost, Рут · Ruth, Овёс · Oats, Олден · Alden, Каштан · Chestnut, Терн · Thorn, Брун · Brun, Лина · Lina, Ясен · Ash, Орвен · Orwen, Рун · Rune, Медь · Copper, Ольха · Alder, Ирис · Iris, Звезда · Star, Уголь · Coal, Ард · Ard, Искра · Spark, Кремень · Flint, Мелис · Melis, Вереск · Heath, Янтарь · Amber
+[2027-01-01 16:48:22:996 INFO] Replaced slot.armor.head slot 0 of KitTest with 1 * item.me3a:citadel_helm.name
+[2027-01-01 16:48:23:048 INFO] Replaced slot.armor.chest slot 0 of KitTest with 1 * item.me3a:citadel_mail.name
+[2027-01-01 16:48:23:104 INFO] Replaced slot.armor.legs slot 0 of KitTest with 1 * item.me3a:citadel_tassets.name
+[2027-01-01 16:48:23:157 INFO] Replaced slot.armor.feet slot 0 of KitTest with 1 * item.me3a:citadel_boots.name
+[2027-01-01 16:48:23:207 INFO] Found KitTest
+[2027-01-01 16:48:23:255 INFO] Found KitTest
+[2027-01-01 16:48:23:305 INFO] Found KitTest
+[2027-01-01 16:48:23:355 INFO] Found KitTest
+[2027-01-01 16:48:23:405 INFO] Replaced slot.armor.head slot 0 of KitTest with 1 * Air
+[2027-01-01 16:48:23:454 INFO] Replaced slot.armor.chest slot 0 of KitTest with 1 * Air
+[2027-01-01 16:48:23:504 INFO] Replaced slot.armor.legs slot 0 of KitTest with 1 * Air
+[2027-01-01 16:48:23:556 INFO] Replaced slot.armor.feet slot 0 of KitTest with 1 * Air
+Quit correctly
