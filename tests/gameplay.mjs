@@ -109,3 +109,15 @@ blocked=true;await jump(28);
 capacity=false;await jump(20);
 assert.equal(a.teleports.length,count);assert.equal(removed,7);
 console.log("PASS doubles: delayed load, clearance, failed capacity, yaw, temporary area cleanup.");
+
+const elder=people.find(e=>e.typeId==="me3a:rowanheart");
+elder.dimension=d;
+elder.getHeadLocation=()=>elder.location;
+const prior=a.effects.length,other=b.effects.length;
+system.currentTick+=21;
+talk({player:a,target:elder});talk({player:a,target:elder});
+assert.equal(a.effects.length,prior+1);
+assert.deepEqual(a.effects.at(-1).slice(0,2),["night_vision",600]);
+assert.equal(b.effects.length,other);
+assert.equal(a.messages.at(-1).rawtext[1].translate,"me3a.rowanheart");
+console.log("PASS doubles: Burl dialogue, night vision, cooldown, independent player.");

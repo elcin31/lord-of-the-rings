@@ -109,6 +109,26 @@ def eastern(south=False):
             plate(im,d,png,boxes,i,j,29+180*j,title if j==0 else f"{len(boxes)} кубов",scale)
     im.save(OUTPUT/('south.png' if south else 'east.png'))
 
+def south_detail():
+    im,d=sheet(4,2,'Гребень всадника и энт   /   0.4.0','Сверху Classic и шлем из RP     •     Снизу расчёт двух клипов Кряжа     •     Вне Minecraft')
+    desc,png,bones=load('horse_crest',True)
+    texture=png.convert('RGBA')
+    with zipfile.ZipFile('dist/MiddleEarth-0.4.0-Skins.mcpack') as arc:
+        skin=Image.open(io.BytesIO(arc.read('watch.png')))
+        texture.paste(skin,(0,0))
+    helmet=pose(bones)
+    assert all(face['uv'][1]>=64 for c in helmet for face in c['uv'].values())
+    for i,angle in enumerate([28,208,28,208]):
+        plate(im,d,texture,classic()+([] if i<2 else helmet),i,0,angle,'Classic' if i<2 else 'Гребень всадника',8.4)
+    desc,png,bones=load('rowanheart')
+    for i,(clip,t,dist) in enumerate([('idle',0,0),('idle',6,0),('walk',0,2.2),('walk',0,6.6)]):
+        boxes=pose(bones,desc['animations'][clip],t,dist)
+        scale=4.5
+        for c in boxes:c['_pose'][2][1]-=16*(9.5/scale-1)
+        plate(im,d,png,boxes,i,1,39,('Покой' if i<2 else 'Шаг')+'   /   '+str(i%2+1),scale)
+    im.save(OUTPUT/'south-detail.png')
+
 if __name__=='__main__':
+    if '--south' in sys.argv:south_detail()
     if east or '--south' in sys.argv:eastern('--south' in sys.argv)
     else:wardrobe();cast();walking()

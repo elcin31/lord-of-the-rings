@@ -28,3 +28,7 @@ Microsoft и Mojang, [bedrock-samples](https://github.com/Mojang/bedrock-samples
 | @minecraft/server 2.12.0 и @minecraft/server-ui 2.4.0 | [Microsoft](https://www.npmjs.com/package/@minecraft/server), MIT, определения API |
 
 Справочники Microsoft Learn для [Classic skins](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/skinpacksreference/skinpackjsonreference?view=minecraft-bedrock-stable) и [attachables](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/attachablereference/examples/attachabledefinitions/attachable?view=minecraft-bedrock-stable). Формат, имена костей, штатные материалы и контроллер брони использованы как интерфейсы движка. Формы и расцветки моделей определены в art/source/relief.py. Четвёртый лист служит примером силуэтов, он не раскладывался на UV.
+
+### Выпуск 0.4.0
+
+У энта Кряжа, стража равнин и пряхи свои модели и текстуры проекта. Гребень всадника, светильник, конская эмблема и резной столб созданы в исходниках проекта. Для лошадей использованы встроенные события и слоты Bedrock. Названия сверялись с [официальным описанием ванильной лошади в bedrock-samples](https://github.com/Mojang/bedrock-samples/blob/main/behavior_pack/entities/horse.json). Файл образца не включён в распространяемые материалы.

@@ -1,0 +1,5 @@
+PASS doubles: once-only kit, spawn deduplication, separate effects, cooldowns, ring switch/death, dialogue and atlas.
+PASS doubles: upper and underground stops, opt-in, cancellation, exit, timeout.
+PASS doubles: atlas hints follow junction, height and held slot without repeating.
+PASS doubles: delayed load, clearance, failed capacity, yaw, temporary area cleanup.
+PASS doubles: Burl dialogue, night vision, cooldown, independent player.
