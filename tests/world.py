@@ -272,6 +272,7 @@ def verify(vox,names,actors,stairs):
     assert not err,err[:15]
     counts=sum(np.bincount(part.ravel(),minlength=len(names)) for part in np.array_split(vox,32))
     print('placed',int(counts[1:].sum()),'custom',sum(int(n) for n,s in zip(counts,names) if s.startswith('me3a:')))
-    np.savez_compressed('build/decoded.npz',vox=vox[:,:,56:],names=names)
+    np.savez_compressed('build/incoming.npz',vox=vox[:,:,56:],names=names)
+    Path('build/incoming.npz').replace('build/decoded.npz')
 
 if __name__=='__main__':verify(*read_world(sys.argv[1]))

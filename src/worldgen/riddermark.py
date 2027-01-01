@@ -185,6 +185,44 @@ def build(w):
         B(x-a-2,y+1,z-4,x+a+2,125,z+b+2,'air')
         B(x-1,y,z-4,x+1,y,z,'stone_bricks')
         house(w,key,title,x,y,z,a,b,style)
+    # Deep carved porch and two open hearth courts frame the hilltop.
+    for s in (-1,1):
+        for v in (1194,1197):
+            a=1510+s*4
+            B(a,85,v,a,92,v,'me3a:sun_pillar')
+            for h in (85,91):Q(a,h,v,'me3a:horse_tile')
+            Q(a,88,v-1,'me3a:bower_lamp')
+        for k in range(6):
+            a=1510+s*k
+            B(a,97-k,1193,a,97-k,1199,'hay_block')
+            Q(a,97-k,1193,'stripped_spruce_log')
+            B(a,96-k,1194,a,96-k,1194,'dark_oak_log')
+            if k%2==0:Q(a,96-k,1193,'me3a:horse_tile')
+        for k in range(12):
+            u,v=1510+(7+k)*s,1194
+            B(u,84,v-1,u,84,v+2,'stone_bricks')
+            Q(u,85,v,'me3a:bench' if k%4 else 'me3a:planter')
+            if k in (3,10):
+                B(u,85,v+1,u,91,v+1,'stripped_spruce_log')
+                Q(u,92,v+1,'me3a:horse_tile')
+                B(u+s,88,v+1,u+2*s,91,v+1,'green_wool')
+                Q(u+s,90,v+1,'me3a:horse_tile')
+        for v in range(1201,1229,4):
+            u=1510+s*13
+            B(u,84,v,u,85,v,'cobblestone')
+            B(u,86,v,u,92,v,'spruce_log')
+            Q(u,88,v-s,'me3a:bower_lamp')
+            B(u-s,93,v,u,94,v,'stripped_spruce_log')
+            B(u-s,95,v,u-s,96,v,'me3a:horse_tile')
+        for v in (1205,1218):
+            u=1510+s*20
+            for i in range(-4,5):
+                for j in range(-4,5):
+                    if i*i+j*j>18:continue
+                    Q(u+i,84,v+j,'coarse_dirt' if i*i+j*j<12 else 'moss_block')
+                    if 11<i*i+j*j<16:Q(u+i,85,v+j,'me3a:bench' if i%2 else 'oxeye_daisy')
+            B(u-1,85,v-1,u+1,85,v+1,'stone_bricks')
+            Q(u,86,v,'campfire');w.entity(u,86,v,'Campfire')
     for a,c in [(1465,967),(1534,969),(1551,970),(1465,1042)]:
         for i in range(15):
             for j in range(17):
@@ -194,6 +232,9 @@ def build(w):
                 elif i in (4,11):Q(x,66,z,'water')
                 else:Q(x,66,z,'farmland');Q(x,67,z,'wheat')
     for x,z in [(1492,1004),(1553,1096)]:
+        back=996 if z==1004 else 1091
+        B(x+4,62,back,x+6,66,z,"stone_bricks")
+        B(x+4,67,back,x+6,71,z,"air")
         B(x,65,z,x+10,66,z+13,'grass_block');B(x,67,z,x+10,89,z+13,'air')
         for u in range(11):
             for v in range(14):

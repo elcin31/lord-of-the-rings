@@ -11,11 +11,11 @@ async function survey(){
   if(cold){
     await load("origin",-8,-8,8,8);
     const stand=d.spawnEntity("minecraft:armor_stand",{x:.5,y:65,z:6.5});
-    for(const i of [20,28]){
+    for(const i of [20,28,34,33]){
       const [x,y,z]=stops[i], loaded=d.isChunkLoaded({x,y,z});
       const ok=await travel(stand,i), v=stand.location, yaw=stand.getRotation().y;
       report("LAND index="+i+" initial="+loaded+" ok="+ok+" xyz="+[v.x,v.y,v.z]+" yaw="+yaw);
-      if(loaded || !ok || Math.hypot(v.x-x-.5,v.y-y,v.z-z-.5)>.05 || Math.abs(yaw-(i===20?-90:0))>.01)
+      if(loaded || !ok || Math.hypot(v.x-x-.5,v.y-y,v.z-z-.5)>.05 || Math.abs((i===34?Math.abs(yaw):yaw)-(i===20?-90:i===34?180:0))>.01)
         throw Error('cold landing');
       await pause(2);
     }
@@ -53,6 +53,7 @@ async function survey(){
         checked++;
         const get=dy=>d.getBlock({x,y:y+dy,z});
         if(get(-1).typeId!==floor || get(0).typeId!==body || get(1).typeId!==head)errors.push([x,y,z,get(-1).typeId,get(0).typeId,get(1).typeId]);
+        if(body.endsWith("_door") && (!get(1).permutation.getState("upper_block_bit") || get(0).permutation.getState("upper_block_bit")))errors.push(["door",x,y,z]);
         if(top && (!get(2).isAir||!get(3).isAir))errors.push(["ride",x,y,z]);
         if(direction!==null){
           treads++;
@@ -62,7 +63,7 @@ async function survey(){
           const l=get(0).getLightLevel();
           const a=light[kind]??={min:16,n:0,dark:0};
           a.n++;a.min=Math.min(a.min,l);
-          if(!l){a.dark++;a.example??=[x,y,z];}
+          if(!l){errors.push(["dark",kind,x,y,z]);a.dark++;a.example??=[x,y,z];}
         }
       }
       for(const i of b.sites){
@@ -77,6 +78,13 @@ async function survey(){
           if(!actor || actor.typeId!==residents[i].kind || actor.nameTag!==residents[i].name)errors.push(["actor",i,id]);
           else {
             ids++;
+            if(actor.typeId==="minecraft:horse"){
+              const components=["is_tamed","is_saddled","rideable","can_power_jump"];
+              const flags=components.map(k=>actor.hasComponent("minecraft:"+k));
+              const ride=actor.getComponent("minecraft:rideable");
+              report("MOUNT "+actor.nameTag+" "+components.join(",")+"="+JSON.stringify(flags)+" seats="+ride?.seatCount);
+              if(flags.includes(false)||ride?.seatCount!==1)errors.push(["mount",i,flags]);
+            }
             if(actor.typeId==="me3a:rowanheart"){
               const start=actor.location;
               for(let j=0;j<60;j++){

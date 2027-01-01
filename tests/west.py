@@ -1,10 +1,10 @@
 """Compare saved chunk metadata, block entities and all subchunks to the western release."""
-import zipfile,tempfile,leveldb,struct,json
+import zipfile,tempfile,leveldb,struct,json,sys
 from pathlib import Path
 import numpy as np
 with tempfile.TemporaryDirectory(dir="build") as root:
     worlds=[]
-    for i,path in enumerate(['releases/0.3.0/MiddleEarth-0.3.0.mcworld','dist/MiddleEarth-0.3.1.mcworld']):
+    for i,path in enumerate(['releases/0.3.0/MiddleEarth-0.3.0.mcworld',sys.argv[1] if len(sys.argv)>1 else "dist/MiddleEarth-0.4.0.mcworld"]):
         with zipfile.ZipFile(path) as a:a.extractall(root+'/'+str(i))
         worlds.append(leveldb.LevelDB(root+'/'+str(i)+'/db'))
     changes=[]

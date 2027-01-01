@@ -11,7 +11,7 @@ const d={
     return {typeId:y===62?"minecraft:gold_block":y===61?"minecraft:lapis_block":"minecraft:air", isAir:!stops.some(([X,Y,Z])=>Math.floor(x)===X && Math.floor(z)===Z && y===Y-1)};
   },
   isChunkLoaded:()=>true,
-  spawnEntity(kind,location) {const entity={id:String(people.length),location,typeId:kind,isValid:true,remove(){this.isValid=false;}}; people.push(entity);return entity;},
+  spawnEntity(kind,location,opts) {const entity={opts,runCommand(s){this.cmd=s;},id:String(people.length),location,typeId:kind,isValid:true,remove(){this.isValid=false;}}; people.push(entity);return entity;},
   spawnParticle(){},
 };
 const world={
@@ -44,6 +44,7 @@ vm.runInNewContext(source,{world,system,stops,residents,ItemStack,EquipmentSlot:
 startup({itemComponentRegistry:{registerCustomComponent:(id,c)=>{assert.equal(id,"me3a:activate");use=c.onUse;}}});
 events[40]();events[40]();
 assert.equal(people.length,residents.length);
+assert.equal(people.filter(p=>p.opts?.spawnEvent==="minecraft:spawn_tame_adult" && p.cmd.endsWith("minecraft:saddle 1")).length,2);
 assert.equal(a.inventory.length,7);assert.equal(b.inventory.length,7);
 function activate(source,k){source.held=new ItemStack("me3a:"+k);use({source,itemStack:source.held});}
 activate(a,"light");activate(a,"light");activate(b,"staff");activate(a,"ring");events[8]();
@@ -99,12 +100,12 @@ world.tickingAreaManager={hasCapacity:()=>capacity,createTickingArea:async()=>{a
 async function jump(stop){
   chosen=stop;system.currentTick+=200;activate(a,"atlas");await new Promise(setImmediate);
 }
-for (const [stop,yaw] of [[20,-90],[28,0]]) {
+for (const [stop,yaw] of [[20,-90],[28,0],[34,180],[33,0],[35,0],[36,180]]) {
   await jump(stop);assert.equal(a.yaw,yaw);
   const {x,y,z}=a.teleports.at(-1);assert.deepEqual([x-.5,y,z-.5],stops[stop]);
 }
 const count=a.teleports.length;
 blocked=true;await jump(28);
 capacity=false;await jump(20);
-assert.equal(a.teleports.length,count);assert.equal(removed,3);
+assert.equal(a.teleports.length,count);assert.equal(removed,7);
 console.log("PASS doubles: delayed load, clearance, failed capacity, yaw, temporary area cleanup.");

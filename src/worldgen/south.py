@@ -56,6 +56,7 @@ def pave(w,key,points,axis=1,span=3,bridges=(),lit=True):
                     w.put(u,y,v,'stone_brick_stairs',weirdo_direction=axis*2+int(stair<0))
                 else:w.put(u,y,v,mat)
                 if lit and s%9==0 and abs(t)==span:
+                    if stair:w.put(u,y,v,'mossy_cobblestone')
                     w.put(u,y+1,v,'stripped_oak_log')
                     w.put(u,y+2,v,'me3a:bower_lamp')
     return path

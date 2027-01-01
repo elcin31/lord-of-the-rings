@@ -21,7 +21,14 @@ for k,line in atlas['paths'].items():
 for b in json.load(open('docs/BUILDING_REGISTER.json'))[41:]:
     for r in b['rooms']:samples[tuple(r['target'])]=b['region']
     for p in b['entrances']:samples[tuple(p)]='entrances'
-for p in stairs:samples.setdefault(p,'')
+for p in stairs:samples[p]=samples.get(p) or 'stairs'
+for line in json.load(open('build/legs.json')).values():
+    for p in line:samples[tuple(p)]=samples.get(tuple(p)) or 'walks'
+for x,z,Z in [(1497,996,1009),(1558,1091,1102)]:
+    for u in range(x-1,x+2):
+        for v in range(z,Z+1):
+            ride.add((u,67,v));samples[u,67,v]='paddock'
+
 bands={}
 def band(x,z):
     a=x//96*96;c=z//96*96
@@ -78,7 +85,8 @@ max-threads=2
                     waitfor('Server started.')
                     if step=='prime':
                         rects=[(-32,-32,31,31),(1568,208,1583,271),(1504,752,1567,799),(1456,976,1567,1039),
-                              (1456,1072,1583,1167),(1488,1168,1535,1247)]
+                              (1456,1072,1583,1167),(1488,1168,1535,1247),
+                              (1200,1056,1343,1199),(1232,1200,1311,1247),(1184,832,1327,959)]
                         for i,(x,z,X,Z) in enumerate(rects):command(f'tickingarea add {x} 60 {z} {X} 110 {Z} a{i}')
                         time.sleep(8)
                         command('testfor @e')

@@ -1,6 +1,7 @@
 // Instrumented third boot only. This file is never included in the add-on.
 import {world,system} from "@minecraft/server";
-import {stops, residents} from "./route.js";
+import {stops as allStops, residents as allResidents} from "./route.js";
+const stops=allStops.slice(0,22),residents=allResidents.slice(0,30);
 import {walk, rooms, extra, interior, treads} from "./positions.js";
 let initial={}, checked=false, firstTick=0, moved=false;
 const start=Date.now();

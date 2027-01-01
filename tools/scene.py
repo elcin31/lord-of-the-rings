@@ -11,6 +11,16 @@ x0,z0,*_=json.load(open('docs/WORLD_ATLAS.json'))['bounds']
 shot=sys.argv[-1]
 # Camera coordinates use the world X, Y, Z axes.
 cam,target,wide,span,top,lens={
+ 'fort':((1321,95,1033),(1273,86,1104),80,81,123,22),
+ 'orthanc':((1271,94,960),(1240,95,880),85,91,126,20),
+ 'crystal':((1281,60,1202),(1278,65,1222),22,26,84,21),
+ 'study':((1242,99,887),(1239,100,876),13,14,106,19),
+ 'ward':((1276,110,1109),(1280,73,1143),62,49,116,24),
+ 'mead':((1487,98,1164),(1510,96,1209),45,53,117,25),
+ 'throne':((1511,88.6,1202),(1510,88,1224),16,26,101,20),
+ 'moot':((1529,74,769),(1540,78,782),39,41,113,23),
+ 'plains':((1549,86,951),(1517,70,1006),75,70,106,28),
+ 'mark':((1518,77,1056),(1510,74,1085),46,45,103,23),
  'gate':((1239,77.4,55),(1264,78,48),41,40,124,27),
  'caradhras':((1150,127,45),(1173,108,21),56,59,126,29),
  'pillars':((1318,51,48.5),(1345,55,47),48,24,76,19),
@@ -32,7 +42,7 @@ cam,target,wide,span,top,lens={
  'hall':((-4.2,67.1,21.5),(-13,66.7,21.5),16,17,75,22)}[shot]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
-sc.render.engine='CYCLES';sc.cycles.samples=12;sc.cycles.max_bounces=3
+sc.render.engine='CYCLES';sc.cycles.samples=8 if shot in ("mark","moot","mead","plains") else 12;sc.cycles.max_bounces=3
 sc.cycles.use_denoising=False
 sc.render.resolution_x=1200;sc.render.resolution_y=720;sc.render.resolution_percentage=100
 sc.world=bpy.data.worlds.new('Sky');sc.world.use_nodes=True
@@ -72,8 +82,8 @@ for p in Path('packs/resource_pack/models/blocks').glob('*.geo.json'):
 palette='744526 ae6e3c eebc59 435931 8d2e31 e5d8aa 8ca7a5 344e4f e8a12c aa572a d98b91 274731 dcd5c7 71933d 452924 785386'.split()
 rng=random.Random(3018)
 tx,ty,tz=map(int,target)
-underground=shot in ('pillars','forge','bridge')
-bottom={'bridge':-7,'pillars':44,'forge':44}.get(shot,60)
+underground=shot in ('pillars','forge','bridge','throne','study','crystal')
+bottom={'study':95,'crystal':53,'throne':82,'bridge':-7,'pillars':44,'forge':44}.get(shot,60)
 if underground:
     sc.view_settings.exposure=1.1
     sky.inputs[1].default_value=.009
@@ -89,12 +99,12 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,bottom+
     if shot=='home' and (y<64 or not(-14<=x<=14 and 17<=z<=36) or y>66):continue
     if shot=='bag' and z<0:continue
     if y<top and shot not in ('home','hall') and name not in models and name!='lantern' and all(vox[ix+dx,jz+dz,ky+dy] and names[vox[ix+dx,jz+dz,ky+dy]] not in models and names[vox[ix+dx,jz+dz,ky+dy]] not in ('short_grass','wheat','dandelion','poppy','lantern','allium','oxeye_daisy','azure_bluet','cornflower','pink_tulip','red_tulip','standing_sign','spruce_fence','oak_fence') for dx,dz,dy in [(0,0,1),(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,-1)]):continue
-    if name in ('dwarf_lamp','sconce','hearth','vein','sea_lantern') and (underground or shot=='welcome'):
+    if name in ('dwarf_lamp','bower_lamp','sconce','hearth','vein','sea_lantern') and (underground or shot=='welcome'):
         if name!='hearth' or y>0:
             bpy.ops.object.light_add(type='POINT',location=(x+.5,-z-.5,y+1.12 if name!='sconce' else y-.15))
             light=bpy.context.object.data
             light.color=(.28,.64,1.) if name in ('sea_lantern','vein') else (1,.45,.12)
-            light.energy={'dwarf_lamp':210,'sconce':180,'sea_lantern':85,'vein':100,'hearth':160}[name]
+            light.energy={'bower_lamp':170,'dwarf_lamp':210,'sconce':180,'sea_lantern':85,'vein':100,'hearth':160}[name]
             light.shadow_soft_size=.74
     if name in models:
         if name=='pendant' and shot in ('library','council','hall'):
@@ -102,10 +112,18 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,bottom+
             light=bpy.context.object.data;light.color=(1,.76,.46);light.energy=155;light.shadow_soft_size=1.1
         for c in models[name]:
             a,b,l=c['origin'];u,v,t=c['uv']['up']['uv']+[0]
-            cube(x+.5+a/16,y+b/16,z+.5+l/16,*[s/16 for s in c['size']],palette[u//8+4*(v//8)],0,4 if name in ('sconce','dwarf_lamp','pendant') and (u,v) in [(0,16),(8,8)] else 0)
+            cube(x+.5+a/16,y+b/16,z+.5+l/16,*[s/16 for s in c['size']],palette[u//8+4*(v//8)],0,4 if name in ('sconce','dwarf_lamp','bower_lamp','pendant') and (u,v) in [(0,16),(8,8)] else 0)
         continue
     col=color(name);q=rng.randint(-2,2)
-    if name.endswith('_fence'):
+    if name=='horse_tile':
+        cube(x,y,z,1,1,1,'18412f')
+        for side in (-.011,1.005):
+            for i,(l,r) in enumerate([(7,23),(9,20),(11,19),(11,23),(6,24),(5,21),(9,18),(11,15)]):
+                cube(x+l/32,y+.14+i*.095,z+side,(r-l)/32,.096,.008,'fff0c1')
+            for j in (.03,.94):
+                cube(x+j,y,z+side,.035,1,.009,'eab956')
+                cube(x,y+j,z+side,1,.035,.009,'eab956')
+    elif name.endswith('_fence'):
         cube(x+.38,y,z+.38,.24,1,.24,col)
         for h in (.34,.76):
             if names[vox[ix+1,jz,ky]]==name:cube(x+.5,y+h,z+.43,1,.15,.14,col)

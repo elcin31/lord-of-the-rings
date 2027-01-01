@@ -38,6 +38,36 @@ def tower(w,x,z,base,iron):
                 B(u-d,cap+k,v-d,u+d,cap+k,v+d,stone if k%4 else trim)
                 if k in (3,7):Q(u,cap+k,v+s*d,'glowstone')
             B(u-1,base,v-1,u+1,cap-1,v+1,edge)
+    if iron:
+        # Flaring diagonal piers with copper seams, split fins and corbelled shoulders.
+        for dx in (-1,1):
+            u=x+(-10 if dx<0 else 13)
+            for dz in (-1,1):
+                v=z+dz*10
+                for n in range(1,7):
+                    a,b=u+dx*n,v+dz*n
+                    h=cap-2*n if n<4 else base+6*(7-n)
+                    B(a-1,base,b-1,a+1,h,b+1,stone)
+                    B(a+dx,base,b+dz,a+dx,h,b+dz,edge)
+                    Q(a,h+1,b,'copper_block')
+                    if n<=3:
+                        B(a+dx,base+5,b+dz,a+dx,h-4,b+dz,trim)
+                        for j in range(base+8,h-4,9):Q(a+dx,j,b+dz,'me3a:hearth')
+                for k in range(5):
+                    a=u+dx*(2+k//2);b=v+dz*(2+k//2)
+                    B(a-1,cap-9+k*3,b-1,a+1,cap-5+k*3,b+1,stone)
+                    Q(a+dx,cap-7+k*3,b+dz,'glowstone')
+        for s in (-1,1):
+            v=z+s*11
+            for j in range(-4,5):
+                h=base+12-abs(j)
+                B(x+j,h,v,x+j,h+1,v+s,edge)
+                Q(x+j,h+1,v+s,'copper_block' if abs(j)%2 else 'me3a:khazad')
+            for k in range(4):
+                B(x-6+k,cap-6+k,v,x+6-k,cap-6+k,v,edge)
+            for j in (-3,3):
+                B(x+j,base,v,x+j,base+7,v+s,trim)
+                Q(x+j,base+4,v+2*s,'me3a:dwarf_lamp')
     for i,(key,title) in enumerate(levels):
         y=base+i*10;sign=-1 if i%2==0 else 1
         B(x-9,y+1,z-9,x+6,y+9,z+9,'air')
@@ -253,6 +283,15 @@ def helm(w):
     Q(1280,84,1098,'me3a:horse_tile')
     B(1220,72,1078,1245,84,1099,'stone_bricks')
     B(1229,85,1100,1233,87,1100,'air')
+    # Stone scarps and bands break up the western tower plinth.
+    for u in range(1220,1246):
+        for h in (74,81,84):Q(u,h,1077,'polished_andesite')
+        if u%5==1:
+            B(u,73,1076,u,83,1077,'polished_andesite')
+            Q(u,82,1075,'me3a:horse_tile')
+        if u%5==3:
+            B(u,75,1077,u,79,1077,'dark_prismarine')
+            Q(u,79,1077,'me3a:dwarf_lamp')
     stop(w,1280,73,1140,'Хельмова Падь',"Helm's Deep")
     tower(w,1231,1089,84,False)
     caves(w)
@@ -338,6 +377,7 @@ def fortresses(w):
         if (u+v)%14==3:
             t=u if v<1017 and u!=1280 else u+3
             j=v+3 if t==u else v
+            w.put(t,y-1,j,'cobblestone')
             w.put(t,y,j,'cobblestone');w.put(t,y+1,j,'me3a:bower_lamp')
     stop(w,1280,67,996,'Развилка Вестфолда','Westfold fork')
     helm(w)

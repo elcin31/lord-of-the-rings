@@ -29,3 +29,6 @@ D.update(mallorn='d89b2a',honey_leaf='b96818',sun_leaf='ffd057',iron_flute='524e
     gem_crate='996439',dwarf_lamp='f7af3b',sconce='fdef94',harp='bc8a45',tool_rack='95776d',
     stone_brick_stairs='918f8e',birch_stairs='e3c88a',cherry_planks='c8876e',leaf_rail='dec46c',leaf_couch='85973c',
     ledger='859488',blackstone='272535')
+D.update(sun_pillar='996335',horse_tile='c6b573',bower_lamp='f2c874',polished_andesite='908b8a',
+    hay_block='dea334',yellow_terracotta='bc7724',dark_oak_log='472b1a',green_wool='335f35',
+    stripped_spruce_log='814e27',green_carpet='426b3b',campfire='fb9634',orange_stained_glass='c74f10')

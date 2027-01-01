@@ -101,9 +101,12 @@ function town() {
         e.tryTeleport(anchor,{checkForBlocks:true});
       return;
     }
-    const e=d.spawnEntity(kind,anchor);
+    const mount=kind==="minecraft:horse" && anchor.z>950;
+    const e=d.spawnEntity(kind,anchor,mount?{spawnEvent:"minecraft:spawn_tame_adult",initialPersistence:true}:undefined);
     e.nameTag=name;
     world.setDynamicProperty(key,e.id);
+    // Only on first placement. Never replace equipment a player has taken off.
+    if (mount) e.runCommand("replaceitem entity @s slot.saddle 0 minecraft:saddle 1");
   });
 }
 system.runInterval(town,40);

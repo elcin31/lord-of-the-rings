@@ -13,6 +13,8 @@ def check(atlas,buildings,at,stairs,valid,xc,zc,trace,target,backtrack,err,reach
         if h!=y:
             if y<h:x,h,z,u,y,v=u,y,v,x,h,z
             assert stairs.get((u,y-1,v))=={(1,0):0,(-1,0):1,(0,1):2,(0,-1):3}[u-x,v-z],(a,b,'step')
+    for x,y,z in stairs:
+        if z>=240:assert all(at(x,h,z)=="minecraft:air" for h in (y+1,y+2)),(x,y,z)
     paths=atlas['paths']
     for k,path in paths.items():
         for p,q in zip(path,path[1:]):footstep(p,q);footstep(q,p)
@@ -42,6 +44,37 @@ def check(atlas,buildings,at,stairs,valid,xc,zc,trace,target,backtrack,err,reach
     reverse=trace(xyz([1510,85,1190]),mask,True)
     target(start,'Edoras to Lorien',reverse)
     target([1619,87,48],'Return to first terrace',reverse)
+    # Constrain both directions to each structure to rule out external shortcuts.
+    runs={}
+    def leg(key,a,b,box):
+        x,z,X,Z=box
+        sub=mask&(xc>=x)&(xc<=X)&(zc>=z)&(zc<=Z)
+        for u,v in [(a,b),(b,a)]:
+            region=trace(xyz(u),sub,True)
+            target(v,key,region)
+            walk=backtrack(xyz(v),region)
+            for p,q in zip(walk,walk[1:]):footstep(p,q)
+            points.update(map(tuple,walk))
+            if u==a:runs[key]=walk
+    leg('west stairs',[1254,73,1121],[1254,85,1103],(1251,1102,1257,1122))
+    leg('east stairs',[1306,73,1121],[1306,85,1103],(1303,1102,1309,1122))
+    leg('wall',[1224,85,1103],[1333,85,1103],(1223,1101,1334,1105))
+    leg('horn',[1231,85,1103],[1231,105,1089],(1219,1077,1246,1104))
+    leg('treasury',[1280,73,1178],[1243,57,1216],(1233,1177,1298,1235))
+    leg('orthanc',[1240,67,892],[1240,117,880],(1228,869,1255,893))
+    for x in (1224,1256):leg('ring stair '+str(x),[x,67,931],[x,77,947],(x-2,930,x+2,948))
+    leg('fork',[1280,73,1140],[1240,67,907],(1234,904,1286,1141))
+    leg('horses',[1497,67,1010],[1558,67,1103],(1494,991,1560,1106))
+    for p in ([1280,57,1216],[1240,117,880],[1231,105,1089]):
+        rev=trace(xyz(p),mask&(zc>=795)&(xc<=1520),True)
+        target([1510,85,1190],'Return to Meduseld',rev)
+    for p,name in [((1240,110,877),'sea_lantern'),((1286,56,1208),'water'),
+                   ((1244,77,873),'tool_rack'),((1233,88,880),'bookshelf'),
+                   ((1236,97,880),'reading_desk'),((1270,80,863),'campfire'),
+                   ((1246,73,1128),'bed'),((1493,67,1105),'barrel')]:
+        assert at(*p).endswith(':'+name),(p,at(*p))
+    Path('build/legs.json').write_text(json.dumps(runs))
+    print('Local bidirectional walks', {k:len(v)-1 for k,v in runs.items()})
     Path('build/south.json').write_text(json.dumps(sorted(points)))
     Path('build/southstairs.json').write_text(json.dumps([[*p,s] for p,s in stairs.items() if p[2]>=240]))
     print('South survey',len(points),'samples',len(targets),'landings / entrances / room targets, saddle steps',len(paths['south'])-1)

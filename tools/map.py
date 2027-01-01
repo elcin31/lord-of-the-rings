@@ -16,7 +16,7 @@ def top(arr):
     hei=arr.shape[2]-1-np.argmax(arr[:,:,::-1]!=0,axis=2)
     return np.take_along_axis(arr,hei[:,:,None],axis=2)[:,:,0],hei
 def plotmap():
-    idx,y=top(vox)
+    idx,y=top(vox[:,:448])
     pal=np.array([ImageColor.getrgb('#'+color(k)) for k in names])
     shade=np.clip(1+.059*(y-np.roll(y,1,1))+.045*(y-np.roll(y,1,0)),.68,1.30)
     a=np.clip(pal[idx]*shade[:,:,None],0,255).astype('uint8')
@@ -44,7 +44,7 @@ def plotmap():
     d.text((30,873),'ПРОЕКЦИЯ LEVELDB     /     Золотом отмечен проверенный путь в Лотлориэн, включая подземный переход',font=font(17),fill='#fff5d5',anchor='lm')
     d.line([(2382,872),(2510,872)],fill='#e8ca85',width=4)
     d.text((2521,872),'64 м',font=font(16),fill='#e8ca85',anchor='lm')
-    im.save('docs/Map.png')
+    im.save('docs/North.png')
 def roomplan(b):
     x,y,z,X,Y,Z=b['bounds']
     ii,he=top(vox[x-x0:X-x0+1,z-z0:Z-z0+1,y+8:y+11])
@@ -58,7 +58,7 @@ def roomplan(b):
         name=names[ii[u,v]]
         fill='#'+color(name)
         d.rectangle((a,c,a+sc-1,c+sc-1),fill=fill,outline='#261d18' if he[u,v]==2 else '#4e3827')
-        if name.endswith('_door') or [x+u,y+1,z+c] in b['entrances']:d.rectangle((a+2,c+2,a+sc-3,c+sc-3),fill='#f4d447')
+        if name.endswith('_door') or [x+u,y+1,z+v] in b['entrances']:d.rectangle((a+2,c+2,a+sc-3,c+sc-3),fill='#f4d447')
         if name=='lantern':d.ellipse((a+5,c+5,a+17,c+17),fill='#ffeab9')
         if name=='bookshelf':
             for e in range(3):d.line((a+4,c+5+5*e,a+17,c+5+5*e),fill='#ffc276',width=2)
