@@ -33,6 +33,9 @@
     },
     "me3a_star_gate": {
       "textures": "textures/blocks/star_gate"
+    },
+    "me3a_horse_tile": {
+      "textures": "textures/blocks/horse_tile"
     }
   }
 }

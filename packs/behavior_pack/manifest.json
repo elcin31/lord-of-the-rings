@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Middle-earth · The Third Age | Shire – Lothlórien 0.3.0 · data",
-    "description": "Shire – Lothlórien | Шир – Лотлориэн",
+    "name": "Middle-earth · The Third Age | Shire – Edoras 0.3.1 · data",
+    "description": "Shire – Edoras | Шир – Эдорас",
     "uuid": "f1e0a9ea-4fc7-427e-bcc9-26be74fe5d6e",
     "version": [
       0,
       3,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         3,
-        0
+        1
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         3,
-        0
+        1
       ]
     }
   ],
@@ -43,7 +43,7 @@
       "version": [
         0,
         3,
-        0
+        1
       ]
     },
     {

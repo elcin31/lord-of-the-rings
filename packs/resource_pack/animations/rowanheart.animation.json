@@ -1,0 +1,59 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.me3a.rowanheart_idle": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "crown": {
+          "rotation": [
+            "math.sin(query.life_time * 38.0) * 4.0",
+            "math.cos(query.life_time * 22.0) * 13.0",
+            0
+          ]
+        },
+        "heart": {
+          "position": [
+            0,
+            "math.sin(query.life_time * 65.0) * 0.4",
+            0
+          ]
+        }
+      }
+    },
+    "animation.me3a.rowanheart_walk": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "leftleg": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 41.0) * 21.0",
+            0,
+            0
+          ]
+        },
+        "leftarm": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 41.0) * -14.0",
+            0,
+            0
+          ]
+        },
+        "rightleg": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 41.0) * -21.0",
+            0,
+            0
+          ]
+        },
+        "rightarm": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 41.0) * 14.0",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

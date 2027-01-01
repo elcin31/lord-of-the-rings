@@ -72,3 +72,20 @@ def make(add,save,C):
     add('leaf_couch','Ложе под листвой','Leaf couch',
         [band(0,5,12,0),C(0,5,0,16,7,16,2),C(0,7,1,16,9,15,3),C(1,9,10,15,13,15,5),
          C(0,9,14,16,16,16,11),C(7,10,13,9,15,14,2)],9)
+    # Pierced timber post and caged amber lamps at trail forks.
+    add('sun_pillar','Солнечный столб','Sun post',[band(0,16,12,0),band(1,2,15,2),band(13,2,15,2)]+
+        [C(x,0,z,x+3,16,z+3,11) for x in (0,13) for z in (0,13)]+
+        [C(3+i,3+i,1,5+i,5+i,15,2) for i in range(8)])
+    add('bower_lamp','Дорожный фонарь','Trail lantern',[band(0,2,15,0),band(2,2,12,2),
+        band(4,8,10,5),band(12,2,14,11),band(14,2,8,2)]+
+        [C(x,3,z,x+2,13,z+2,0) for x in (2,12) for z in (2,12)],16,15)
+    img=Image.new('RGB',(32,32),'#18412f')
+    p=ImageDraw.Draw(img)
+    for j in range(3,30,3):p.line((j,2,j,29),'#22523a')
+    p.rectangle((0,0,31,31),outline='#a76226',width=2)
+    p.rectangle((2,2,29,29),outline='#ffe29e')
+    p.polygon([(8,26),(12,17),(12,13),(6,17),(4,13),(11,6),(10,3),(15,6),(19,4),(18,7),(24,11),(27,21),(24,24),(22,18),(20,13),(20,22),(24,26)],'#fff0c1')
+    p.line([(19,7),(23,11),(26,16)],'#ca9138',2)
+    p.rectangle((11,9,12,10),'#20100f')
+    p.line([(10,25),(14,21),(19,20)],'#b98437',2)
+    save('horse_tile',img);add('horse_tile','Золотой конь','Horse of the Mark')

@@ -7,9 +7,9 @@ import leveldb
 import nbtlib as n
 import numpy as np
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 SEED = 30180912
-TITLE = "Middle-earth · The Third Age | Shire – Lothlórien " + VERSION
+TITLE = "Middle-earth · The Third Age | Shire – Edoras " + VERSION
 SPAWN = [0,65,6]
 LO = -64
 HI = 128
@@ -110,6 +110,7 @@ class World:
         for i in range(0,self.blocks.shape[0],16):
             for j in range(0,self.blocks.shape[1],16):
                 cx,cz=(i+self.x0)//16,(j+self.z0)//16
+                if hasattr(self,"regions") and not any(l<=i+self.x0<r and t<=j+self.z0<b for l,t,r,b in self.regions):continue
                 key=struct.pack('<ii',cx,cz)
                 chunk=self.blocks[i:i+16,j:j+16]
                 height=chunk.shape[2]-np.argmax(chunk[:,:,::-1]!=AIR,axis=2)

@@ -138,9 +138,11 @@ def build():
     moria(w)
     from .lorien import lorien
     trees+=lorien(w)
+    from .south import extend as south
+    w,wood=south(w);trees+=wood
     dump(Path('docs/BUILDING_REGISTER.json'),w.buildings)
     dump(Path('docs/WORLD_ATLAS.json'),dict(bounds=[w.x0,w.z0,w.x1,w.z1],seed=SEED,spawn=SPAWN,road=ROAD+EAST+PASS+HIGH,rivers=RIVERS+[RIVER],
-        trees=trees,waypoints=w.sites,residents=w.people,biomes=[1,3,4,7,29]))
+        regions=w.regions,paths=w.paths,trees=trees,waypoints=w.sites,residents=w.people,biomes=[1,3,4,7,29]))
     import json
     Path('packs/behavior_pack/scripts/route.js').write_text(
         'export const stops = '+json.dumps([s['pos'] for s in w.sites])+';\n'+

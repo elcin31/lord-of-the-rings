@@ -14,7 +14,7 @@ x0,z0,x1,z1=atlas['bounds']
 def read_world(path):
     ids={'minecraft:air':0}
     vox=np.zeros((x1-x0,z1-z0,192),dtype=np.uint16)
-    stairs={}; count=0; actors={}; biomes=Counter(); variants=set()
+    doors={}; stairs={}; count=0; actors={}; biomes=Counter(); variants=set()
     with tempfile.TemporaryDirectory(dir='build') as temp:
         with zipfile.ZipFile(path) as a:
             assert a.testzip() is None
@@ -31,6 +31,9 @@ def read_world(path):
         db=leveldb.LevelDB(str(f/'db'))
         for x,z in product(range(x0,x1,16),range(z0,z1,16)):
             prefix=struct.pack('<ii',x//16,z//16)
+            if not any(a<=x<c and b<=z<d for a,b,c,d in atlas['regions']):
+                assert prefix+b',' not in db
+                continue
             assert db[prefix+b',']==b'*' and db[prefix+b'6']==b'\x02\0\0\0'
             surface=db[prefix+b'+']
             b=surface[512:]
@@ -56,6 +59,9 @@ def read_world(path):
                     item=n.File.parse(stream,byteorder='little')
                     variants.add(item.snbt())
                     name=str(item['name'])
+                    if z>=240 and name.endswith('_door'):
+                        for idx in np.flatnonzero(indices==len(pal)):
+                            doors[x+int(idx)//256,sy*16+int(idx)%16,z+(int(idx)//16)%16]=(name,bool(item['states']['upper_block_bit']))
                     if x>=1040 and name in ('minecraft:stone_brick_stairs','minecraft:birch_stairs'):
                         st=item['states']
                         assert not st.get('upside_down_bit',0)
@@ -79,6 +85,9 @@ def read_world(path):
                             'hill_mantle','forge_braids','vale_circlet'],9)}
                     assert pos[0]//16==x//16 and pos[2]//16==z//16
             count+=1
+        for (x,y,z),(name,upper) in doors.items():
+            assert doors.get((x,y+(-1 if upper else 1),z))==(name,not upper),(x,y,z)
+        print('southern doors',len(doors)//2)
         db.close()
     print('chunks',count,'biomes',biomes,'states',len(variants),'actors',Counter(actors.values()))
     return vox,list(ids),actors,stairs
@@ -104,7 +113,7 @@ def verify(vox,names,actors,stairs):
     # Conservative walk test. Doors may open, rugs pass, furniture is always solid.
     clear=np.array([s.endswith(('_carpet','_door',':runner',':air',':short_grass',':poppy',':dandelion',':cornflower',
             ':allium',':azure_bluet','_daisy','_tulip',':standing_sign')) for s in names])
-    support=np.array([s.split(':')[1] in 'grass_block polished_deepslate khazad stone_brick_stairs birch_stairs deepslate_bricks sea_lantern stripped_oak_log cherry_planks dark_oak_planks quartz_block quartz_pillar polished_diorite calcite prismarine_bricks dark_prismarine star_tile cracked_stone_bricks stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
+    support=np.array([s.split(':')[1] in 'moss_block polished_andesite blackstone grass_block polished_deepslate khazad stone_brick_stairs birch_stairs deepslate_bricks sea_lantern stripped_oak_log cherry_planks dark_oak_planks quartz_block quartz_pillar polished_diorite calcite prismarine_bricks dark_prismarine star_tile cracked_stone_bricks stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
     LOW=32
     layer=vox[:,:,LOW+63:185]
     walk=support[layer[:,:,:-2]]&clear[layer[:,:,1:-1]]&clear[layer[:,:,2:]]
@@ -146,7 +155,7 @@ def verify(vox,names,actors,stairs):
     for b in buildings:
         for entrance in b['entrances']:
             target(entrance,b['id'])
-            assert at(*entrance).endswith('_door') or (b['type']=='chamber' and at(*entrance)=='minecraft:air'),(b['id'],entrance)
+            assert at(*entrance).endswith('_door') or (b['type'] in ('chamber','stable','vault','tower') and at(*entrance)=='minecraft:air'),(b['id'],entrance)
         for room in b['rooms']:
             label=b['id']+' '+room['use']
             target(room['target'],label)
@@ -242,23 +251,26 @@ def verify(vox,names,actors,stairs):
     # Include exact paths into each new chamber, not only the threshold.
     roompaths=set()
     branches=trace((1348-x0,48-z0,47),valid&(xc>=1160)&(xc<=1690)&(zc>=-10)&(zc<=95),True)
-    for b in buildings[29:]:
+    for b in buildings[29:41]:
         for entrance in b['entrances']:target(entrance,b['id'],branches)
         for room in b['rooms']:
             x,y,z=room['target']
             target([x,y,z],b['id'],branches)
             roompaths.update(map(tuple,backtrack((x-x0,z-z0,y),branches)))
-    for point in [(1379,35,21),(1244,71,54),(1402,35,84)]+[p['pos'] for p in atlas['waypoints'][12:]]:
+    for point in [(1379,35,21),(1244,71,54),(1402,35,84)]+[p['pos'] for p in atlas['waypoints'][12:22]]:
         x,y,z=point
         target(point,'east',branches)
         roompaths.update(map(tuple,backtrack((x-x0,z-z0,y),branches)))
     roompaths=sorted(p for p in roompaths if p[0]>=1046)
     assert not err,err[:14]
     Path('build/roompaths.json').write_text(json.dumps(roompaths))
-    Path('build/stairs.json').write_text(json.dumps([[*p,s] for p,s in stairs.items()]))
+    Path('build/stairs.json').write_text(json.dumps([[*p,s] for p,s in stairs.items() if p[2]<240]))
     print('stair blocks',len(stairs),'Moria steps',sum(x>=1268 and x<=1502 and z==48 for x,y,z in stairs))
     Path('build/route.json').write_text(json.dumps(path[::-1]))
-    counts=np.bincount(vox.ravel())
+    from southcheck import check
+    check(atlas,buildings,at,stairs,valid,xc,zc,trace,target,backtrack,err,reach)
+    assert not err,err[:15]
+    counts=sum(np.bincount(part.ravel(),minlength=len(names)) for part in np.array_split(vox,32))
     print('placed',int(counts[1:].sum()),'custom',sum(int(n) for n,s in zip(counts,names) if s.startswith('me3a:')))
     np.savez_compressed('build/decoded.npz',vox=vox[:,:,56:],names=names)
 

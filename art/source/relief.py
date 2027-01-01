@@ -6,6 +6,7 @@ MATERIALS='shawvgbmlnturiop'
 DIRECTIONS=dict(north='front',south='back',east='left',west='right',up='top',down='bottom')
 SHORT={'gardener','baker','miller','host','hobbit','dwarf'}
 GEAR={
+    'horse_crest':('rider','head','Гребень конной стражи','Horse guard crest'),
     'hill_mantle':('hobbit','chest','Накидка Зелёных холмов','Green Hills mantle'),
     'citadel_mail':('gondor','chest','Наплечники Цитадели','Citadel pauldrons'),
     'forge_braids':('dwarf','head','Косы литейщика','Foundry braids'),
@@ -104,6 +105,17 @@ def ears(head,y,elf):
 def equipment(key,y=24):
     b={'head':[],'body':[],'leftArm':[],'rightArm':[]}
     arms={1:b['leftArm'],-1:b['rightArm']}
+    if key=='horse_crest':
+        h=b['head']
+        add(h,0,y+5.8,-4.95,9.9,1.3,9.9,'g',2)
+        add(h,0,y+7,-4.74,9.5,1.95,9.5,'a',1)
+        add(h,0,y+8.9,-3.3,7,1.25,7,'m',2)
+        add(h,0,y+3.45,-5.24,1.14,4.6,1,'g',3)
+        for i in range(6):
+            add(h,0,y+9.9-i*i*.12,-3+1.6*i,1.72,2.4+i*.22,1.97,'n',3-i%2)
+        for sign in (-1,1):
+            add(h,sign*4.45,y+.42,-3.37,1.15,5.5,4.91,'l',2)
+            add(h,sign*4.45,y+1.4,-3.59,1.29,3.8,2.12,'g',2)
     if key=='citadel_helm':helm(b['head'],y)
     if key in ('citadel_tassets','citadel_boots'):
         b.update(leftLeg=[],rightLeg=[])

@@ -9,7 +9,13 @@
   "me3a:tea_table": {
     "sound": "wood"
   },
+  "me3a:sun_pillar": {
+    "sound": "wood"
+  },
   "me3a:harp": {
+    "sound": "wood"
+  },
+  "me3a:bower_lamp": {
     "sound": "wood"
   },
   "me3a:star_tile": {
@@ -115,6 +121,9 @@
     "sound": "wood"
   },
   "me3a:ledger": {
+    "sound": "wood"
+  },
+  "me3a:horse_tile": {
     "sound": "wood"
   },
   "me3a:gem_crate": {

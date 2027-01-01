@@ -24,7 +24,12 @@ def register(textures,labels):
         textures['me3a_'+key]=dict(textures='textures/items/'+key)
         img=Image.new('RGBA',(32,32));d=ImageDraw.Draw(img)
         edge='#18213a';silver='#a4b1c8';pale='#fff4d2';navy='#253e61';gold='#efb94f'
-        if key=='citadel_helm':
+        if key=='horse_crest':
+            d.polygon([(4,25),(5,13),(12,7),(23,8),(28,15),(28,26),(21,28),(20,17),(10,18),(9,28)],'#246344',edge)
+            d.line([(6,16),(16,13),(27,16)],gold,3)
+            d.polygon([(10,10),(10,4),(16,1),(24,4),(30,12),(21,8),(14,7)],pale,edge)
+            d.line((15,12,15,20),gold,2)
+        elif key=='citadel_helm':
             d.polygon([(5,28),(5,11),(10,6),(15,2),(22,6),(26,11),(26,28),(21,26),(20,17),(11,17),(10,26)],silver,edge)
             for x in (4,26):d.polygon([(x,18),(x-3,4),(x+2,9),(x+2,18)],pale,edge)
             d.line((15,5,15,20),pale,2);d.line((5,14,26,14),navy,2)

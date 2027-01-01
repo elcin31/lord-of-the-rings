@@ -1,0 +1,85 @@
+"""Burl, the horse guard and the dyer. Sixteenths of a block."""
+from keepers import write
+from relief import add,atlas,CAST,equipment,rig,mantle
+from tailor import Painter,colors
+from content import dump,BP,RP
+from dataclasses import replace
+import json
+
+def register(labels):
+    bones=[];idle={};walk={}
+    def joint(name,x,y,z):
+        boxes=[]
+        bones.append(dict(name=name,pivot=[x,y,z],cubes=boxes))
+        def put(*params):add(boxes,*params)
+        return put
+    # Unequal arches of heartwood, knotted face and split root fingers.
+    trunk=joint('heart',0,21,0)
+    trunk(0,17,-5,15,24,11,'b',2)
+    for i in range(-3,4):
+        trunk(i*2.35,15+abs(i),-6.1-(i%2),2.6,26-abs(i),13,'l' if i%2 else 'b',1+i%3)
+        trunk(i*2.35,34+abs(i),-7,2.9,6,14,'a',1+i%3)
+    for i in (-1,1):
+        for j in range(4):trunk(i*(1.4+j*1.6),27+j,-7.75,2.1,2,2,'g',2)
+    crown=joint('crown',0,39,0)
+    crown(0,38,-6,16,14,13,'b',3)
+    for i in (-1,1):
+        crown(i*4.4,44,-7.8,4.6,3,2,'i',1)
+        crown(i*4,44.3,-8.1,2.8,1.7,1,'g',3)
+        crown(i*4,47,-8.4,7.2,2,3,'b',1)
+        for j in range(4):
+            crown(i*(5.6+1.7*j),48+j*2,-2+j,3,5,4,'l',1+j%2)
+            crown(i*(6+j*2),52+j*2,-5+j,6,3+(j%3),8,'a' if j%2 else 'v',j%3)
+    crown(0,41,-9.6,3,6,4,'l',2)
+    for i in range(-3,4):
+        crown(i*1.95,30+abs(i)*2,-8,2,10-abs(i),2,'a' if i%2 else 'v',2)
+        crown(i*2,50,-5,3.6,4+i%3,11,'a',i%3)
+    idle['crown']=dict(rotation=['math.sin(query.life_time * 38.0) * 4.0','math.cos(query.life_time * 22.0) * 13.0',0])
+    idle['heart']=dict(position=[0,'math.sin(query.life_time * 65.0) * 0.4',0])
+    for s,side in [(1,'left'),(-1,'right')]:
+        for limb in ('leg','arm'):
+            name=side+limb
+            arm=limb=='arm';x=(11 if arm else 5)*s;y=36 if arm else 19
+            put=joint(name,x,y,0)
+            for i in range(4):
+                put(x+s*i*.94,y-4-i*4,-3+i%2,6,6,6,'b' if i%2 else 'l',1+i%3)
+            if arm:
+                put(x,y,-4.5,10,4,10,'a',3)
+                for j in range(4):put(x+(j-1)*s*1.8,y-22+j%2,-4+1.55*j,2.3,7,2.4,'b',2)
+            else:
+                for j in range(3):put(x+(j+1)*s,0,-6+j,3,4+j,10,'l',j)
+            walk[name]=dict(rotation=[f'math.sin(query.modified_distance_moved * 41.0) * {s*(-14 if arm else 21)}.0',0,0])
+    c=replace(CAST['elf'],coat='416236',lining='91a842',boots='674025',trim='ffbf3e')
+    bp=write('rowanheart','elf',('Энт старой переправы','Ford elder'),c.coat,c.trim,bones,atlas('elf',c),labels,dict(idle=idle,walk=walk))
+    comp=bp['minecraft:entity']['components']
+    comp['minecraft:collision_box']=dict(width=1.36,height=3.72)
+    comp['minecraft:movement']['value']=.115
+    comp['minecraft:behavior.random_stroll'].update(xz_dist=3,y_dist=1,interval=42)
+    comp['minecraft:health']=dict(value=70,max=70)
+    dump(BP/'entities/rowanheart.json',bp)
+    path=RP/'models/entity/rowanheart.geo.json'
+    obj=json.loads(path.read_text())
+    obj['minecraft:geometry'][0]['description'].update(visible_bounds_height=5,visible_bounds_width=4,visible_bounds_offset=[0,2,0])
+    dump(path,obj)
+    labels['me3a.rowanheart']=['Я помню корни тех камней. Ищи старый круг на западе, за тремя лампами.','The roots remember those stones. Follow the western lamps to the old circle.']
+    for key,base,title,en,green,hem,hair in [
+        ('rider','watch','Всадник Марки','Rider of the Mark','285538','284526','c89446'),
+        ('weaver','merchant','Мастерица Эдораса','Dyer of Edoras','853738','214f52','ad692f')]:
+        c=replace(CAST[base],coat=green,lining=hem,hair=hair,trim='eab557',sleeve='dbbd88')
+        tex=atlas(base,c);painter=Painter(base);painter.c=c;painter.pal=colors(c)
+        tex.paste(painter.create(),(0,0))
+        bones=rig(base)
+        body,head=[b['cubes'] for b in bones[:2]]
+        if key=='rider':
+            head.extend(equipment('horse_crest')[0]['cubes'])
+            mantle(body,{1:bones[3]['cubes'],-1:bones[5]['cubes']},24,17)
+            for i in range(5):add(body,3-i*1.44,15+i*1.44,-3,1.68,1.99,1,'l',2)
+        else:
+            for i in range(6):
+                add(head,-3.5+i%2,27-i*1.56,4.1,2.56,1.85,2.21,'h',3-i%2)
+                add(body,0,9+i*1.4,-2.61,8-i*.8,1.56,.86,'v' if i else 'g',2)
+            add(head,0,29,-4.6,9.21,1.28,9.2,'a',2)
+        bp=write(key,base,(title,en),green,c.trim,bones,tex,labels)
+        dump(BP/f'entities/{key}.json',bp)
+    labels['me3a.rider']=['На северной улице в караульной есть бочка с гребнем. Кони стоят через дорогу.','Look for a crested helm in the guardhouse barrel. Horses are across the road.']
+    labels['me3a.weaver']=['Узоры Золотого Чертога сотканы здесь из шерсти наших овец.','We wove the Golden Hall hangings here from local wool.']

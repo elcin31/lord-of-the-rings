@@ -67,4 +67,6 @@ for key,(ru,en,width,height,base,accent) in kinds.items():
     dump(BP/('entities/'+key+'.json'),{'format_version':'1.21.90','minecraft:entity':ent})
 from keepers import register
 register(labels)
+from southern_cast import register as southern
+southern(labels)
 dump(Path('build/resident_names.json'),labels)
