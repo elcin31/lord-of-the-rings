@@ -16,7 +16,7 @@ for k,line in atlas['paths'].items():
             for u in range(x-1,x+2):
                 ride.add((u,y,z));samples.setdefault((u,y,z),'')
             label='Fangorn' if 608<=z<872 else 'seam' if z<280 else 'riding'
-        else:label='branch'
+        else:label="Gondor road" if x>=1664 else "branch"
         samples[x,y,z]=label
 for b in json.load(open('docs/BUILDING_REGISTER.json'))[41:]:
     for r in b['rooms']:samples[tuple(r['target'])]=b['region']
@@ -86,7 +86,7 @@ max-threads=2
                     if step=='prime':
                         rects=[(-32,-32,31,31),(1568,208,1583,271),(1504,752,1567,799),(1456,976,1567,1039),
                               (1456,1072,1583,1167),(1488,1168,1535,1247),
-                              (1200,1056,1343,1199),(1232,1200,1311,1247),(1184,832,1327,959)]
+                              (1200,1056,1343,1199),(1984,1408,2079,1551),(2336,1488,2383,1551),(1184,832,1327,959)]
                         for i,(x,z,X,Z) in enumerate(rects):command(f'tickingarea add {x} 60 {z} {X} 110 {Z} a{i}')
                         time.sleep(8)
                         command('testfor @e')
@@ -95,6 +95,9 @@ max-threads=2
                         command('summon armor_stand RidingTest 0 65 6')
                         command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 me3a:horse_crest')
                         command('testfor @e[type=armor_stand,hasitem={item=me3a:horse_crest,location=slot.armor.head}]')
+                        command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 air')
+                        command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 me3a:swan_crown')
+                        command('testfor @e[type=armor_stand,hasitem={item=me3a:swan_crown,location=slot.armor.head}]')
                         command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 air')
                         command('kill @e[name=RidingTest]')
                         command('tickingarea remove_all');time.sleep(2)
@@ -115,7 +118,7 @@ max-threads=2
             report=[row for row in s.splitlines() if 'DTEST NEED' not in row and 'DTEST DONE' not in row and any(k in row for k in ('Version: ','DTEST','Quit correctly','ERROR]','Replaced slot','Successfully found',' INFO] Found '))]
             print(*report,sep='\n',flush=True)
             assert 'ERROR]' not in s and 'Quit correctly' in s
-            if step=='prime':assert s.count('Successfully found')==2 and 'Found RidingTest' in s and 'of RidingTest with 1 * Air' in s
+            if step=='prime':assert s.count('Successfully found')==2 and s.count('Found RidingTest')==2 and s.count('of RidingTest with 1 * Air')==2
             else:assert 'DTEST OK' in s
-            if step=='reload':assert 'barrel=me3a:horse_crest' in s
+            if step=='reload':assert 'barrel=me3a:horse_crest' in s and 'tower=me3a:swan_crown' in s and s.count('EAST direction=')==2
             Path(f'docs/checks/south-{version}-{step}.txt').write_text('\n'.join(report)+'\n')

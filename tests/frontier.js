@@ -11,11 +11,11 @@ async function survey(){
   if(cold){
     await load("origin",-8,-8,8,8);
     const stand=d.spawnEntity("minecraft:armor_stand",{x:.5,y:65,z:6.5});
-    for(const i of [20,28,34,33]){
+    for(const i of [20,28,34,33,37,38,39,40,41,42,43,44,45,46]){
       const [x,y,z]=stops[i], loaded=d.isChunkLoaded({x,y,z});
       const ok=await travel(stand,i), v=stand.location, yaw=stand.getRotation().y;
       report("LAND index="+i+" initial="+loaded+" ok="+ok+" xyz="+[v.x,v.y,v.z]+" yaw="+yaw);
-      if(loaded || !ok || Math.hypot(v.x-x-.5,v.y-y,v.z-z-.5)>.05 || Math.abs((i===34?Math.abs(yaw):yaw)-(i===20?-90:i===34?180:0))>.01)
+      if(loaded || !ok || Math.hypot(v.x-x-.5,v.y-y,v.z-z-.5)>.05 || Math.abs(([34,43].includes(i)?Math.abs(yaw):yaw)-([20,44,45].includes(i)?-90:[34,43].includes(i)?180:0))>.01)
         throw Error('cold landing');
       await pause(2);
     }
@@ -34,6 +34,23 @@ async function survey(){
       while(!b.samples.every(([x,y,z])=>d.isChunkLoaded({x,y,z})) ||
         !b.actors.every(i=>{const [x,y,z]=residents[i].pos;return d.isChunkLoaded({x,y,z});}))await pause(2);
       await pause(9);
+      if (x===1616 && z===944) {
+        const stand=d.spawnEntity("minecraft:armor_stand",{x:1664.5,y:65,z:996.5});
+        for (const sign of [1,-1]){
+          let steps=0;
+          for(let j=0;j<29;j++){
+            const u=sign>0?1650+j:1678-j;
+            const y=b.samples.find(([a,h,c])=>a===u&&c===996)[1];
+            if(stand.tryTeleport({x:u+.5,y,z:996.5},{checkForBlocks:true}) && Math.abs(stand.location.x-u-.5)<.05)steps++;
+          }
+          report("EAST direction="+sign+" checked="+steps);
+          if(steps!==29)errors.push(["east",steps]);
+        }
+        stand.remove();
+      }
+      if(x===1904 && z===1424){
+        report("tower="+d.getBlock({x:2000,y:77,z:1454}).getComponent("minecraft:inventory").container.getItem(0)?.typeId);
+      }
       if(z===176 && x===1520){
         const stand=d.spawnEntity("minecraft:armor_stand",{x:1576.5,y:65,z:226.5});
         for(const sign of [1,-1]){

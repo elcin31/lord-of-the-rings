@@ -79,6 +79,7 @@ def read_world(path):
                     obj=n.File.parse(stream,byteorder='little')
                     pos=tuple(int(obj[k]) for k in 'xyz')
                     actors[pos]=str(obj['id'])
+                    if pos==(2000,77,1454):assert str(obj["Items"][0]["Name"])=="me3a:swan_crown"
                     if pos==(13,65,18):
                         assert {int(e['Slot']):str(e['Name']) for e in obj['Items'] if e['Count']==1}=={
                             i:'me3a:'+key for i,key in enumerate(['citadel_helm','citadel_mail','citadel_tassets','citadel_boots',
@@ -96,6 +97,7 @@ def verify(vox,names,actors,stairs):
     def at(x,y,z):return names[vox[x-x0,z-z0,y+64]]
     err=[]
     assert actors[(13,65,18)]=='Barrel'
+    assert actors[(2000,77,1454)]=="Barrel"
     assert all(at(938,79,k)=='minecraft:quartz_block' for k in range(-2,3))
     assert all(at(940,y,-53)=='minecraft:water' for y in range(65,110))
     assert all(at(x,64,0)=='minecraft:water' for x in range(934,943))

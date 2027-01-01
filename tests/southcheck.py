@@ -65,6 +65,14 @@ def check(atlas,buildings,at,stairs,valid,xc,zc,trace,target,backtrack,err,reach
     for x in (1224,1256):leg('ring stair '+str(x),[x,67,931],[x,77,947],(x-2,930,x+2,948))
     leg('fork',[1280,73,1140],[1240,67,907],(1234,904,1286,1141))
     leg('horses',[1497,67,1010],[1558,67,1103],(1494,991,1560,1106))
+    leg('Rohan to Pelennor',[1510,67,996],[2020,67,1370],(1509,940,2024,1375))
+    leg('four terraces',[2020,67,1370],[2020,97,1510],(2016,1369,2024,1511))
+    leg('white tower',[2020,97,1523],[2020,117,1530],(2009,1522,2036,1547))
+    leg('crossing',[2200,67,1510],[2300,67,1510],(2199,1507,2301,1513))
+    leg('river road',[2020,67,1370],[2362,67,1512],(2019,1364,2365,1514))
+    for pos,k in [((2000,77,1454),'barrel'),((2020,97,1543),'velvet'),((2020,107,1543),'starwheel'),
+        ((2005,101,1510),'quartz_pillar'),((2240,63,1510),'water'),((2020,106,1479),'silver_bough')]:
+        assert at(*pos).endswith(':'+k),(pos,at(*pos))
     for p in ([1280,57,1216],[1240,117,880],[1231,105,1089]):
         rev=trace(xyz(p),mask&(zc>=795)&(xc<=1520),True)
         target([1510,85,1190],'Return to Meduseld',rev)

@@ -14,9 +14,9 @@ def archive(p):
         assert z.testzip()==None and len(names)==len(set(names))
         assert not any(n.startswith('/') or '..' in n.split('/') for n in names)
         return {k:z.read(k) for k in names}
-world=archive(root/'MiddleEarth-0.4.0.mcworld')
-addon=archive(root/'MiddleEarth-0.4.0.mcaddon')
-skin=archive(root/'MiddleEarth-0.4.0-Skins.mcpack')
+world=archive(root/'MiddleEarth-0.4.1.mcworld')
+addon=archive(root/'MiddleEarth-0.4.1.mcaddon')
+skin=archive(root/'MiddleEarth-0.4.1-Skins.mcpack')
 ids=set()
 def check(pack):
     for k,data in pack.items():
@@ -28,7 +28,7 @@ def check(pack):
     m=json.loads(pack['manifest.json'])
     for obj in [m['header'],*m['modules']]:
         uid=uuid.UUID(obj['uuid'])
-        assert uid not in ids and obj['version']==[0,4,0]
+        assert uid not in ids and obj['version']==[0,4,1]
         ids.add(uid)
     assert m['format_version']==(1 if pack is skin else 2)
     if pack is not skin:assert m['header']['min_engine_version']==[1,26,70]
@@ -38,7 +38,7 @@ bm,rm,sm=map(check,[bp,rp,skin])
 for key,pack,manifest in [('behavior',bp,bm),('resource',rp,rm)]:
     folder=key+'_packs/ME3A/'
     assert {k[len(folder):]:d for k,d in world.items() if k.startswith(folder)}==pack
-    assert json.loads(world['world_'+key+'_packs.json'])==[dict(pack_id=manifest['header']['uuid'],version=[0,4,0])]
+    assert json.loads(world['world_'+key+'_packs.json'])==[dict(pack_id=manifest['header']['uuid'],version=[0,4,1])]
 assert bm['dependencies']==[dict(uuid=rm['header']['uuid'],version=rm['header']['version']),
                            dict(module_name='@minecraft/server',version='2.12.0'),dict(module_name='@minecraft/server-ui',version='2.4.0')]
 assert bm['modules'][1]['entry'] in bp and 'scripts/route.js' in bp
@@ -150,9 +150,9 @@ print('CRC, SHA256, UUIDs, embedded packs, manifests, registries, skins, UV boun
 print('files',len(world),len(bp),len(rp),len(skin),'definitions',len(entries),'models',len(geo),'labels',len(loc))
 
 # Compare UUIDs and actual previous resources with the archived prerelease.
-previous=Path('releases/0.3.0')
-old=archive(previous/'MiddleEarth-0.3.0.mcaddon')
-oldskin=archive(previous/'MiddleEarth-0.3.0-Skins.mcpack')
+previous=Path('releases/0.4.0')
+old=archive(previous/'MiddleEarth-0.4.0.mcaddon')
+oldskin=archive(previous/'MiddleEarth-0.4.0-Skins.mcpack')
 assert len(skins['skins'])==13
 assert {k:v for k,v in skin.items() if k!='manifest.json'}=={k:v for k,v in oldskin.items() if k!='manifest.json'}
 def uuids(pack):
@@ -174,6 +174,6 @@ for kind,current in [('behavior',bp),('resource',rp)]:
         def routes(pack):
             return [json.loads(row.split(' = ',1)[1]) for row in pack['scripts/route.js'].decode().strip().rstrip(';').split(';\n')]
         for oldrows,now in zip(routes(past),routes(current)):assert oldrows==now[:len(oldrows)]
-assert sum(k.startswith('attachables/') for k in rp)==8
-print('0.3.0 regression: pack and module UUIDs, 13 skins, 7 retained attachables, previous entities, animations, atlas and spawns retained')
+assert sum(k.startswith('attachables/') for k in rp)==9
+print('0.4.0 regression: pack and module UUIDs, 13 skins, 8 retained attachables, previous entities, animations, atlas and spawns retained')
 print('blocks, items, entities, clips:',*(sum(k.startswith(prefix) for k in bp) for prefix in ('blocks/','items/','entities/')),len(anims))

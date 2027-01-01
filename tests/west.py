@@ -4,22 +4,24 @@ from pathlib import Path
 import numpy as np
 with tempfile.TemporaryDirectory(dir="build") as root:
     worlds=[]
-    for i,path in enumerate(['releases/0.3.0/MiddleEarth-0.3.0.mcworld',sys.argv[1] if len(sys.argv)>1 else "dist/MiddleEarth-0.4.0.mcworld"]):
+    for i,path in enumerate(['releases/0.4.0/MiddleEarth-0.4.0.mcworld',sys.argv[1] if len(sys.argv)>1 else "dist/MiddleEarth-0.4.1.mcworld"]):
         with zipfile.ZipFile(path) as a:a.extractall(root+'/'+str(i))
         worlds.append(leveldb.LevelDB(root+'/'+str(i)+'/db'))
     changes=[]
-    for x in range(-176,1728,16):
-        for z in range(-208,240,16):
+    chunks=[(x,z) for a,b,c,d in json.load(open('docs/WORLD_ATLAS.json'))['regions'][:4]
+            for x in range(a,c,16) for z in range(b,d,16)]
+    assert len(set(chunks))==4843
+    for x,z in chunks:
             prefix=struct.pack('<ii',x//16,z//16)
             for k in [b',',b'+',b'1',b'6']+[struct.pack('<Bb',47,sy) for sy in range(-4,8)]:
                 key=prefix+k
                 a,b=[d[key] if key in d else None for d in worlds]
                 if a!=b:changes.append((x,z,k))
     for d in worlds:d.close()
-    joins={(1568,z) for z in range(48,240,16)}
+    joins={(x,992) for x in range(1552,1664,16)}
     changed={(x,z) for x,z,_ in changes}
     assert changed<=joins,changed-joins
-    print('0.3.0 chunks unchanged',3332-len(changed),'south road seam',sorted(changed))
+    print('0.4.0 chunks unchanged',4843-len(changed),'south road seam',sorted(changed))
 data=np.load('build/decoded.npz')
 vox,names=data['vox'],data['names']
 walk=json.loads(Path('docs/checks/route-0.3.0.json').read_text())

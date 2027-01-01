@@ -148,7 +148,7 @@ max-threads=2
             assert 'PROBE PASSIVE health=10' in text and 'PROBE HIT minecraft:cow optIn=true damage=3' in text
             assert 'optIn=false' not in text and text.count(' zero=0 ')==5
             assert 'PROBE BARREL me3a:citadel_helm me3a:citadel_mail me3a:citadel_tassets me3a:citadel_boots me3a:hill_mantle me3a:forge_braids me3a:vale_circlet' in text
-            Path('docs/checks/bds-0.4.0-probe.txt').write_text('\n'.join(report)+'\n')
+            Path('docs/checks/bds-0.4.1-probe.txt').write_text('\n'.join(report)+'\n')
             continue
         assert text.count('Successfully found the block at')==(6 if proof else 37)
         if proof:
@@ -160,4 +160,4 @@ max-threads=2
             found=next(s.split('Found ')[1] for s in text.splitlines() if ' INFO] Found ' in s)
             assert sorted(found.split(', '))==sorted(p['name'] for p in json.load(open('docs/WORLD_ATLAS.json'))['residents'][:30])
             report=[line for line in text.splitlines() if re.search('Version: |Server started|Successfully found|Replaced slot| INFO] Found |Quit correctly|Remaining|Pack Stack',line)]
-            Path('docs/checks/bds-0.4.0-'+str(run)+'.txt').write_text('\n'.join(report)+'\n')
+            Path('docs/checks/bds-0.4.1-'+str(run)+'.txt').write_text('\n'.join(report)+'\n')
