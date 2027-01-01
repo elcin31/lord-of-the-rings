@@ -76,3 +76,15 @@ system.currentTick+=20;tap(a);assert(!people.at(-1).isValid&&!a.hasTag("me3a_tri
 tap(b);b.location.z=48;events[20]();assert(!people.at(-1).isValid&&!b.hasTag("me3a_trial"));
 system.currentTick+=20;tap(a);system.currentTick+=1800;events[20]();assert(!people.at(-1).isValid&&!a.hasTag("me3a_trial"));
 console.log("PASS doubles: upper and underground stops, opt-in, cancellation, exit, timeout.");
+
+const hints=[];
+a.onScreenDisplay.setActionBar=t=>hints.push(t.translate);
+a.location={x:1406.5,y:35,z:48.5};
+a.held=new ItemStack("me3a:atlas");
+events[20]();events[20]();
+a.location.x=1412.5;events[20]();
+a.location={x:1619.5,y:67,z:48.5};events[20]();
+a.location.y=87;events[20]();
+a.held=undefined;a.location={x:1650.5,y:92,z:48.5};events[20]();
+assert.deepEqual(hints,["me3a.guide.mine","me3a.guide.bypass","me3a.guide.harp"]);
+console.log("PASS doubles: atlas hints follow junction, height and held slot without repeating.");

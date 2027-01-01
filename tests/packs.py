@@ -52,6 +52,7 @@ def strings(pack):
     return langs[0]
 loc=strings(rp)
 assert loc==strings(bp)
+assert all('me3a.guide.'+k in loc for k in ('pass','lake','forge','records','mine','bypass','east','pool','harp','hall'))
 skloc=strings(skin)
 skins=json.loads(skin['skins.json'])
 for s in skins['skins']:

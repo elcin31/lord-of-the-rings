@@ -64,7 +64,7 @@ system.runInterval(()=>{
     } else p.addEffect("invisibility",12,{showParticles:false});
   }
 }, 8);
-world.afterEvents.playerLeave.subscribe(({playerId})=>{rings.delete(playerId);delay.delete(playerId);});
+world.afterEvents.playerLeave.subscribe(({playerId})=>{rings.delete(playerId);delay.delete(playerId);lastGuide.delete(playerId);});
 world.afterEvents.entityDie.subscribe(({deadEntity})=>{rings.delete(deadEntity.id);});
 world.beforeEvents.playerInteractWithEntity.subscribe(({player,target})=>{
   if (!target.typeId.startsWith("me3a:") || ["me3a:goose","me3a:hare","me3a:pony","me3a:geode","me3a:lamp_beetle"].includes(target.typeId)) return;
@@ -142,11 +142,38 @@ world.beforeEvents.playerInteractWithBlock.subscribe(({player,block,isFirstEvent
     player.sendMessage(message("trial"));
   });
 });
+// Each hint is local to the holder. Put the atlas away for a quiet walk.
+const lastGuide=new Map();
+/** @type {[number,number,number,string][] } */
+const junctions=[
+  [1049,80,2,"pass"],[1244,71,48,"lake"],[1328,47,48,"forge"],[1368,47,48,"records"],
+  [1406,35,48,"mine"],[1412,35,48,"bypass"],[1457,35,48,"bypass"],[1510,67,48,"east"],
+  [1581,67,48,"pool"],[1619,87,48,"harp"],[1650,92,48,"hall"]
+];
+function directions(p) {
+  if (!inMap() || p.dimension.id!==world.getDimension("overworld").id ||
+      p.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand)?.typeId!=="me3a:atlas") {
+    lastGuide.delete(p.id);
+    return;
+  }
+  const {x,y,z}=p.location;
+  let nearest=Infinity, key="";
+  for (const [a,b,c,hint] of junctions) {
+    const dist=Math.hypot(x-a-.5,z-c-.5);
+    if (dist<=5 && Math.abs(y-b)<3 && dist<nearest) {
+      nearest=dist;
+      key=hint;
+    }
+  }
+  if (key && key!==lastGuide.get(p.id)) p.onScreenDisplay.setActionBar(message("guide."+key));
+  lastGuide.set(p.id,key);
+}
 system.runInterval(()=>{
   if (trial && (!trial.player.isValid || !trial.beetle.isValid ||
       !inCourt(trial.player) || system.currentTick>=trial.end)) finishTrial();
   // Remove any stale opt-in after reconnect or a saved game restart.
   for (const p of world.getPlayers()) {
+    directions(p);
     if (p.id!==trial?.player.id && p.hasTag(tag)) p.removeTag(tag);
   }
 },20);
