@@ -2,7 +2,7 @@
 
 Неофициальный фанатский проект. Названия мира и мест отсылают к литературной вселенной Дж. Р. Р. Толкина. Права на исходные произведения и товарные знаки остаются у правообладателей. Официальное одобрение и коммерческая лицензия не заявляются.
 
-* Три предоставленных пользователем концепт-листа с регионами, интерьерами, персонажами и предметами использованы как художественные ориентиры. Изображения не распространяются в составе пакетов.
+* Четыре предоставленных пользователем концепт-листа с регионами, интерьерами, персонажами, предметами и многослойной одеждой использованы как художественные ориентиры. Изображения не распространяются в составе пакетов.
 * Код, координатная схема, рельеф, жилые планы, модели блоков и персонажей, спрайты, реплики и скины созданы для проекта. Источник геометрии и PNG — программы в art/source. Рендеры и планы рассчитаны из экспортированных блоков. Музыка, фильмовые ассеты, чужие готовые миры и текстуры не включены.
 * Ванильные блоки, игровые звуки и частицы вызываются по ID средствами Minecraft Bedrock. Файлы игры и каталог сервера в сборку не входят.
 
@@ -26,3 +26,5 @@ Microsoft и Mojang, [bedrock-samples](https://github.com/Mojang/bedrock-samples
 | Blender 4.3.2 | [Blender Foundation](https://www.blender.org/about/license/), GPL, визуализация проверочных видов |
 | TypeScript 5.9.3 | [Microsoft](https://github.com/microsoft/TypeScript), Apache-2.0 |
 | @minecraft/server 2.12.0 и @minecraft/server-ui 2.4.0 | [Microsoft](https://www.npmjs.com/package/@minecraft/server), MIT, определения API |
+
+Справочники Microsoft Learn для [Classic skins](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/skinpacksreference/skinpackjsonreference?view=minecraft-bedrock-stable) и [attachables](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/attachablereference/examples/attachabledefinitions/attachable?view=minecraft-bedrock-stable). Формат, имена костей, штатные материалы и контроллер брони использованы как интерфейсы движка. Формы и расцветки моделей определены в art/source/relief.py. Четвёртый лист служит примером силуэтов, он не раскладывался на UV.
