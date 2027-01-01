@@ -108,9 +108,43 @@ add('bench','Садовая скамья','Garden bench',table[1:]+[C(0,6,0,16,9
       C(0,8,13,16,16,16,1),C(0,12,12,16,15,14,4)],10)
 add('folio','Книги и свеча','Books and taper',[C(1,0,3,11,2,13,4),C(3,2,1,10,5,12,3),
       C(1,5,4,12,7,14,0),C(2,7,5,11,8,13,5),C(12,0,7,16,2,11,2),C(13,2,8,15,11,10,5),C(13,11,8,15,14,10,8)],7,10)
+# Roof flowers and pantry shelves use real relief on both sides.
+vines=[C(0,14,4,16,16,12,11)]
+for x,h,z in [(2,4,6),(5,8,10),(8,1,7),(11,5,8),(14,9,10)]:
+    vines.extend([C(x-1,h,z-1,x+1,15,z+1,3),C(x-1.6,h+2,z-2,x+1.6,13,z+2,15),
+                  C(x-1,h,z-1,x+1,h+3,z+1,10),C(x-2,12,z-3,x+2,16,z+3,13)])
+add('wisteria','Кисти глицинии','Trailing wisteria',vines,0)
+rack=[C(0,h,2,16,h+1,14,0) for h in (0,7,15)]+[C(x,0,2,x+1,16,14,1) for x in (0,15)]
+for t in range(2):
+    for k in range(3):
+        x,y=2+4*k,1+t*7
+        rack+=[C(x,y,5,x+3,y+4,11,[9,7,8,4,3,15][t*3+k]),C(x,y+4,6,x+3,y+5,10,2),
+               C(x+.5,y+1,4.8,x+2.5,y+3,11.2,5)]
+add('larder','Запасы в банках','Pantry jars',rack)
+add('rosette','Латунная звезда','Pierced brass star',[C(1,1,1,15,15,15,7),C(2,2,.7,14,14,15.3,11)]+
+    [C(x,8-h,0,x+1,8+h,16,2) for x,h in enumerate([.5,1,1,1.5,2,2.5,4,8,8,4,2.5,2,1.5,1,1,.5])]+
+    [C(6.5,6.5,0,9.5,9.5,16,5)],16,7)
+# Marble shafts with gilded bases, recessed flutes and a splayed acanthus capital.
+pillar=[C(4,0,4,12,16,12,12)]+[C(x,0,z,x+3,16,z+3,5) for x in (3,10) for z in (3,10)]
+add('flute','Резная колонна','Fluted column',pillar)
+add('capital','Капитель с листьями','Leaf capital',pillar+[C(2,9,2,14,11,14,2),C(1,12,1,15,15,15,12),C(0,15,0,16,16,16,5)]+
+    [C(x,4,z,x+2,12,z+2,11) for x in (2,12) for z in (2,12)])
+add('baluster','Мраморная балюстрада','Marble baluster',[C(0,0,5,16,2,11,12),C(0,13,5,16,16,11,12)]+
+    [C(x,2,6,x+3,13,10,5) for x in (1,7,12)]+[C(0,12,6,16,13,10,2)])
+add('reading_desk','Пюпитр с рукописью','Illuminated lectern',table+[C(2,10,1,14,12,15,11),
+    C(2,12,2,7.8,14,14,5),C(8.2,12,2,14,14,14,5),C(7.5,12,4,8.5,14,16,4)]+
+    [C(x,14,z,x+3.75,14.4,z+.54,0) for x in (3,9) for z in (4,6,8,10,12)],10)
+add('starwheel','Небесная сфера','Celestial globe',[C(2,0,2,14,2,14,0),C(7,2,7,9,15,9,2),C(5,6,5,11,12,11,7)]+
+    [C(x,9-h,7,x+2,10+h,9,2) for x,h in [(1,3),(13,3)]]+
+    [C(3,y,7,13,y+1,9,2) for y in (4,14)]+[C(1,8,6,15,9,10,8),C(6,8,1,10,9,15,8)],12,9)
+add('velvet','Кресло совета','Council chair',table[1:]+[C(0,7,0,16,9,16,2),C(1,9,1,15,11,15,11),
+    C(1,8,13,15,16,16,0),C(2,10,12,14,15,14,3)]+[C(x,8,2,x+2,13,15,1) for x in (0,14)],10)
+add('pendant','Висячая лампа','Pendant light',[C(7,11,7,9,16,9,14),C(3,10,3,13,12,13,2),
+   C(4,3,4,12,10,12,5),C(3,2,3,13,4,13,2),C(6,0,6,10,2,10,8)]+
+   [C(x,3,z,x+1,10,z+1,0) for x in (3,12) for z in (3,12)],0,15)
 dump(RP/'textures/terrain_texture.json' ,dict(resource_pack_name='ME3A',texture_name='atlas.terrain',padding=8,num_mip_levels=4,texture_data=materials))
 dump(RP/'blocks.json',{'format_version':'1.19.30',**{'me3a:'+p.stem:{'sound':'wood'} for p in (BP/'blocks').glob('*.json')}})
 dump(Path('build/block_names.json'),labels)
 icon=Image.open(RP/'textures/blocks/star_tile.png').resize((256,256),Image.Resampling.NEAREST)
-for pack in [RP,BP,SK]:icon.save(pack/'pack_icon.png')
+for pack in [RP,BP]:icon.save(pack/'pack_icon.png')
 icon.save('build/world_icon.jpeg',quality=97)

@@ -31,6 +31,12 @@
   "bedrock": {
     "infiniburn_bit": false
   },
+  "birch_door": {
+    "door_hinge_bit": false,
+    "minecraft:cardinal_direction": "south",
+    "open_bit": false,
+    "upper_block_bit": false
+  },
   "birch_leaves": {
     "persistent_bit": true,
     "update_bit": false
@@ -102,6 +108,12 @@
     "upside_down_bit": false,
     "weirdo_direction": 0
   },
+  "dark_prismarine": {},
+  "dark_prismarine_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": false,
+    "weirdo_direction": 0
+  },
   "deepslate_bricks": {},
   "dirt": {},
   "farmland": {
@@ -158,13 +170,32 @@
   "orange_stained_glass": {},
   "orange_terracotta": {},
   "oxeye_daisy": {},
+  "oxidized_cut_copper": {},
+  "oxidized_cut_copper_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": false,
+    "weirdo_direction": 0
+  },
   "pink_tulip": {},
   "polished_andesite": {},
   "polished_deepslate": {},
+  "polished_diorite": {},
   "polished_granite": {},
   "poppy": {},
+  "prismarine_bricks": {},
   "pumpkin": {
     "minecraft:cardinal_direction": "south"
+  },
+  "quartz_block": {
+    "pillar_axis": "y"
+  },
+  "quartz_pillar": {
+    "pillar_axis": "y"
+  },
+  "quartz_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": false,
+    "weirdo_direction": 0
   },
   "red_carpet": {},
   "red_tulip": {},
@@ -176,6 +207,7 @@
   "smoker": {
     "minecraft:cardinal_direction": "south"
   },
+  "snow": {},
   "spruce_door": {
     "door_hinge_bit": false,
     "minecraft:cardinal_direction": "south",
@@ -233,6 +265,7 @@
     "growth": 7
   },
   "white_carpet": {},
+  "white_stained_glass": {},
   "white_terracotta": {},
   "white_wool": {},
   "wooden_door": {

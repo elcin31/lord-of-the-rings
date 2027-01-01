@@ -18,3 +18,8 @@ for k,c in dict(red='a92d32',yellow='e6a739',cyan='2b8284',green='516b2f',blue='
     for suffix in ('_wool','_carpet'):D[k+suffix]=c
 def color(key):return D.get(key,'885632')
 D.update(moss_block='719337',campfire='dd9334')
+D.update(dark_prismarine='305a56',oxidized_cut_copper='348c83',polished_diorite='d5d3c4',snow='f1f5ff',
+    white_stained_glass='c1ded8',prismarine_bricks='5ea598',quartz_block='f6f1dc',quartz_pillar='eee6ca',
+    dark_prismarine_stairs='2b5551',quartz_stairs='f5eede',oxidized_cut_copper_stairs='398d81',
+    birch_door='e5c688',wisteria='ad76ca',capital='e8d6a8',flute='ece2c3',baluster='f7e4c4',
+    reading_desk='b58b51',starwheel='e4b243',velvet='1b5549',pendant='edc87e',larder='996034',rosette='cc9b45')

@@ -349,6 +349,32 @@ def house(w,p,i):
         if role in 'FSWCA' and free(outer,cv-1):
             furnish(outer,1,cv-1,'crafting_table')
             furnish(outer,2,cv-1,'me3a:folio')
+    # Hanging bouquets, timber corbels, books on reading stands and stocked
+    # larders. Attach everything to a real beam or counter, leaving doors clear.
+    for side in (-1,1):
+        for k in (4,a-2):
+            u=side*k
+            if w.get(*xyz(u,ceiling-1,-1))==AIR and w.get(*xyz(u,ceiling,-1))!=AIR:
+                put(u,ceiling-1,-1,'me3a:wisteria')
+        for v in range(2,d-1,4):
+            u=side*(hall-1)
+            if w.get(*xyz(u,ceiling-1,v))==AIR:
+                put(u,ceiling-1,v,'me3a:wisteria' if (v//4+i)%2 else 'me3a:pendant')
+        for v in range(2,d-1):
+            u=side*(a-1)
+            if w.get(*xyz(u,1,v))==block('barrel') and w.get(*xyz(u,3,v))==AIR:
+                put(u,3,v,'me3a:larder')
+            if w.get(*xyz(u,1,v))==block('bookshelf') and w.get(*xyz(u,2,v))==AIR:
+                put(u,2,v,'me3a:starwheel' if (i+v)%2 else 'me3a:folio')
+        u=side*((a+1)//2+1)
+        if hob:
+            for t in (-2,2):
+                if abs(u+t)<=3:continue
+                put(u+t,2,-1,'me3a:greenwood')
+                put(u+t,3,-1,'me3a:rosette')
+            put(u,4,-1,'me3a:wisteria')
+        elif inn:
+            for t in (-2,2):put(u+t,5,-1,'me3a:pendant')
     x,z,X,Z=p.limits
     w.buildings.append(dict(id=p.key,region=p.town,name=p.name,type=p.style,bounds=[x,64,z,X,64+ceiling+(5 if hob else max(d//2+6,11)),Z],
        entrances=[pos(0,0)],rooms=rooms,status='built; see validation report',frame='checks/'+p.key+'.png'))

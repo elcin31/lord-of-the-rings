@@ -12,6 +12,9 @@
   "me3a:arch_n": {
     "sound": "wood"
   },
+  "me3a:wisteria": {
+    "sound": "wood"
+  },
   "me3a:planter": {
     "sound": "wood"
   },
@@ -27,10 +30,19 @@
   "me3a:arch_se": {
     "sound": "wood"
   },
+  "me3a:rosette": {
+    "sound": "wood"
+  },
   "me3a:hearth": {
     "sound": "wood"
   },
+  "me3a:baluster": {
+    "sound": "wood"
+  },
   "me3a:greenwood": {
+    "sound": "wood"
+  },
+  "me3a:reading_desk": {
     "sound": "wood"
   },
   "me3a:pottery": {
@@ -42,16 +54,31 @@
   "me3a:arch_nw": {
     "sound": "wood"
   },
+  "me3a:starwheel": {
+    "sound": "wood"
+  },
   "me3a:millstone": {
     "sound": "wood"
   },
   "me3a:arch_sw": {
     "sound": "wood"
   },
+  "me3a:capital": {
+    "sound": "wood"
+  },
+  "me3a:flute": {
+    "sound": "wood"
+  },
+  "me3a:pendant": {
+    "sound": "wood"
+  },
   "me3a:runner": {
     "sound": "wood"
   },
   "me3a:arch_ne": {
+    "sound": "wood"
+  },
+  "me3a:larder": {
     "sound": "wood"
   },
   "me3a:arch_e": {
@@ -61,6 +88,9 @@
     "sound": "wood"
   },
   "me3a:ottoman": {
+    "sound": "wood"
+  },
+  "me3a:velvet": {
     "sound": "wood"
   }
 }
