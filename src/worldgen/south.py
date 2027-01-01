@@ -116,6 +116,9 @@ def survey(w,full):
         wild+=np.maximum(0,33+rock*6-rim*1.4)*ramp(np.maximum(900-z,abs(x-1240)-16)/34)
         gorge=np.maximum(abs(x-1280)-55,z-1193)
         wild+=ramp((z-1030)/70)*ramp((gorge+10)/36)*(42+8*rock+fine)
+        # Feather both citadels and the highway into the mountain shelf.
+        for delta,level in [(np.hypot(x-1240,z-880)-75,66),(abs(z-996)+np.maximum(x-1450,1240-x)-19,66),(np.maximum(abs(x-1280)-10,abs(z-1043)-48),66+6*ramp((z-1030)/34)),(np.maximum(abs(x-1280)-60,abs(z-1130)-55),72)]:
+            wild+=ramp((17-delta)/17)*(level-wild)
     h=grade+(wild-grade)*ramp((abs(x-axis)-4)/16)
     h=64+(h-64)*ramp(dist/14)
     # Two crossings and a low tributary in the foothills.
@@ -167,7 +170,7 @@ def survey(w,full):
 def floor_index(y):return int(y-LO)
 
 def extend(old):
-    full=False
+    full=True
     w=World((old.x0,old.z0,old.x1,1280))
     n=old.z1-old.z0
     w.blocks[:,:n]=old.blocks;w.biomes[:,:n//16]=old.biomes
@@ -212,4 +215,6 @@ def extend(old):
     stop(w,1466,71,780,'Круг старых камней','Old stone circle')
     w.people.append(dict(kind='me3a:rowanheart',name='Кряж · Burl',pos=[1541,71,781]))
     build(w)
+    from .towers import fortresses
+    fortresses(w)
     return w,trees
