@@ -1,0 +1,6 @@
+[2027-01-01 16:31:09:031 INFO] Version: 1.26.70.3
+[2027-01-01 16:31:15:333 WARN] [Scripting] DTEST LAND index=20 initial=false ok=true xyz=1619.5,87,48.5 yaw=-90
+[2027-01-01 16:31:15:634 WARN] [Scripting] DTEST LAND index=28 initial=false ok=true xyz=1510.5,85,1190.5 yaw=0
+[2027-01-01 16:31:17:983 WARN] [Scripting] DTEST cleanup=0
+[2027-01-01 16:31:17:983 WARN] [Scripting] DTEST OK
+Quit correctly

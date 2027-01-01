@@ -1,0 +1,86 @@
+// Instrumented copies only. Never imported by the shipped scripts.
+import {world,system} from "@minecraft/server";
+import {travel} from "./travel.js";
+import {stops,residents} from "./route.js";
+import {cold,batches} from "./survey.js";
+const pause=n=>new Promise(resolve=>system.runTimeout(resolve,n));
+async function survey(){
+  const d=world.getDimension('overworld'), tm=world.tickingAreaManager;
+  const load=(name,x,z,X,Z)=>tm.createTickingArea(name,{dimension:d,from:{x,y:30,z},to:{x:X,y:121,z:Z}});
+  const report=t=>console.warn("DTEST "+t);
+  if(cold){
+    await load("origin",-8,-8,8,8);
+    const stand=d.spawnEntity("minecraft:armor_stand",{x:.5,y:65,z:6.5});
+    for(const i of [20,28]){
+      const [x,y,z]=stops[i], loaded=d.isChunkLoaded({x,y,z});
+      const ok=await travel(stand,i), v=stand.location, yaw=stand.getRotation().y;
+      report("LAND index="+i+" initial="+loaded+" ok="+ok+" xyz="+[v.x,v.y,v.z]+" yaw="+yaw);
+      if(loaded || !ok || Math.hypot(v.x-x-.5,v.y-y,v.z-z-.5)>.05 || Math.abs(yaw-(i===20?-90:0))>.01)
+        throw Error('cold landing');
+      await pause(2);
+    }
+    stand.remove();
+    await pause(45);
+    tm.removeTickingArea("origin");
+    report("cleanup="+tm.chunkCount);
+    if(tm.chunkCount)throw Error('leaked area');
+  } else {
+    const errors=[],light={},moves={};
+    let checked=0,treads=0,stopsChecked=0,ids=0;
+    for (const [k,b] of batches.entries()){
+      const [x,z,X,Z]=b.extent;
+      const name="band"+k;
+      await load(name,x,z,X,Z);
+      await pause(6);
+      for(const [x,y,z,floor,body,head,kind,direction,top] of b.samples){
+        checked++;
+        const get=dy=>d.getBlock({x,y:y+dy,z});
+        if(get(-1).typeId!==floor || get(0).typeId!==body || get(1).typeId!==head)errors.push([x,y,z,get(-1).typeId,get(0).typeId,get(1).typeId]);
+        if(top && (!get(2).isAir||!get(3).isAir))errors.push(["ride",x,y,z]);
+        if(direction!==null){
+          treads++;
+          if(get(-1).permutation.getState("weirdo_direction")!==direction)errors.push(["stairs",x,y,z]);
+        }
+        if(kind){
+          const l=get(0).getLightLevel();
+          const a=light[kind]??={min:16,n:0,dark:0};
+          a.n++;a.min=Math.min(a.min,l);
+          if(!l){a.dark++;a.example??=[x,y,z];}
+        }
+      }
+      for(const i of b.sites){
+        const [x,y,z]=stops[i];
+        if(!d.getBlock({x,y,z}).isAir || !d.getBlock({x,y:y+1,z}).isAir || d.getBlock({x,y:y-1,z}).isAir)errors.push(["pad",i]);
+        stopsChecked++;
+      }
+      if(b.actors.length){
+        for(const i of b.actors){
+          const id=world.getDynamicProperty("me3a:resident_"+i);
+          const actor=typeof id==="string"?world.getEntity(id):undefined;
+          if(!actor || actor.typeId!==residents[i].kind || actor.nameTag!==residents[i].name)errors.push(["actor",i,id]);
+          else {
+            ids++;
+            if(actor.typeId==="me3a:rowanheart"){
+              const start=actor.location;
+              for(let j=0;j<60;j++){
+                await pause(5);
+                const delta=Math.hypot(actor.location.x-start.x,actor.location.z-start.z);
+                if(delta>.3){moves.elder=delta.toFixed(2);break;}
+              }
+            }
+          }
+        }
+      }
+      if(x<=1493&&1493<=X&&z<=1105&&1105<=Z){
+        const helm=d.getBlock({x:1493,y:67,z:1105}).getComponent("minecraft:inventory").container.getItem(0);
+        report("barrel="+helm?.typeId);
+      }
+      tm.removeTickingArea(name);
+    }
+    report("LIGHT "+JSON.stringify(light));
+    report("SOUTH samples="+checked+" stairStates="+treads+" pads="+stopsChecked+" stored="+ids+" movement="+JSON.stringify(moves)+" errors="+errors.length+" "+JSON.stringify(errors.slice(0,8)));
+    if(errors.length)throw Error('reload mismatch');
+  }
+  report("OK");
+}
+system.runTimeout(()=>survey().catch(e=>console.warn("DTEST FAIL "+e+" "+e.stack)),20);

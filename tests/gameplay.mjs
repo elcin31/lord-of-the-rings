@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { stops, residents } from "../packs/behavior_pack/scripts/route.js";
-const source=readFileSync("packs/behavior_pack/scripts/main.js","utf8").replace(/^import .*;$/gm,"");
+const source=["travel","main"].map(name=>readFileSync("packs/behavior_pack/scripts/"+name+".js","utf8").replace(/^import .*;$/gm,"").replace("export async","async")).join("\n");
 let use, chosen=6, startup, leave, talk, click;const deathHandlers=[];const death=e=>deathHandlers.forEach(f=>f(e));
 const events={}, saved=new Map(), people=[];
 const d={
@@ -36,7 +36,7 @@ const player=id=>{
     getDynamicProperty:k=>props.get(k),setDynamicProperty:(k,v)=>props.set(k,v),
     getComponent:()=>({container:{emptySlotsCount:20,addItem:i=>inventory.push(i)},getEquipment:()=>p.held}),
     playSound(){},getHeadLocation(){},onScreenDisplay:{setActionBar(){}},addEffect:(...args)=>effects.push(args),
-    teleport:v=>teleports.push(v),sendMessage:m=>messages.push(m)};
+    tryTeleport:(v,opt)=>{p.yaw=opt.rotation.y;teleports.push(v);return true;},sendMessage:m=>messages.push(m)};
   return p;
 };
 const a=player("one"),b=player("two");
@@ -88,3 +88,23 @@ a.location.y=87;events[20]();
 a.held=undefined;a.location={x:1650.5,y:92,z:48.5};events[20]();
 assert.deepEqual(hints,["me3a.guide.mine","me3a.guide.bypass","me3a.guide.harp"]);
 console.log("PASS doubles: atlas hints follow junction, height and held slot without repeating.");
+
+let loaded=false,capacity=true,removed=0,blocked=false;
+const original=d.getBlock;
+d.isChunkLoaded=()=>loaded;
+d.getBlock=v=>{assert(loaded);return blocked?{isAir:false}:original(v);};
+system.runTimeout=f=>f();
+world.tickingAreaManager={hasCapacity:()=>capacity,createTickingArea:async()=>{await Promise.resolve();loaded=true;},
+  hasTickingArea:()=>loaded, removeTickingArea:()=>{loaded=false;removed++;}};
+async function jump(stop){
+  chosen=stop;system.currentTick+=200;activate(a,"atlas");await new Promise(setImmediate);
+}
+for (const [stop,yaw] of [[20,-90],[28,0]]) {
+  await jump(stop);assert.equal(a.yaw,yaw);
+  const {x,y,z}=a.teleports.at(-1);assert.deepEqual([x-.5,y,z-.5],stops[stop]);
+}
+const count=a.teleports.length;
+blocked=true;await jump(28);
+capacity=false;await jump(20);
+assert.equal(a.teleports.length,count);assert.equal(removed,3);
+console.log("PASS doubles: delayed load, clearance, failed capacity, yaw, temporary area cleanup.");

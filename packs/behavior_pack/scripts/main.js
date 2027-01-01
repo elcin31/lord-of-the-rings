@@ -1,3 +1,4 @@
+import { travel } from "./travel.js";
 import { world, system, ItemStack, EquipmentSlot } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { stops, residents } from "./route.js";
@@ -28,16 +29,8 @@ async function atlas(player) {
   try {
     const {canceled,selection} = await form.show(player);
     if (canceled || selection === undefined || !player.isValid || !ready(player,"travel",100)) return;
-    const dest = point(stops[selection]);
-    const d = world.getDimension("overworld");
-    // All landing pads were checked on export. Reject player edits on loaded pads.
-    if (d.isChunkLoaded(dest) && (![0,1].every(dy => d.getBlock({...dest,y:dest.y+dy})?.isAir)
-        || d.getBlock({...dest,y:dest.y-1})?.isAir)) {
-      player.sendMessage(message("wait"));
-      return;
-    }
-    player.teleport(dest, {dimension:d,rotation:{x:0,y:[1,2,7,9,11,21].includes(selection)?180:[12,13,14,15,16,17,20].includes(selection)?-90:0}});
-  } catch (e) {console.warn("ME3A atlas: "+e);}
+    if (!await travel(player,selection) && player.isValid) player.sendMessage(message("blocked"));
+  } catch (e) {console.warn("ME3A atlas: "+e);if(player.isValid) player.sendMessage(message("blocked"));}
 }
 
 function activate({source:p,itemStack}) {
@@ -69,7 +62,13 @@ world.afterEvents.entityDie.subscribe(({deadEntity})=>{rings.delete(deadEntity.i
 world.beforeEvents.playerInteractWithEntity.subscribe(({player,target})=>{
   if (!target.typeId.startsWith("me3a:") || ["me3a:goose","me3a:hare","me3a:pony","me3a:geode","me3a:lamp_beetle"].includes(target.typeId)) return;
   const text={rawtext:[{text:(target.nameTag||"")+"  "},message(target.typeId.slice(5))]};
-  system.run(()=>{if(player.isValid && ready(player,"talk",20)) player.sendMessage(text);});
+  system.run(()=>{if(player.isValid && ready(player,"talk",20)) {
+    player.sendMessage(text);
+    if (target.typeId==="me3a:rowanheart" && target.isValid) {
+      player.addEffect("night_vision",600,{showParticles:false});
+      target.dimension.spawnParticle("minecraft:basic_flame_particle",target.getHeadLocation());
+    }
+  }});
 });
 
 function welcome(p) {
@@ -146,6 +145,8 @@ world.beforeEvents.playerInteractWithBlock.subscribe(({player,block,isFirstEvent
 const lastGuide=new Map();
 /** @type {[number,number,number,string][] } */
 const junctions=[
+  [1576,67,58,"south"],[1552,71,692,"ruin"],[1536,71,780,"trees"],
+  [1510,67,996,"mark"],[1510,67,1091,"horse"],[1510,85,1190,"court"],
   [1049,80,2,"pass"],[1244,71,48,"lake"],[1328,47,48,"forge"],[1368,47,48,"records"],
   [1406,35,48,"mine"],[1412,35,48,"bypass"],[1457,35,48,"bypass"],[1510,67,48,"east"],
   [1581,67,48,"pool"],[1619,87,48,"harp"],[1650,92,48,"hall"]
