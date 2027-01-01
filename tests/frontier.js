@@ -30,8 +30,25 @@ async function survey(){
     for (const [k,b] of batches.entries()){
       const [x,z,X,Z]=b.extent;
       const name="band"+k;
-      await load(name,x,z,X,Z);
-      await pause(6);
+      report("NEED "+k);
+      while(!b.samples.every(([x,y,z])=>d.isChunkLoaded({x,y,z})) ||
+        !b.actors.every(i=>{const [x,y,z]=residents[i].pos;return d.isChunkLoaded({x,y,z});}))await pause(2);
+      await pause(9);
+      if(z===176 && x===1520){
+        const stand=d.spawnEntity("minecraft:armor_stand",{x:1576.5,y:65,z:226.5});
+        for(const sign of [1,-1]){
+          let steps=0;
+          for(let i=0;i<29;i++){
+            const z=sign>0?226+i:254-i;
+            const y=b.samples.find(([u,h,v])=>u===1576 && v===z)[1];
+            const pos={x:1576.5,y,z:z+.5};
+            if(stand.tryTeleport(pos,{checkForBlocks:true}) && Math.abs(stand.location.z-pos.z)<.05)steps++;
+          }
+          report("SEAM direction="+sign+" checked="+steps);
+          if(steps!==29)errors.push(["seam",steps]);
+        }
+        stand.remove();
+      }
       for(const [x,y,z,floor,body,head,kind,direction,top] of b.samples){
         checked++;
         const get=dy=>d.getBlock({x,y:y+dy,z});
@@ -75,7 +92,7 @@ async function survey(){
         const helm=d.getBlock({x:1493,y:67,z:1105}).getComponent("minecraft:inventory").container.getItem(0);
         report("barrel="+helm?.typeId);
       }
-      tm.removeTickingArea(name);
+      report("DONE "+k);
     }
     report("LIGHT "+JSON.stringify(light));
     report("SOUTH samples="+checked+" stairStates="+treads+" pads="+stopsChecked+" stored="+ids+" movement="+JSON.stringify(moves)+" errors="+errors.length+" "+JSON.stringify(errors.slice(0,8)));

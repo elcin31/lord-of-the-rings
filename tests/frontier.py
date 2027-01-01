@@ -34,7 +34,7 @@ for kind,first,out in [('waypoints',22,'sites'),('residents',30,'actors')]:
     for i,rec in enumerate(atlas[kind][first:],first):
         x,y,z=rec['pos']
         band(x,z)[out].append(i)
-for phase in ('cold','reload'):
+for phase in (['reload'] if '--reload' in sys.argv else ['cold','reload']):
     with tempfile.TemporaryDirectory(dir='build') as temp:
         root=Path(temp).resolve()
         for f in src.iterdir():
@@ -49,8 +49,8 @@ difficulty=peaceful
 online-mode=true
 allow-list=true
 enable-lan-visibility=false
-server-port=28760
-server-portv6=28761
+server-port=28764
+server-portv6=28765
 view-distance=6
 tick-distance=4
 allow-cheats=true
@@ -90,12 +90,21 @@ max-threads=2
                         command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 air')
                         command('kill @e[name=RidingTest]')
                         command('tickingarea remove_all');time.sleep(2)
-                    else:waitfor('DTEST OK','DTEST FAIL','ERROR]',limit=140)
+                    else:
+                        if step=='reload':
+                            for k,banddata in enumerate(bands.values()):
+                                waitfor('DTEST NEED '+str(k)+'\n','DTEST FAIL','ERROR]')
+                                if any(t in log.read_text() for t in ('DTEST FAIL','ERROR]')):break
+                                x,z,X,Z=banddata['extent']
+                                command(f'tickingarea add {x} 60 {z} {X} 110 {Z} band{k}')
+                                waitfor('DTEST DONE '+str(k)+'\n','DTEST FAIL','ERROR]')
+                                command(f'tickingarea remove band{k}')
+                        waitfor('DTEST OK','DTEST FAIL','ERROR]',limit=45)
                     command('stop');p.wait(timeout=20)
                 finally:
                     if p.poll() is None:p.kill()
             s=log.read_text()
-            report=[row for row in s.splitlines() if any(k in row for k in ('Version: ','DTEST','Quit correctly','ERROR]','Replaced slot','Successfully found',' INFO] Found '))]
+            report=[row for row in s.splitlines() if 'DTEST NEED' not in row and 'DTEST DONE' not in row and any(k in row for k in ('Version: ','DTEST','Quit correctly','ERROR]','Replaced slot','Successfully found',' INFO] Found '))]
             print(*report,sep='\n',flush=True)
             assert 'ERROR]' not in s and 'Quit correctly' in s
             if step=='prime':assert s.count('Successfully found')==2 and 'Found RidingTest' in s and 'of RidingTest with 1 * Air' in s

@@ -1,0 +1,8 @@
+[2027-01-01 16:34:16:537 INFO] Version: 1.26.70.3
+[2027-01-01 16:34:21:373 WARN] [Scripting] DTEST barrel=me3a:horse_crest
+[2027-01-01 16:34:39:666 WARN] [Scripting] DTEST SEAM direction=1 checked=29
+[2027-01-01 16:34:39:666 WARN] [Scripting] DTEST SEAM direction=-1 checked=29
+[2027-01-01 16:34:41:765 WARN] [Scripting] DTEST LIGHT {"branch":{"min":14,"n":859,"dark":0},"entrances":{"min":11,"n":10,"dark":0},"Rohan":{"min":9,"n":10,"dark":0},"riding":{"min":13,"n":778,"dark":0},"Fangorn":{"min":15,"n":317,"dark":0},"seam":{"min":13,"n":229,"dark":0}}
+[2027-01-01 16:34:41:765 WARN] [Scripting] DTEST SOUTH samples=6554 stairStates=280 pads=8 stored=7 movement={"elder":"0.34"} errors=0 []
+[2027-01-01 16:34:41:765 WARN] [Scripting] DTEST OK
+Quit correctly
