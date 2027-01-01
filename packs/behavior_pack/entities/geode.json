@@ -1,0 +1,108 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "me3a:geode",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "me3a_sentinel",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 1.36,
+        "height": 1.24
+      },
+      "minecraft:health": {
+        "value": 32,
+        "max": 32
+      },
+      "minecraft:physics": {},
+      "minecraft:persistent": {},
+      "minecraft:nameable": {
+        "always_show": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:movement": {
+        "value": 0.26
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true,
+        "can_path_over_water": false
+      },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 5,
+        "look_distance": 5,
+        "probability": 0.06
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 4,
+        "speed_multiplier": 0.55,
+        "interval": 55,
+        "xz_dist": 3,
+        "y_dist": 1
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 6
+      },
+      "minecraft:attack": {
+        "damage": 3
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "reselect_targets": true,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "has_tag",
+              "subject": "other",
+              "value": "me3a_trial"
+            },
+            "max_dist": 14
+          }
+        ]
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 2,
+        "speed_multiplier": 1.16,
+        "track_target": true
+      },
+      "minecraft:timer": {
+        "looping": false,
+        "time": 90,
+        "time_down_event": {
+          "event": "me3a:rest",
+          "target": "self"
+        }
+      }
+    },
+    "component_groups": {
+      "me3a:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "events": {
+      "me3a:rest": {
+        "add": {
+          "component_groups": [
+            "me3a:gone"
+          ]
+        }
+      }
+    }
+  }
+}

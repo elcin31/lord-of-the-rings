@@ -65,6 +65,8 @@ from armory import register
 register(textures,labels)
 dump(RP/'textures/item_texture.json',dict(resource_pack_name='ME3A',texture_name='atlas.items',texture_data=textures))
 labels.update({
+'me3a.trial':['Испытание на 90 секунд. Выход или касание звезды завершает его.','90 second trial. Leave the ring or tap the star to stop.'],
+'me3a.rest':['Испытание окончено.','Trial ended.'],
 'me3a.hobbit':['На кухне за зелёной дверью есть бочка с доспехами.','The barrel in the kitchen behind the green door holds armour.'],
 'me3a.elf':['Пойдёте на север от фонтана — услышите молот.','Go north from the fountain and listen for a hammer.'],
 'me3a.dwarf':['Воду для закалки берём у подножия водопада.','We draw quenching water at the foot of the falls.'],

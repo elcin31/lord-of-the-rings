@@ -318,5 +318,9 @@ def moria(w):
                         (1434,35,'Мост Кхазад-дума','Bridge of Khazad-dum'),(1510,67,'Восточные врата','East Gate')]:
         stop(w,a,y,48,name,en)
     stop(w,1406,35,20,'Глубокие копи','Deep mines')
+    court.place(1403,35,75,"me3a:rosette")
+    post(w,1404,35,75,"Коснитесь ←\nНачать / стоп\nTap star ←\nSpar / Stop")
+    w.people.extend([dict(kind="me3a:orekeeper",name="Кремень · Flint",pos=[1406,35,18]),
+        dict(kind="me3a:lamp_beetle",name="Искра · Spark",pos=[1391,35,12])])
     w.people.extend([dict(kind='me3a:dwarf',name='Уголь · Coal',pos=[1328,47,11]),
                      dict(kind='me3a:dwarf',name='Ард · Ard',pos=[1367,47,16])])

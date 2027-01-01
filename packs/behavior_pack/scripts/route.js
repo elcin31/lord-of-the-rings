@@ -208,6 +208,24 @@ export const residents = [
     ]
   },
   {
+    "kind": "me3a:orekeeper",
+    "name": "Кремень · Flint",
+    "pos": [
+      1406,
+      35,
+      18
+    ]
+  },
+  {
+    "kind": "me3a:lamp_beetle",
+    "name": "Искра · Spark",
+    "pos": [
+      1391,
+      35,
+      12
+    ]
+  },
+  {
     "kind": "me3a:dwarf",
     "name": "Уголь · Coal",
     "pos": [
@@ -222,6 +240,15 @@ export const residents = [
     "pos": [
       1367,
       47,
+      16
+    ]
+  },
+  {
+    "kind": "me3a:goldwarden",
+    "name": "Янтарь · Amber",
+    "pos": [
+      1651,
+      96,
       16
     ]
   },

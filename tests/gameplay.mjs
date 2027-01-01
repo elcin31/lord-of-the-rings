@@ -4,21 +4,21 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { stops, residents } from "../packs/behavior_pack/scripts/route.js";
 const source=readFileSync("packs/behavior_pack/scripts/main.js","utf8").replace(/^import .*;$/gm,"");
-let use, chosen=6, startup, leave, death, talk;
+let use, chosen=6, startup, leave, talk, click;const deathHandlers=[];const death=e=>deathHandlers.forEach(f=>f(e));
 const events={}, saved=new Map(), people=[];
 const d={
   getBlock({x,y,z}) {
-    return {typeId:y===62?"minecraft:gold_block":y===61?"minecraft:lapis_block":"minecraft:air", isAir:y>64 && !stops.some(([X,Y,Z])=>Math.floor(x)===X && Math.floor(z)===Z && y===Y-1)};
+    return {typeId:y===62?"minecraft:gold_block":y===61?"minecraft:lapis_block":"minecraft:air", isAir:!stops.some(([X,Y,Z])=>Math.floor(x)===X && Math.floor(z)===Z && y===Y-1)};
   },
   isChunkLoaded:()=>true,
-  spawnEntity(kind,location) {const entity={id:String(people.length),location,typeId:kind}; people.push(entity);return entity;},
+  spawnEntity(kind,location) {const entity={id:String(people.length),location,typeId:kind,isValid:true,remove(){this.isValid=false;}}; people.push(entity);return entity;},
   spawnParticle(){},
 };
 const world={
   getDimension:()=>d, getDynamicProperty:k=>saved.get(k), setDynamicProperty:(k,v)=>saved.set(k,v),
   getEntity:id=>people[Number(id)],getPlayers:()=>[a,b],
-  afterEvents:{playerLeave:{subscribe:f=>leave=f},entityDie:{subscribe:f=>death=f}},
-  beforeEvents:{playerInteractWithEntity:{subscribe:f=>talk=f}},
+  afterEvents:{playerLeave:{subscribe:f=>leave=f},entityDie:{subscribe:f=>deathHandlers.push(f)}},
+  beforeEvents:{playerInteractWithBlock:{subscribe:f=>click=f},playerInteractWithEntity:{subscribe:f=>talk=f}},
 };
 const system={
   currentTick:1, run:f=>f(), runInterval:(f,t)=>events[t]=f,
@@ -32,7 +32,7 @@ class ActionFormData {
 class ItemStack {constructor(typeId){this.typeId=typeId;}}
 const player=id=>{
   const props=new Map(),inventory=[],effects=[],teleports=[],messages=[];
-  const p={id,inventory,effects,teleports,messages,dimension:d,isValid:true,
+  const tags=new Set();const p={id,location:{x:1406,y:35,z:74},hasTag:k=>tags.has(k),addTag:k=>tags.add(k),removeTag:k=>tags.delete(k),inventory,effects,teleports,messages,dimension:d,isValid:true,
     getDynamicProperty:k=>props.get(k),setDynamicProperty:(k,v)=>props.set(k,v),
     getComponent:()=>({container:{emptySlotsCount:20,addItem:i=>inventory.push(i)},getEquipment:()=>p.held}),
     playSound(){},getHeadLocation(){},onScreenDisplay:{setActionBar(){}},addEffect:(...args)=>effects.push(args),
@@ -62,3 +62,17 @@ system.currentTick+=200;chosen=10;activate(b,"atlas");await new Promise(setImmed
 assert.deepEqual([b.teleports[0].x,b.teleports[0].y,b.teleports[0].z],[1008.5,80,.5]);
 leave({playerId:a.id});
 console.log("PASS doubles: once-only kit, spawn deduplication, separate effects, cooldowns, ring switch/death, dialogue and atlas.");
+
+for(chosen of [15,20,21]){
+  system.currentTick+=200;activate(b,"atlas");await new Promise(setImmediate);
+  const {x,y,z}=b.teleports.at(-1);
+  assert.deepEqual([x-.5,y,z-.5],stops[chosen]);
+}
+const tap=(player,x=1403)=>click({player,block:{typeId:"me3a:rosette",x,y:35,z:75},isFirstEvent:true});
+tap(a,1402);events[20]();assert.equal(people.length,residents.length);
+tap(a);tap(b);assert(a.hasTag("me3a_trial")&&!b.hasTag("me3a_trial"));
+assert.equal(people.at(-1).typeId,"me3a:geode");
+system.currentTick+=20;tap(a);assert(!people.at(-1).isValid&&!a.hasTag("me3a_trial"));
+tap(b);b.location.z=48;events[20]();assert(!people.at(-1).isValid&&!b.hasTag("me3a_trial"));
+system.currentTick+=20;tap(a);system.currentTick+=1800;events[20]();assert(!people.at(-1).isValid&&!a.hasTag("me3a_trial"));
+console.log("PASS doubles: upper and underground stops, opt-in, cancellation, exit, timeout.");

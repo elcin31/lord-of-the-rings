@@ -65,4 +65,6 @@ for key,(ru,en,width,height,base,accent) in kinds.items():
                        interact_text='action.interact.ride.horse',seats=[{'position':[0,1.21,0]}])})
         del c['minecraft:behavior.random_stroll']
     dump(BP/('entities/'+key+'.json'),{'format_version':'1.21.90','minecraft:entity':ent})
+from keepers import register
+register(labels)
 dump(Path('build/resident_names.json'),labels)

@@ -130,9 +130,12 @@ for k,data in bp.items():
             assert all(len(b['cubes'])>=2 for b in model['bones'])
         assert set(desc['render_controllers'])<=renders.keys()
         assert set(desc['animations'].values())<={*anims,*ctrls}
-        for a in anims.values():assert a['bones'].keys()<={b['name'] for b in model['bones']}
+        for ref in desc['animations'].values():
+            if ref in anims:assert anims[ref]['bones'].keys()<={b['name'] for b in model['bones']}
         assert set(desc['scripts']['animate'])<=desc['animations'].keys()
-        for ctrl in ctrls.values():
+        for ref in desc['scripts']['animate']:
+            if desc['animations'][ref] not in ctrls:continue
+            ctrl=ctrls[desc['animations'][ref]]
             assert ctrl['initial_state'] in ctrl['states']
             for st in ctrl['states'].values():
                 assert set(st['animations'])<=desc['animations'].keys()

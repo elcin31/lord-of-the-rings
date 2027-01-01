@@ -11,12 +11,12 @@ GEAR={
     'forge_braids':('dwarf','head','Косы литейщика','Foundry braids'),
     'vale_circlet':('elf','head','Венец долины','Vale circlet')}
 
-def atlas(key):
+def atlas(key,costume=None):
     # The upper half is a complete copy of the player UV. Four intensities
     # per textile in the lower half give each fold its own directional weave.
     img=Image.new('RGBA',(64,128))
     img.paste(Image.open('skins/'+key+'.png'),(0,0))
-    pal=colors(CAST[key])
+    pal=colors(costume or CAST[key])
     for i,typ in enumerate(MATERIALS):
         for tier in range(4):
             u,v=(i%8)*8,64+i//8*32+tier*8

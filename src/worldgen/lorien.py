@@ -266,6 +266,7 @@ def lorien(w):
     stop(w,1593,67,29,'Сад у зеркального пруда','Mirror garden')
     stop(w,1619,87,48,'Карас Галадон','Caras Galadhon')
     stop(w,1650,96,22,'Зал встречи','Hall of welcome')
+    w.people.append(dict(kind="me3a:goldwarden",name="Янтарь · Amber",pos=[1651,96,16]))
     w.people.extend([dict(kind='me3a:elf',name='Мелис · Melis',pos=[1619,87,51]),
                      dict(kind='me3a:elf',name='Вереск · Heath',pos=[1647,92,48])])
     return count

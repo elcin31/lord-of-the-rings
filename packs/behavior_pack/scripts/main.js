@@ -36,7 +36,7 @@ async function atlas(player) {
       player.sendMessage(message("wait"));
       return;
     }
-    player.teleport(dest, {dimension:d,rotation:{x:0,y:[1,2,7,9,11].includes(selection)?180:0}});
+    player.teleport(dest, {dimension:d,rotation:{x:0,y:[1,2,7,9,11,21].includes(selection)?180:[12,13,14,15,16,17,20].includes(selection)?-90:0}});
   } catch (e) {console.warn("ME3A atlas: "+e);}
 }
 
@@ -67,7 +67,7 @@ system.runInterval(()=>{
 world.afterEvents.playerLeave.subscribe(({playerId})=>{rings.delete(playerId);delay.delete(playerId);});
 world.afterEvents.entityDie.subscribe(({deadEntity})=>{rings.delete(deadEntity.id);});
 world.beforeEvents.playerInteractWithEntity.subscribe(({player,target})=>{
-  if (!target.typeId.startsWith("me3a:") || ["me3a:goose","me3a:hare","me3a:pony"].includes(target.typeId)) return;
+  if (!target.typeId.startsWith("me3a:") || ["me3a:goose","me3a:hare","me3a:pony","me3a:geode","me3a:lamp_beetle"].includes(target.typeId)) return;
   const text={rawtext:[{text:(target.nameTag||"")+"  "},message(target.typeId.slice(5))]};
   system.run(()=>{if(player.isValid && ready(player,"talk",20)) player.sendMessage(text);});
 });
@@ -108,3 +108,48 @@ function town() {
   });
 }
 system.runInterval(town,40);
+
+// One optional sparring partner in the side court. No difficulty or game mode changes.
+const tag="me3a_trial";
+let trial;
+function finishTrial() {
+  if (!trial) return;
+  const {player,beetle}=trial;
+  trial=undefined;
+  if (beetle.isValid) beetle.remove();
+  if (player.isValid) {
+    player.removeTag(tag);
+    player.sendMessage(message("rest"));
+  }
+}
+function inCourt(player) {
+  const {x,y,z}=player.location;
+  return player.dimension===world.getDimension("overworld") &&
+    x>=1391 && x<1414 && y>=35 && y<50 && z>=70 && z<95;
+}
+world.beforeEvents.playerInteractWithBlock.subscribe(({player,block,isFirstEvent})=>{
+  if (!isFirstEvent || block.typeId!=="me3a:rosette" || block.x!==1403 || block.y!==35 || block.z!==75) return;
+  system.run(()=>{
+    if (!inMap() || !player.isValid || !inCourt(player) || !ready(player,"trial",10)) return;
+    if (trial) {
+      if (trial.player.id===player.id) finishTrial();
+      else player.sendMessage(message("wait"));
+      return;
+    }
+    const beetle=player.dimension.spawnEntity("me3a:geode",{x:1402.5,y:35,z:84.5});
+    trial={player,beetle,end:system.currentTick+1800};
+    player.addTag(tag);
+    player.sendMessage(message("trial"));
+  });
+});
+system.runInterval(()=>{
+  if (trial && (!trial.player.isValid || !trial.beetle.isValid ||
+      !inCourt(trial.player) || system.currentTick>=trial.end)) finishTrial();
+  // Remove any stale opt-in after reconnect or a saved game restart.
+  for (const p of world.getPlayers()) {
+    if (p.id!==trial?.player.id && p.hasTag(tag)) p.removeTag(tag);
+  }
+},20);
+world.afterEvents.entityDie.subscribe(({deadEntity})=>{
+  if (trial && (deadEntity.id===trial.player.id || deadEntity.id===trial.beetle.id)) system.run(finishTrial);
+});
