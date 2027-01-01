@@ -8,13 +8,14 @@ check:
 	python tests/west.py
 	python tests/packs.py
 	python tools/map.py
+	python tools/section.py
 	node tests/gameplay.mjs
 	npm run check
 	cd dist && sha256sum --check SHA256SUMS
 server:
 	python tests/server.py "$(BDS)" dist/MiddleEarth-0.3.0.mcworld
 render:
-	for shot in bag home hall mill bree watch valley falls council library caradhras gate pillars forge bridge steps gold welcome; do blender -b -t 2 --python-exit-code 1 -P tools/scene.py -- $$shot >build/$$shot.log 2>&1 || exit 1; done
+	for shot in bag home hall mill bree watch valley falls council library caradhras gate pillars forge bridge steps gold welcome canopy; do blender -b -t 2 --python-exit-code 1 -P tools/scene.py -- $$shot >build/$$shot.log 2>&1 || exit 1; done
 	blender -b -t 2 --python-exit-code 1 -P tools/export_previews.py
 .PHONY: outfits
 outfits:
