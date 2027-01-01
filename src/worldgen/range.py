@@ -108,6 +108,7 @@ def extend(old):
             w.box(a,b+1,q,a,125,q,'air')
             if stream_bridge:
                 w.box(a,b-1,q,a,b,q,'spruce_planks')
+                if step and abs(t)<3:stairs(w,a,b,q,step,wood=True)
                 if a%7==0 and abs(t)==3:w.box(a,59,q,a,b,q,'oak_log')
             else:
                 if a<start:

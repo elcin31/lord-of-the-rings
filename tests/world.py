@@ -14,7 +14,7 @@ x0,z0,x1,z1=atlas['bounds']
 def read_world(path):
     ids={'minecraft:air':0}
     vox=np.zeros((x1-x0,z1-z0,192),dtype=np.uint16)
-    count=0; actors={}; biomes=Counter(); variants=set()
+    stairs={}; count=0; actors={}; biomes=Counter(); variants=set()
     with tempfile.TemporaryDirectory(dir='build') as temp:
         with zipfile.ZipFile(path) as a:
             assert a.testzip() is None
@@ -56,6 +56,11 @@ def read_world(path):
                     item=n.File.parse(stream,byteorder='little')
                     variants.add(item.snbt())
                     name=str(item['name'])
+                    if x>=1040 and name in ('minecraft:stone_brick_stairs','minecraft:birch_stairs'):
+                        st=item['states']
+                        assert not st.get('upside_down_bit',0)
+                        for idx in np.flatnonzero(indices==len(pal)):
+                            stairs[x+int(idx)//256,sy*16+int(idx)%16,z+(int(idx)//16)%16]=int(st['weirdo_direction'])
                     pal.append(ids.setdefault(name,len(ids)))
                 assert not stream.read(1) and indices.max()<len(pal)
                 k=sy*16+64
@@ -76,9 +81,9 @@ def read_world(path):
             count+=1
         db.close()
     print('chunks',count,'biomes',biomes,'states',len(variants),'actors',Counter(actors.values()))
-    return vox,list(ids),actors
+    return vox,list(ids),actors,stairs
 
-def verify(vox,names,actors):
+def verify(vox,names,actors,stairs):
     def at(x,y,z):return names[vox[x-x0,z-z0,y+64]]
     err=[]
     assert actors[(13,65,18)]=='Barrel'
@@ -108,7 +113,7 @@ def verify(vox,names,actors):
     # same X,Z. Search actual foot positions, never collapse a column.
     sx,sy,sz=atlas['spawn']
     assert walk[sx-x0,sz-z0,sy-LOW]
-    def trace(seed,mask):
+    def trace(seed,mask,graded=False):
         q=deque([seed]); seen={seed:None}
         while q:
             i,j,h=q.popleft()
@@ -119,6 +124,10 @@ def verify(vox,names,actors):
                     if dest in seen or not walk[u,v,y-LOW]:continue
                     if y>h and not clear[vox[i,j,h+66]]:continue
                     if y<h and not clear[vox[u,v,y+66]]:continue
+                    if graded and u+x0>=1047 and h!=y:
+                        a,b,dx,dz=(u,v,u-i,v-j) if y>h else (i,j,i-u,j-v)
+                        facing={(1,0):0,(-1,0):1,(0,1):2,(0,-1):3}[dx,dz]
+                        if stairs.get((a+x0,max(h,y)-1,b+z0))!=facing:continue
                     seen[dest]=i,j,h
                     q.append(dest)
         return seen
@@ -161,7 +170,7 @@ def verify(vox,names,actors):
     # Restrict the cross-country test to the surveyed road, so a field detour cannot hide a severed bridge.
     xc,zc=np.mgrid[x0:x1,z0:z1]
     near=np.abs(zc-np.interp(xc,*zip(*atlas['road'])))<3
-    east=trace((-x0,-z0,65),valid&near)
+    east=trace((-x0,-z0,65),valid&near,True)
     print('furthest X',max(i+x0 for i,j,y in east))
     target([430,65,0],'East Road',east)
     target([702,93,-32],'Tower path',east)
@@ -191,7 +200,7 @@ def verify(vox,names,actors):
         while point in seen:
             i,j,y=point;out.append([i+x0,y,j+z0]);point=seen[point]
         return out[::-1]
-    bypass=trace((1407-x0,48-z0,35),valid&(xc>=1406)&(xc<=1460)&(zc>=22)&(zc<=51)&~((xc==1434)&(zc>=30)))
+    bypass=trace((1407-x0,48-z0,35),valid&(xc>=1406)&(xc<=1460)&(zc>=22)&(zc<=51)&~((xc==1434)&(zc>=30)),True)
     target([1459,35,48],'North detour',bypass)
     detour=backtrack((1459-x0,48-z0,35),bypass)
     assert [1434,35,25] in detour or any(x==1434 and z<28 for x,y,z in detour)
@@ -215,21 +224,39 @@ def verify(vox,names,actors):
         mask=valid&(xc>=a-1)&(xc<=A+1)&(zc>=c-1)&(zc<=C+1)
         for src,dst in [(flets[i],flets[j]),(flets[j],flets[i])]:
             u,h,v=src
-            seen=trace((u-x0,v-z0,h),mask)
+            seen=trace((u-x0,v-z0,h),mask,True)
             target(dst,'Upper bridge '+str((i,j)),seen)
             if src==flets[i]:
                 pts=backtrack((A-x0,C-z0,D),seen)
                 assert all(y>84 for x,y,z in pts)
                 links.extend(pts)
     Path('build/links.json').write_text(json.dumps(links))
-    reverse=trace((1650-x0,48-z0,92),valid&near&(xc>=1008))
+    reverse=trace((1650-x0,48-z0,92),valid&near&(xc>=1008),True)
     target([1008,80,0],'Return to Rivendell',reverse)
     point=(1650-x0,48-z0,92); path=[]
     while point in east:
         i,j,y=point;path.append([i+x0,y,j+z0]);point=east[point]
     print('road steps',len(path)-1,'buildings',len(buildings),'rooms',sum(len(b['rooms']) for b in buildings),'errors',len(err))
     for e in err[:40]:print(e)
-    assert not err
+    assert not err,err[:14]
+    # Include exact paths into each new chamber, not only the threshold.
+    roompaths=set()
+    branches=trace((1348-x0,48-z0,47),valid&(xc>=1160)&(xc<=1690)&(zc>=-10)&(zc<=95),True)
+    for b in buildings[29:]:
+        for entrance in b['entrances']:target(entrance,b['id'],branches)
+        for room in b['rooms']:
+            x,y,z=room['target']
+            target([x,y,z],b['id'],branches)
+            roompaths.update(map(tuple,backtrack((x-x0,z-z0,y),branches)))
+    for point in [(1379,35,21),(1244,71,54),(1402,35,84)]+[p['pos'] for p in atlas['waypoints'][12:]]:
+        x,y,z=point
+        target(point,'east',branches)
+        roompaths.update(map(tuple,backtrack((x-x0,z-z0,y),branches)))
+    roompaths=sorted(p for p in roompaths if p[0]>=1046)
+    assert not err,err[:14]
+    Path('build/roompaths.json').write_text(json.dumps(roompaths))
+    Path('build/stairs.json').write_text(json.dumps([[*p,s] for p,s in stairs.items()]))
+    print('stair blocks',len(stairs),'Moria steps',sum(x>=1268 and x<=1502 and z==48 for x,y,z in stairs))
     Path('build/route.json').write_text(json.dumps(path[::-1]))
     counts=np.bincount(vox.ravel())
     print('placed',int(counts[1:].sum()),'custom',sum(int(n) for n,s in zip(counts,names) if s.startswith('me3a:')))

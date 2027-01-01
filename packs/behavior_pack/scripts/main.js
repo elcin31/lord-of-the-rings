@@ -124,7 +124,7 @@ function finishTrial() {
 }
 function inCourt(player) {
   const {x,y,z}=player.location;
-  return player.dimension===world.getDimension("overworld") &&
+  return player.dimension.id===world.getDimension("overworld").id &&
     x>=1391 && x<1414 && y>=35 && y<50 && z>=70 && z<95;
 }
 world.beforeEvents.playerInteractWithBlock.subscribe(({player,block,isFirstEvent})=>{

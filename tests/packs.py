@@ -146,3 +146,27 @@ for obj in json.load(open('docs/WORLD_ATLAS.json'))['residents']:
     assert obj['kind'].startswith('minecraft:') or obj['kind'] in entries
 print('CRC, SHA256, UUIDs, embedded packs, manifests, registries, skins, UV bounds, localization: OK')
 print('files',len(world),len(bp),len(rp),len(skin),'definitions',len(entries),'models',len(geo),'labels',len(loc))
+
+# Compare UUIDs and actual previous resources with the archived prerelease.
+previous=Path('releases/0.2.0')
+old=archive(previous/'MiddleEarth-0.2.0.mcaddon')
+oldskin=archive(previous/'MiddleEarth-0.2.0-Skins.mcpack')
+assert len(skins['skins'])==13
+assert {k:v for k,v in skin.items() if k!='manifest.json'}=={k:v for k,v in oldskin.items() if k!='manifest.json'}
+def uuids(pack):
+    m=json.loads(pack['manifest.json'])
+    return [v['uuid'] for v in [m['header'],*m['modules']]]
+assert uuids(skin)==uuids(oldskin)
+for kind,current in [('behavior',bp),('resource',rp)]:
+    past=archive(io.BytesIO(old[kind+'_pack.mcpack']))
+    assert uuids(past)==uuids(current)
+    for k,data in past.items():
+        if k.startswith(('scripts/','texts/')) or k in ('manifest.json','blocks.json','textures/terrain_texture.json'):continue
+        assert data==current[k],k
+    if kind=='behavior':
+        def routes(pack):
+            return [json.loads(row.split(' = ',1)[1]) for row in pack['scripts/route.js'].decode().strip().rstrip(';').split(';\n')]
+        for oldrows,now in zip(routes(past),routes(current)):assert oldrows==now[:len(oldrows)]
+assert sum(k.startswith('attachables/') for k in rp)==7
+print('0.2.0 regression: pack and module UUIDs, 13 skins, 7 attachables, previous entities, animations, atlas and spawns retained')
+print('blocks, items, entities, clips:',*(sum(k.startswith(prefix) for k in bp) for prefix in ('blocks/','items/','entities/')),len(anims))
