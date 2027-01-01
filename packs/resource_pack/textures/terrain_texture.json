@@ -36,6 +36,9 @@
     },
     "me3a_horse_tile": {
       "textures": "textures/blocks/horse_tile"
+    },
+    "me3a_silver_bough": {
+      "textures": "textures/blocks/silver_bough"
     }
   }
 }

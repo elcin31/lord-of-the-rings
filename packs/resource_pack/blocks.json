@@ -3,6 +3,9 @@
   "me3a:mallorn": {
     "sound": "wood"
   },
+  "me3a:beacon_lamp": {
+    "sound": "wood"
+  },
   "me3a:bench": {
     "sound": "wood"
   },
@@ -103,6 +106,9 @@
     "sound": "wood"
   },
   "me3a:dwarf_lamp": {
+    "sound": "wood"
+  },
+  "me3a:silver_bough": {
     "sound": "wood"
   },
   "me3a:star_gate": {

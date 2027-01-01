@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Middle-earth · The Third Age | Shire – Isengard 0.4.0 · data",
-    "description": "Shire – Isengard | Шир – Изенгард",
+    "name": "Middle-earth · The Third Age | Shire – Gondor 0.4.1 · data",
+    "description": "Shire – Gondor | Шир – Гондор",
     "uuid": "f1e0a9ea-4fc7-427e-bcc9-26be74fe5d6e",
     "version": [
       0,
       4,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         4,
-        0
+        1
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         4,
-        0
+        1
       ]
     }
   ],
@@ -43,7 +43,7 @@
       "version": [
         0,
         4,
-        0
+        1
       ]
     },
     {

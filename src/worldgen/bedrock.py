@@ -7,9 +7,9 @@ import leveldb
 import nbtlib as n
 import numpy as np
 
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 SEED = 30180912
-TITLE = "Middle-earth · The Third Age | Shire – Isengard " + VERSION
+TITLE = "Middle-earth · The Third Age | Shire – Gondor " + VERSION
 SPAWN = [0,65,6]
 LO = -64
 HI = 128

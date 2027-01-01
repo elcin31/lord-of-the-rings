@@ -148,6 +148,7 @@ world.beforeEvents.playerInteractWithBlock.subscribe(({player,block,isFirstEvent
 const lastGuide=new Map();
 /** @type {[number,number,number,string][] } */
 const junctions=[
+  [1558,67,996,"gondor"],[2020,67,1370,"fork_e"],[2020,97,1510,"tree"],
   [1280,67,996,"fork"],[1280,73,1121,"fort"],[1240,67,907,"ringwall"],
   [1576,67,58,"south"],[1552,71,692,"ruin"],[1536,71,780,"trees"],
   [1510,67,996,"mark"],[1510,67,1091,"horse"],[1510,85,1190,"court"],

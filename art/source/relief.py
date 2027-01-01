@@ -6,6 +6,7 @@ MATERIALS='shawvgbmlnturiop'
 DIRECTIONS=dict(north='front',south='back',east='left',west='right',up='top',down='bottom')
 SHORT={'gardener','baker','miller','host','hobbit','dwarf'}
 GEAR={
+    'swan_crown':('warden','head','Венец Белой башни','White Tower diadem'),
     'horse_crest':('rider','head','Гребень конной стражи','Horse guard crest'),
     'hill_mantle':('hobbit','chest','Накидка Зелёных холмов','Green Hills mantle'),
     'citadel_mail':('gondor','chest','Наплечники Цитадели','Citadel pauldrons'),
@@ -105,6 +106,15 @@ def ears(head,y,elf):
 def equipment(key,y=24):
     b={'head':[],'body':[],'leftArm':[],'rightArm':[]}
     arms={1:b['leftArm'],-1:b['rightArm']}
+    if key=='swan_crown':
+        h=b['head']
+        add(h,0,y+5.6,-4.88,9.78,.98,9.76,'m',3)
+        add(h,0,y+4.8,-5.2,1.42,2.1,1.12,'g',3)
+        for s in (-1,1):
+            add(h,s*4.5,y+2,-2.3,.96,4.55,3.8,'m',2)
+            for i in range(4):
+                add(h,s*(4.76+.35*i),y+5.68+i*.46,-2.3+i*1.52,1,2.32+.88*i,1.84,'n',3-i%2)
+                add(h,s*(4.95+.35*i),y+5.43+i*.42,-2.31+i*1.52,1,1.04,1.85,'g',2)
     if key=='horse_crest':
         h=b['head']
         add(h,0,y+5.8,-4.95,9.9,1.3,9.9,'g',2)

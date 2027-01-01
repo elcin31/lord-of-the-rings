@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Middle-earth · The Third Age | Shire – Isengard 0.4.0 · resources",
-    "description": "Shire – Isengard | Шир – Изенгард",
+    "name": "Middle-earth · The Third Age | Shire – Gondor 0.4.1 · resources",
+    "description": "Shire – Gondor | Шир – Гондор",
     "uuid": "7057001c-4bdc-49df-a7af-9eda83b0e12d",
     "version": [
       0,
       4,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         4,
-        0
+        1
       ]
     }
   ]

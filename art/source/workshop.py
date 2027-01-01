@@ -89,3 +89,19 @@ def make(add,save,C):
     p.rectangle((11,9,12,10),'#20100f')
     p.line([(10,25),(14,21),(19,20)],'#b98437',2)
     save('horse_tile',img);add('horse_tile','Золотой конь','Horse of the Mark')
+    # A silver branch and seven stars in a double border of midnight enamel.
+    img=Image.new('RGB',(32,32),'#162745')
+    p=ImageDraw.Draw(img)
+    for i in range(32):p.line((i,1,i,30),['#192c4b','#233755','#1d3152'][i%3])
+    p.rectangle((0,0,31,31),outline='#cbc5ae');p.rectangle((2,2,29,29),outline='#99733c')
+    for s in (-1,1):
+        for j in range(3):
+            p.line([(16,23-4*j),(16+s*(8-j*2),18-4*j),(16+s*(9-j*2),15-4*j)],'#f5f4e3',2)
+        p.line((16,22,16+s*6,26),'#d0dbef',2)
+    p.line((16,24,16,10),'#fffae7',2)
+    for x,y in [(5,12),(7,8),(11,5),(16,4),(21,5),(25,8),(27,12)]:
+        p.line((x-1,y,x+1,y),'#ffd88c');p.line((x,y-1,x,y+1),'#fff7e2')
+    save('silver_bough',img);add('silver_bough','Серебряная ветвь','Silver bough')
+    add('beacon_lamp','Фонарь Белого города','White City lamp',
+        [band(0,2,14,12),band(2,2,12,2),band(4,8,8,5),band(12,2,14,12),band(14,2,6,2)]+
+        [C(x,3,z,x+2,13,z+2,7) for x in (2,12) for z in (2,12)],16,15)

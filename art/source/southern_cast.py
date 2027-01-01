@@ -83,3 +83,29 @@ def register(labels):
         dump(BP/f'entities/{key}.json',bp)
     labels['me3a.rider']=['На северной улице в караульной есть бочка с гребнем. Кони стоят через дорогу.','Look for a crested helm in the guardhouse barrel. Horses are across the road.']
     labels['me3a.weaver']=['Узоры Золотого Чертога сотканы здесь из шерсти наших овец.','We wove the Golden Hall hangings here from local wool.']
+    for k,base,name,name_en,coat,hair in [
+        ('warden','watch','Страж Белой башни','Tower sentry','192b54','483424'),
+        ('illuminator','merchant','Писец Гондора','Gondor illuminator','305b79','a56538')]:
+        c=replace(CAST[base],coat=coat,lining='b39c67',hair=hair,trim='e4d9b3',sleeve='7795b4')
+        tex=atlas(base,c);brush=Painter(base);brush.c=c;brush.pal=colors(c)
+        tex.paste(brush.create(),(0,0))
+        bones=rig(base)
+        body,head=[b['cubes'] for b in bones[:2]]
+        if k=='warden':
+            head.extend(equipment('swan_crown')[0]['cubes'])
+            for s in (-1,1):
+                arm=bones[3 if s>0 else 5]['cubes']
+                for i in range(3):add(arm,s*(6.1+.2*i),23-i*1.07,-2.94,5.6-i*.37,1.95,6,'m',3-i)
+                for i in range(3):add(body,s*(.63+i*.7),19+i*.7,-2.99,1,.62,.9,'n',3)
+            add(body,0,16.3,-3,1,5.6,.9,'n',3)
+            for i in range(6):add(body,0,8+i*2.35,2.36+(5-i)*.32,10-i*.3,3,1.22,'v',1+i%2)
+        else:
+            for i in range(7):
+                add(body,3.2-i*1.07,14+i*1.33,-2.9,1.7,1.7,1,'l',2)
+                add(head,2.36-i%2,23-i*1.3,4.15,2.35,1.76,1.6,'h',3-i%2)
+            add(body,3.14,10.94,-3.15,4,4.1,2.22,'l',2)
+            for i in range(3):add(body,2.26+i,13.6,-3.3,.91,3+i%2,1.09,'n',3)
+        bp=write(k,base,(name,name_en),coat,c.trim,bones,tex,labels)
+        dump(BP/f'entities/{k}.json',bp)
+    labels['me3a.warden']=['Венец хранится в караульной. От ворот поднимайтесь к дереву.','The diadem is in the guardhouse. Climb from the gates to the tree.']
+    labels['me3a.illuminator']=['Дорога к Андуину уходит на восток от городской развилки.','The river road leaves the city crossroads to the east.']
