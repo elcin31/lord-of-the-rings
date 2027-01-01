@@ -57,6 +57,11 @@ def draw_model(im,boxes,yaw,width=252,height=360,scale=9.6,tilt=10):
     buf=np.zeros((H,W,4),np.float32)
     for c in boxes:
         for vectors,n,(u,v,w,h) in faces(c):
+            if '_pose' in c:
+                pivot,matrix,offset=c['_pose']
+                vectors=vectors@matrix.T
+                vectors[0]+=pivot+offset-matrix@pivot
+                n=matrix@n
             if V@n<1e-5:continue
             p,r,b=vectors@A.T
             p=p+np.array((W*.5,H*.482,0))-A[:,1]*16
@@ -74,7 +79,7 @@ def draw_model(im,boxes,yaw,width=252,height=360,scale=9.6,tilt=10):
             col=src[np.floor(v+h*t[mask]).astype(int),np.floor(u+w*s[mask]).astype(int)]
             solid=col[:,3]>0
             iy,ix,col=iy[solid],ix[solid],col[solid].astype(float)
-            strength=1.09 if n[1] else .80 if n[0] else 1.0
+            strength=1.09 if n[1]>.6 else .80 if abs(n[0])>.6 else 1.0
             # Soft contact shadows below the head. Material colour always comes from the atlas.
             world_y=vectors[0,1]+vectors[2,1]*t[iy,ix]
             ao=1-.18*np.exp(-np.maximum(0,24-world_y)*.9)*(world_y<24)
