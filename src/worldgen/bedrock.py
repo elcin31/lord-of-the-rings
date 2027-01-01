@@ -9,7 +9,7 @@ import numpy as np
 
 VERSION = "0.2.0"
 SEED = 30180912
-TITLE = "Middle-earth · The Third Age | Shire – Bree " + VERSION
+TITLE = "Middle-earth · The Third Age | Shire – Rivendell " + VERSION
 SPAWN = [0,65,6]
 LO = -64
 HI = 128

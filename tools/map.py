@@ -20,31 +20,31 @@ def plotmap():
     pal=np.array([ImageColor.getrgb('#'+color(k)) for k in names])
     shade=np.clip(1+.059*(y-np.roll(y,1,1))+.045*(y-np.roll(y,1,0)),.68,1.30)
     a=np.clip(pal[idx]*shade[:,:,None],0,255).astype('uint8')
-    im=Image.fromarray(np.transpose(a,[1,0,2])).resize((1984,896),Image.Resampling.NEAREST)
+    im=Image.fromarray(np.transpose(a,[1,0,2])).resize((2592,896),Image.Resampling.NEAREST)
     d=ImageDraw.Draw(im)
-    d.rectangle((0,0,1984,74),'#172e2b')
-    d.text((29,17),'ЭРИАДОР    /    Шир — Бри — Заверть',font=bold(31),fill='#fff5d5')
-    d.text((1950,37),'992 × 448     •     1 736 чанка     •     СЕВЕР ↑',anchor='rm',font=font(19),fill='#e8ca85')
+    d.rectangle((0,0,2592,74),'#172e2b')
+    d.text((29,17),'ЭРИАДОР    /    Шир — Бри — Заверть — Ривенделл',font=bold(31),fill='#fff5d5')
+    d.text((2550,37),'1 296 × 448     •     2 268 чанков     •     СЕВЕР ↑',anchor='rm',font=font(19),fill='#e8ca85')
     def coords(x,z):return ((x-x0)*2,(z-z0)*2)
     route=[coords(x,z) for x,y,z in json.load(open('build/route.json'))]
     d.line(route,fill='#543b25',width=7);d.line(route,fill='#ffd774',width=3)
     for x,z,label,dx,dz in [(0,6,'Бэг-Энд',-80,115),(0,-20,'Зелёный дракон',-55,-207),(75,-70,'Мельница',53,-92),
         (104,0,'Вода',18,103),(239,0,'Брендивайн',-18,-133),(299,76,'Старый лес',-58,99),
-        (365,0,'Ворота Бри',-72,-162),(429,-17,'Гарцующий пони',46,-208),(430,0,'Площадь Бри',68,175),(702,-32,'Заверть',23,-161)]:
+        (365,0,'Ворота Бри',-72,-162),(429,-17,'Гарцующий пони',46,-208),(430,0,'Площадь Бри',68,175),(702,-32,'Заверть',23,-161),(938,0,'Бруинен',-75,160),(935,-38,'Водопады',-80,-165),(1008,0,'Ривенделл',55,116)]:
         u,v=coords(x,z);s,t=u+dx,v+dz
         d.line([(u,v),(s,t)],fill='#fdf1cd',width=2)
         d.ellipse((u-6,v-6,u+6,v+6),'#f8cb65','#162926',2)
         width=d.textlength(label,font=bold(18))/2+12
         d.rounded_rectangle((s-width,t-16,s+width,t+16),radius=6,fill='#172e2b')
         d.text((s,t-1),label,font=bold(18),anchor='mm',fill='#fff5d5')
-    d.rectangle((0,850,1984,896),'#172e2b')
-    d.text((30,873),'ПРОЕКЦИЯ LEVELDB     /     Золотом отмечен проверенный путь до вершины',font=font(17),fill='#fff5d5',anchor='lm')
-    d.line([(1774,872),(1902,872)],fill='#e8ca85',width=4)
-    d.text((1913,872),'64 м',font=font(16),fill='#e8ca85',anchor='lm')
+    d.rectangle((0,850,2592,896),'#172e2b')
+    d.text((30,873),'ПРОЕКЦИЯ LEVELDB     /     Золотом отмечен проверенный путь до Ривенделла',font=font(17),fill='#fff5d5',anchor='lm')
+    d.line([(2382,872),(2510,872)],fill='#e8ca85',width=4)
+    d.text((2521,872),'64 м',font=font(16),fill='#e8ca85',anchor='lm')
     im.save('docs/Map.png')
 def roomplan(b):
     x,y,z,X,Y,Z=b['bounds']
-    ii,he=top(vox[x-x0:X-x0+1,z-z0:Z-z0+1,10:13])
+    ii,he=top(vox[x-x0:X-x0+1,z-z0:Z-z0+1,y-54:y-51])
     sc=22;w,h=ii.shape
     im=Image.new('RGB',(max(560,w*sc+44),h*sc+117),'#142b28')
     d=ImageDraw.Draw(im)
@@ -64,11 +64,11 @@ def roomplan(b):
         u,_,v=room['target']
         a,c=22+(u-x+.5)*sc,53+(v-z+.5)*sc
         d.ellipse((a-5,c-5,a+5,c+5),fill='#c1f2c4',outline='#203328')
-    d.text((22,im.height-44),'Срез Y 64–66   •   жёлтый вход   •   зелёные точки обхода',font=font(15),fill='#fff2ca')
+    d.text((22,im.height-44),f'Срез Y {y}–{y+2}   •   жёлтый вход   •   зелёные точки обхода',font=font(15),fill='#fff2ca')
     im.save(Path('docs')/b['frame'])
     return im
 plotmap()
-page=Image.new('RGB',(4*349,6*255),'#10201e')
+page=Image.new('RGB',(4*349,8*255),'#10201e')
 for i,b in enumerate(buildings):
     im=roomplan(b);im.thumbnail((343,249))
     page.paste(im,(i%4*349,i//4*255))

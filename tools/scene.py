@@ -11,6 +11,10 @@ x0,z0,*_=json.load(open('docs/WORLD_ATLAS.json'))['bounds']
 shot=sys.argv[-1]
 # All cameras point towards increasing z. The view looks south so east is left.
 cam,target,wide,span,top,lens={
+ 'valley':((972,106,-19),(1006,86,17),69,75,124,39),
+ 'falls':((955,91,23),(936,81,-21),61,75,124,30),
+ 'council':((1006.3,82.5,20.2),(1008,82.7,30),14,15,99,21),
+ 'library':((998,82,21),(990,82.7,29),15,14,92,21),
  'bag':((6,70,0),(0,68,17),37,56,110,31),
  'mill':((114,85,-36),(78,74,-73),84,84,115,35),
  'watch':((659,108,-7),(702,94,-32),86,72,114,34),
@@ -67,9 +71,12 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,6:top-5
     if shot=='bag' and z<0:continue
     if y<top and shot not in ('home','hall') and name not in models and name!='lantern' and all(vox[ix+dx,jz+dz,ky+dy] and names[vox[ix+dx,jz+dz,ky+dy]] not in models and names[vox[ix+dx,jz+dz,ky+dy]] not in ('short_grass','wheat','dandelion','poppy','lantern','allium','oxeye_daisy','azure_bluet','cornflower','pink_tulip','red_tulip','standing_sign','spruce_fence','oak_fence') for dx,dz,dy in [(0,0,1),(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,-1)]):continue
     if name in models:
+        if name=='pendant' and shot in ('library','council','hall'):
+            bpy.ops.object.light_add(type='POINT',location=(x+.5,-z-.5,y-.23))
+            light=bpy.context.object.data;light.color=(1,.76,.46);light.energy=155;light.shadow_soft_size=1.1
         for c in models[name]:
             a,b,l=c['origin'];u,v,t=c['uv']['up']['uv']+[0]
-            cube(x+.5+a/16,y+b/16,z+.5+l/16,*[s/16 for s in c['size']],palette[u//8+4*(v//8)])
+            cube(x+.5+a/16,y+b/16,z+.5+l/16,*[s/16 for s in c['size']],palette[u//8+4*(v//8)],0,3.8 if name=='pendant' and u==8 and v==8 else 0)
         continue
     col=color(name);q=rng.randint(-2,2)
     if name.endswith('_fence'):
@@ -95,6 +102,9 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,6:top-5
         cube(x+.34,y+.4,z+.34,.32,.25,.32,col)
     elif name=='standing_sign':
         cube(x+.47,y,z+.47,.08,1,.08,'654323');cube(x,y+.52,z+.44,1,.5,.12,'b1854d')
+    elif name in ['glass','white_stained_glass'] and shot in ('council','library'):
+        cube(x+.435,y,z+.45,.13,1,.1,col)
+        cube(x,y+.43,z+.45,1,.1,.1,col)
     elif name.endswith('_door'):
         cube(x,y,z+.1,1,1,.16,col)
     elif name=='wheat':

@@ -16,7 +16,7 @@ def manifests():
         (RP,'resources','7057001c-4bdc-49df-a7af-9eda83b0e12d','03e5eff9-f83d-4774-94f1-c44cf2aba20a'),
         (BP,'data','f1e0a9ea-4fc7-427e-bcc9-26be74fe5d6e','32cd907a-ce90-4629-ab29-358e8feca46f'),
         (SK,'skin_pack','7791b5b3-ec5c-4425-84bf-11c46d570867','249bd8de-d6d7-46b9-9af0-7358f2fdf35a')]:
-        header=dict(name=TITLE+' · '+t,description='Shire – Bree | Шир – Бри',uuid=uid,version=VER)
+        header=dict(name=(TITLE.replace('Rivendell','Bree') if path==SK else TITLE)+' · '+t,description='Shire – Bree | Шир – Бри' if path==SK else 'Shire – Rivendell | Шир – Ривенделл',uuid=uid,version=VER)
         m=dict(format_version=1 if path==SK else 2,header=header,modules=[dict(type=t,uuid=mod,version=VER)])
         if path!=SK:header['min_engine_version']=[1,26,70]
         if path==BP:

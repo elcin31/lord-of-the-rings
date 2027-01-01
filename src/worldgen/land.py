@@ -128,8 +128,11 @@ def build():
     from .weather import extend,EAST
     w,new_trees=extend(w)
     trees+=new_trees
+    from .valley import extend as valley,ROAD as PASS,RIVER
+    w,wood=valley(w)
+    trees+=wood
     dump(Path('docs/BUILDING_REGISTER.json'),w.buildings)
-    dump(Path('docs/WORLD_ATLAS.json'),dict(bounds=[w.x0,w.z0,w.x1,w.z1],seed=SEED,spawn=SPAWN,road=ROAD+EAST,rivers=RIVERS,
+    dump(Path('docs/WORLD_ATLAS.json'),dict(bounds=[w.x0,w.z0,w.x1,w.z1],seed=SEED,spawn=SPAWN,road=ROAD+EAST+PASS,rivers=RIVERS+[RIVER],
         trees=trees,waypoints=w.sites,residents=w.people,biomes=[1,3,4,7,29]))
     import json
     Path('packs/behavior_pack/scripts/route.js').write_text(

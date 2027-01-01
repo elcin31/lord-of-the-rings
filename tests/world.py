@@ -19,6 +19,10 @@ def read_world(path):
         with zipfile.ZipFile(path) as a:
             assert a.testzip() is None
             a.extractall(temp)
+            script=a.read('behavior_packs/ME3A/scripts/route.js').decode()
+            stops,residents=script.strip().split(';\nexport const residents = ')
+            assert json.loads(stops.split(' = ',1)[1])==[s['pos'] for s in atlas['waypoints']]
+            assert json.loads(residents[:-1])==atlas['residents']
         f=Path(temp)
         data=(f/'level.dat').read_bytes()
         assert struct.unpack_from('<II',data)==(10,len(data)-8)
@@ -64,6 +68,10 @@ def read_world(path):
                     obj=n.File.parse(stream,byteorder='little')
                     pos=tuple(int(obj[k]) for k in 'xyz')
                     actors[pos]=str(obj['id'])
+                    if pos==(13,65,18):
+                        assert {int(e['Slot']):str(e['Name']) for e in obj['Items'] if e['Count']==1}=={
+                            i:'me3a:'+key for i,key in enumerate(['citadel_helm','citadel_mail','citadel_tassets','citadel_boots',
+                            'hill_mantle','forge_braids','vale_circlet'],9)}
                     assert pos[0]//16==x//16 and pos[2]//16==z//16
             count+=1
         db.close()
@@ -73,32 +81,50 @@ def read_world(path):
 def verify(vox,names,actors):
     def at(x,y,z):return names[vox[x-x0,z-z0,y+64]]
     err=[]
+    assert actors[(13,65,18)]=='Barrel'
+    assert all(at(938,79,k)=='minecraft:quartz_block' for k in range(-2,3))
+    assert all(at(940,y,-53)=='minecraft:water' for y in range(65,110))
+    assert all(at(x,64,0)=='minecraft:water' for x in range(934,943))
+    assert at(1008,81,28)=='me3a:starwheel'
+    assert at(1008,80,33)=='me3a:velvet'
+    assert at(988,83,22)=='minecraft:bookshelf'
+    assert at(981,80,-21)=='minecraft:anvil'
+    assert at(1042,80,-21)=='minecraft:bed'
+    assert at(980,80,31)=='me3a:reading_desk'
+    assert at(1036,81,28)=='me3a:starwheel'
+    assert sum(b['region']=='Rivendell' for b in buildings)==5
     for pos,actor in actors.items():
         name={'Sign':'standing_sign','BlastFurnace':'blast_furnace'}.get(actor,actor.lower())
         if at(*pos)!='minecraft:'+name:err.append(('block entity',pos,actor,at(*pos)))
     # Conservative walk test. Doors may open, rugs pass, furniture is always solid.
     clear=np.array([s.endswith(('_carpet','_door',':runner',':air',':short_grass',':poppy',':dandelion',':cornflower',
             ':allium',':azure_bluet','_daisy','_tulip',':standing_sign')) for s in names])
-    support=np.array([s.split(':')[1] in 'grass_block star_tile cracked_stone_bricks stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
+    support=np.array([s.split(':')[1] in 'grass_block quartz_block quartz_pillar polished_diorite calcite prismarine_bricks dark_prismarine star_tile cracked_stone_bricks stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
     layer=vox[:,:,127:165]
     walk=support[layer[:,:,:-2]]&clear[layer[:,:,1:-1]]&clear[layer[:,:,2:]]
     valid=walk.any(axis=2)
-    height=np.argmax(walk,axis=2).astype(int)+64
+    # A bridge deck and a river bank can supply two valid heights at the
+    # same X,Z. Search actual foot positions, never collapse a column.
     sx,sy,sz=atlas['spawn']
-    assert valid[sx-x0,sz-z0] and height[sx-x0,sz-z0]==sy
+    assert walk[sx-x0,sz-z0,sy-64]
     def trace(seed,mask):
         q=deque([seed]); seen={seed:None}
         while q:
-            i,j=q.popleft()
+            i,j,h=q.popleft()
             for u,v in [(i+1,j),(i-1,j),(i,j-1),(i,j+1)]:
-                if not (0<=u<x1-x0 and 0<=v<z1-z0 and mask[u,v]) or (u,v) in seen:continue
-                if abs(height[i,j]-height[u,v])<=1:
-                    seen[u,v]=i,j;q.append((u,v))
+                if not (0<=u<x1-x0 and 0<=v<z1-z0 and mask[u,v]):continue
+                for y in range(max(h-1,64),min(h+2,64+walk.shape[2])):
+                    dest=u,v,y
+                    if dest in seen or not walk[u,v,y-64]:continue
+                    if y>h and not clear[vox[i,j,h+66]]:continue
+                    if y<h and not clear[vox[u,v,y+66]]:continue
+                    seen[dest]=i,j,h
+                    q.append(dest)
         return seen
-    reach=trace((sx-x0,sz-z0),valid)
+    reach=trace((sx-x0,sz-z0,sy),valid)
     def target(pos,label,reachable=reach):
         x,y,z=pos
-        if (x-x0,z-z0) not in reachable or height[x-x0,z-z0]!=y:
+        if (x-x0,z-z0,y) not in reachable:
             err.append(('route',label,pos,at(x,y-1,z),at(x,y,z),at(x,y+1,z)))
     for site in atlas['waypoints']:
         target(site['pos'],site['en'])
@@ -106,10 +132,11 @@ def verify(vox,names,actors):
         assert all(at(x,Y,z)=='minecraft:air' for Y in (y,y+1))
     for person in atlas['residents']:
         x,y,z=person['pos']
-        if not valid[x-x0,z-z0] or height[x-x0,z-z0]!=y:err.append(('spawn',person,at(x,y-1,z)))
+        if not walk[x-x0,z-z0,y-64]:err.append(('spawn',person,at(x,y-1,z)))
     for b in buildings:
-        entrance=b['entrances'][0];target(entrance,b['id'])
-        assert at(*entrance).endswith('_door')
+        for entrance in b['entrances']:
+            target(entrance,b['id'])
+            assert at(*entrance).endswith('_door')
         for room in b['rooms']:
             label=b['id']+' '+room['use']
             target(room['target'],label)
@@ -126,19 +153,23 @@ def verify(vox,names,actors):
     # Restrict the cross-country test to the surveyed road, so a field detour cannot hide a severed bridge.
     xc,zc=np.mgrid[x0:x1,z0:z1]
     near=np.abs(zc-np.interp(xc,*zip(*atlas['road'])))<3
-    east=trace((-x0,-z0),valid&near)
-    print('furthest X',max(i+x0 for i,j in east))
+    east=trace((-x0,-z0,65),valid&near)
+    print('furthest X',max(i+x0 for i,j,y in east))
     target([430,65,0],'East Road',east)
     target([702,93,-32],'Tower path',east)
-    point=(702-x0,-32-z0); path=[]
+    target([938,80,0],'Bruinen crossing',east)
+    target([1008,80,0],'Rivendell arrival',east)
+    target([904,80,-38],'Western lookout')
+    target([12,65,18],'Citadel kit barrel access')
+    point=(1008-x0,-z0,80); path=[]
     while point in east:
-        i,j=point;path.append([i+x0,int(height[i,j]),j+z0]);point=east[point]
+        i,j,y=point;path.append([i+x0,y,j+z0]);point=east[point]
     print('road steps',len(path)-1,'buildings',len(buildings),'rooms',sum(len(b['rooms']) for b in buildings),'errors',len(err))
     for e in err[:40]:print(e)
     assert not err
     Path('build/route.json').write_text(json.dumps(path[::-1]))
     counts=np.bincount(vox.ravel())
     print('placed',int(counts[1:].sum()),'custom',sum(int(n) for n,s in zip(counts,names) if s.startswith('me3a:')))
-    np.savez_compressed('build/decoded.npz',vox=vox[:,:,118:180],names=names)
+    np.savez_compressed('build/decoded.npz',vox=vox[:,:,118:],names=names)
 
 if __name__=='__main__':verify(*read_world(sys.argv[1]))
