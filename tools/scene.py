@@ -9,13 +9,13 @@ vox=data['vox']
 names=[s.split(':')[1] for s in data['names']]
 x0,z0,*_=json.load(open('docs/WORLD_ATLAS.json'))['bounds']
 shot=sys.argv[-1]
-# All cameras point towards increasing z. The view looks south so east is left.
+# Camera coordinates use the world X, Y, Z axes.
 cam,target,wide,span,top,lens={
  'gate':((1239,77.4,55),(1264,78,48),41,40,124,27),
- 'caradhras':((1150,105,19),(1173,110,21),47,49,125,26),
- 'pillars':((1318,51,48.5),(1345,55,47),34,22,74,19),
+ 'caradhras':((1150,127,45),(1173,108,21),56,59,126,29),
+ 'pillars':((1318,51,48.5),(1345,55,47),48,24,76,19),
  'forge':((1329,49.5,19),(1328,49,6),12,16,60,22),
- 'bridge':((1421,42,66),(1435,32,48),27,32,75,20),
+ 'bridge':((1421,42,66),(1435,32,48),36,32,75,20),
  'gold':((1624,102,34),(1649,97,17),51,46,124,27),
  'steps':((1580,71,51),(1603,83,48),40,36,123,20),
  'welcome':((1650.5,98,19.5),(1650.5,98.8,11),12,14,109,18),
@@ -75,6 +75,8 @@ underground=shot in ('pillars','forge','bridge')
 bottom={'bridge':-7,'pillars':44,'forge':44}.get(shot,60)
 if underground:
     sc.view_settings.exposure=1.1
+    sky.inputs[1].default_value=.009
+    sun.data.energy=0
     # Diffuse fill in deep vaults. Light intensities here are illustrative.
     for ox in (-13,0,13) if shot!='forge' else (0,):
         bpy.ops.object.light_add(type='POINT',location=(tx+ox,-tz,ty+4))

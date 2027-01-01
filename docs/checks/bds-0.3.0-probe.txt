@@ -1,0 +1,12 @@
+[2027-01-01 11:20:49:945 INFO] Version: 1.26.70.3
+[2027-01-01 11:20:58:803 WARN] [Scripting] PROBE WALK me3a:dwarf Медь · Copper dxz=0.37
+[2027-01-01 11:21:00:874 WARN] [Scripting] PROBE LIGHT Moria n=235 min=5 zero=0 []
+[2027-01-01 11:21:00:876 WARN] [Scripting] PROBE LIGHT branches n=488 min=3 zero=0 []
+[2027-01-01 11:21:00:876 WARN] [Scripting] PROBE LIGHT newRooms n=12 min=9 zero=0 []
+[2027-01-01 11:21:00:877 WARN] [Scripting] PROBE LIGHT bypass n=97 min=9 zero=0 []
+[2027-01-01 11:21:00:878 WARN] [Scripting] PROBE LIGHT canopy n=267 min=7 zero=0 []
+[2027-01-01 11:21:00:878 WARN] [Scripting] PROBE BARREL me3a:citadel_helm me3a:citadel_mail me3a:citadel_tassets me3a:citadel_boots me3a:hill_mantle me3a:forge_braids me3a:vale_circlet
+[2027-01-01 11:21:00:878 WARN] [Scripting] PROBE ROUTE positions=1887 rooms=128 stops=22 storedResidents=30 stepsChecked=1392 approaches=972 extra=368 tick=934 elapsedMs=10093 differences=0 []
+[2027-01-01 11:21:03:804 WARN] [Scripting] PROBE PASSIVE health=10
+[2027-01-01 11:21:04:856 WARN] [Scripting] PROBE HIT minecraft:cow optIn=true damage=3
+Quit correctly

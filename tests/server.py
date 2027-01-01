@@ -42,10 +42,31 @@ max-threads=2
             atlas=json.load(open('docs/WORLD_ATLAS.json'))
             x0,z0,*_=atlas['bounds']
             def probe(x,y,z):
-                return [x,y,z]+[names[i] for i in vox[x-x0,z-z0,y-55:y-52]]
+                return [x,y,z]+[names[i] for i in vox[x-x0,z-z0,y+7:y+10]]
             walk=[probe(*p) for p in json.load(open('build/route.json'))]
             rooms=[probe(*r['target']) for b in json.load(open('docs/BUILDING_REGISTER.json')) for r in b['rooms']]
-            (scripts/'positions.js').write_text('export const walk='+json.dumps(walk)+',rooms='+json.dumps(rooms)+';')
+            extra=[probe(*p) for k in ('links','bypass') for p in json.load(open(f'build/{k}.json'))]
+            extra.extend(probe(*p) for p in [(1379,35,21),(1406,35,74),(1402,35,84),(1244,71,54)])
+            interior=[probe(*p) for p in json.load(open('build/roompaths.json'))]
+            treads=json.load(open('build/stairs.json'))
+            bands={}
+            for x,y,z,*_ in walk+rooms+extra+interior+treads+[p['pos'] for p in atlas['waypoints']+atlas['residents']]:
+                bands.setdefault(x//16,[]).append(z//16)
+            i=min(bands)
+            rectangles=[]
+            while i<=max(bands):
+                j=i
+                def span(end):
+                    return [z for x in range(i,end+1) for z in bands.get(x,[])]
+                while j<max(bands):
+                    vals=span(j+1)
+                    if (max(vals)-min(vals)+1)*(j+2-i)>96:break
+                    j+=1
+                vals=span(j)
+                rectangles.append((16*i,16*min(vals),16*j+15,16*max(vals)+15))
+                i=j+1
+            assert len(rectangles)<=10,rectangles
+            (scripts/'positions.js').write_text('export const walk='+json.dumps(walk)+',rooms='+json.dumps(rooms)+',extra='+json.dumps(extra)+',interior='+json.dumps(interior)+',treads='+json.dumps(treads)+';')
             (scripts/'probe.js').write_bytes(Path('tests/probe.js').read_bytes())
             with (scripts/'main.js').open('a') as f:f.write('\nimport "./probe.js";\n')
         log=Path('build')/f'run{run}.log'
@@ -62,16 +83,19 @@ max-threads=2
                 assert p.poll()==None and 'Server started.' in log.read_text(),log.read_text()[-2000:]
                 if run==2:
                     # At most 96 chunks per area, covers all buildings and road.
-                    for idx,x in enumerate(range(-112,1073,128)):
-                        command(f'tickingarea add {x} 60 -96 {x+127} 104 95 road{idx}')
-                    for _ in range(105):
+                    for idx,(x,z,X,Z) in enumerate(rectangles):
+                        command(f'tickingarea add {x} 60 {z} {X} 104 {Z} road{idx}')
+                    for _ in range(160):
                         msg=log.read_text()
-                        if 'PROBE ROUTE' in msg and 'PROBE WALK' in msg:break
+                        if 'PROBE ROUTE' in msg and 'PROBE WALK' in msg and 'PROBE HIT' in msg:break
                         time.sleep(.25)
                 else:
-                    for idx,(x,z) in enumerate([(0,0)] if proof else [(0,0),(64,-80),(240,0),(432,0),(384,16),(-64,48),(104,0),(702,-32),(936,-20),(1008,0)]):
-                        command(f'tickingarea add circle {x} 65 {z} {4 if idx>=8 else 2} a{idx}')
-                    time.sleep(4 if proof else 10)
+                    areas=[(-32,-32,47,47)] if proof else [
+                        (-96,-96,15,79),(16,-96,127,63),(224,-16,255,15),(336,-48,463,95),(672,-48,719,-1),
+                        (912,-64,1055,47),(1120,0,1263,79),(1264,-16,1391,95),(1392,-16,1519,95),(1568,0,1695,95)]
+                    for idx,(x,z,X,Z) in enumerate(areas):
+                        command(f'tickingarea add {x} 60 {z} {X} 104 {Z} a{idx}')
+                    time.sleep(4 if proof else 15)
                     command('testforblock 0 62 6 gold_block')
                     command('testforblock 0 65 6 air')
                     if proof:
@@ -82,7 +106,12 @@ max-threads=2
                             (938,79,0,'quartz_block'),(940,99,-53,'water'),(938,64,0,'water'),
                             (935,79,-38,'quartz_block'),(1008,81,28,'me3a:starwheel'),(1008,80,33,'me3a:velvet'),
                             (988,83,22,'bookshelf'),(981,80,-21,'anvil'),(1042,80,-21,'bed'),
-                            (980,80,31,'me3a:reading_desk'),(1036,81,28,'me3a:starwheel')]:
+                            (980,80,31,'me3a:reading_desk'),(1036,81,28,'me3a:starwheel'),
+                            (1175,110,21,'gravel'),(1238,68,71,'water'),(1263,83,48,'me3a:star_gate'),
+                            (1348,47,42,'polished_deepslate'),(1368,49,11,'me3a:ledger'),(1328,48,5,'me3a:hearth'),
+                            (1402,35,5,'deepslate_bricks'),(1434,34,48,'stone_bricks'),(1434,15,48,'air'),
+                            (1403,35,75,'me3a:rosette'),(1602,65,29,'water'),(1650,97,13,'me3a:starwheel'),
+                            (1619,91,11,'me3a:harp'),(1615,90,86,'bed'),(1654,96,81,'loom'),(1682,98,48,'me3a:starwheel')]:
                             command(f'testforblock {x} {y} {z} {b}')
                         for i,key in enumerate(['atlas','light','ring','knife','sword','staff']):
                             command(f'replaceitem block 13 65 18 slot.container {i} me3a:{key}')
@@ -102,7 +131,7 @@ max-threads=2
                             command(f'replaceitem entity {stand} slot.armor.{slot} 0 air')
                         command('kill '+stand)
                 command('tickingarea remove_all')
-                time.sleep(2)
+                time.sleep(4)
                 command('stop')
                 p.wait(timeout=20)
             finally:
@@ -115,11 +144,13 @@ max-threads=2
             report=[line for line in text.splitlines() if 'PROBE ' in line or 'Quit correctly' in line or 'Version: ' in line]
             print(*report,sep='\n')
             assert f"PROBE ROUTE positions={len(walk)} rooms={len(rooms)} stops={len(atlas['waypoints'])} storedResidents={len(atlas['residents'])} " in text
-            assert 'differences=0' in text and 'PROBE WALK' in text
+            assert 'differences=0' in text and 'PROBE WALK' in text and 'PROBE HIT' in text and 'PROBE LIGHT' in text
+            assert 'PROBE PASSIVE health=10' in text and 'PROBE HIT minecraft:cow optIn=true damage=3' in text
+            assert 'optIn=false' not in text and text.count(' zero=0 ')==5
             assert 'PROBE BARREL me3a:citadel_helm me3a:citadel_mail me3a:citadel_tassets me3a:citadel_boots me3a:hill_mantle me3a:forge_braids me3a:vale_circlet' in text
-            Path('docs/checks/bds-0.2.0-probe.txt').write_text('\n'.join(report)+'\n')
+            Path('docs/checks/bds-0.3.0-probe.txt').write_text('\n'.join(report)+'\n')
             continue
-        assert text.count('Successfully found the block at')==(6 if proof else 21)
+        assert text.count('Successfully found the block at')==(6 if proof else 37)
         if proof:
             assert 'Found Aster' in text
         else:
@@ -129,4 +160,4 @@ max-threads=2
             found=next(s.split('Found ')[1] for s in text.splitlines() if ' INFO] Found ' in s)
             assert sorted(found.split(', '))==sorted(p['name'] for p in json.load(open('docs/WORLD_ATLAS.json'))['residents'])
             report=[line for line in text.splitlines() if re.search('Version: |Server started|Successfully found|Replaced slot| INFO] Found |Quit correctly|Remaining|Pack Stack',line)]
-            Path('docs/checks/bds-0.2.0-'+str(run)+'.txt').write_text('\n'.join(report)+'\n')
+            Path('docs/checks/bds-0.3.0-'+str(run)+'.txt').write_text('\n'.join(report)+'\n')

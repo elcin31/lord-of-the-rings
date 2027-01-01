@@ -1,11 +1,12 @@
 """Static and stepped projections of the actual armour and NPC resources from the MCWORLD."""
-import io,json,math,re,zipfile
+import io,json,math,re,zipfile,sys
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw
 from portraits import classic,draw_model,sheet,overlay,font,OUTPUT
 
-with zipfile.ZipFile('releases/0.2.0/MiddleEarth-0.2.0.mcworld') as arc:
+east='--east' in sys.argv
+with zipfile.ZipFile('dist/MiddleEarth-0.3.0.mcworld' if east else 'releases/0.2.0/MiddleEarth-0.2.0.mcworld') as arc:
     prefix='resource_packs/ME3A/'
     rp={p[len(prefix):]:arc.read(p) for p in arc.namelist() if p.startswith(prefix)}
 def obj(path):return json.loads(rp[path])
@@ -95,4 +96,18 @@ def cast():
         for j in (0,1):plate(im,d,png,boxes,i,j,26+180*j,key.upper() if not j else str(len(boxes))+' кубов',8.35)
     im.save(OUTPUT/'npc.png')
 
-if __name__=='__main__':wardrobe();cast();walking()
+def eastern():
+    im,d=sheet(4,2,'Мория и Лотлориэн   /   новые обитатели','Модели и UV из встроенного RP 0.3.0     •     Проекция вне Minecraft     •     Спереди и сзади')
+    for i,(key,title) in enumerate([('orekeeper','Кремень'),('goldwarden','Янтарь'),('lamp_beetle','Искра'),('geode','Страж жеоды')]):
+        desc,png,bones=load(key)
+        for j in (0,1):
+            boxes=pose(bones)
+            # Keep all feet on the common plate baseline at different scales.
+            scale=8.0 if i in (1,3) else 9.5
+            for cube in boxes:cube['_pose'][2][1]-=16*(9.5/scale-1)
+            plate(im,d,png,boxes,i,j,29+180*j,title if j==0 else f"{len(boxes)} кубов",scale)
+    im.save(OUTPUT/'east.png')
+
+if __name__=='__main__':
+    if east:eastern()
+    else:wardrobe();cast();walking()
