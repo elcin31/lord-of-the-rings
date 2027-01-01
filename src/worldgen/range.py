@@ -7,7 +7,7 @@ from .bedrock import World,SEED,LO,block,sign,NAMES
 # Coordinates are surveyed from west to east, height is the walking surface.
 PROFILE=[(1046,0,79),(1058,6,79),(1070,4,79),(1102,12,71),(1122,20,81),
  (1148,9,97),(1170,18,110),(1181,24,110),(1206,38,92),(1236,48,70),
- (1264,48,70),(1504,48,66),(1532,48,66),(1556,59,65),(1582,48,66),(1616,48,66)]
+ (1264,48,70),(1504,48,66),(1532,48,66),(1556,59,65),(1582,48,66),(1616,48,66),(1650,48,66),(1678,48,66)]
 ROAD=[p[:2] for p in PROFILE]
 def post(w,x,y,z,text):
     w.put(x,y,z,'standing_sign',ground_sign_direction=0)

@@ -11,6 +11,14 @@ x0,z0,*_=json.load(open('docs/WORLD_ATLAS.json'))['bounds']
 shot=sys.argv[-1]
 # All cameras point towards increasing z. The view looks south so east is left.
 cam,target,wide,span,top,lens={
+ 'gate':((1239,77.4,55),(1264,78,48),41,40,124,27),
+ 'caradhras':((1150,105,19),(1173,110,21),47,49,125,26),
+ 'pillars':((1318,51,48.5),(1345,55,47),34,22,74,19),
+ 'forge':((1329,49.5,19),(1328,49,6),12,16,60,22),
+ 'bridge':((1421,42,66),(1435,32,48),27,32,75,20),
+ 'gold':((1624,102,34),(1649,97,17),51,46,124,27),
+ 'steps':((1580,71,51),(1603,83,48),40,36,123,20),
+ 'welcome':((1650.5,98,19.5),(1650.5,98.8,11),12,14,109,18),
  'valley':((985,101,-13),(1006,87,17),89,85,124,27),
  'falls':((950,95,33),(936,83,-21),72,87,124,30),
  'council':((1008.3,82.8,20.8),(1008.3,83.5,30),25,19,99,20),
@@ -63,20 +71,35 @@ for p in Path('packs/resource_pack/models/blocks').glob('*.geo.json'):
 palette='744526 ae6e3c eebc59 435931 8d2e31 e5d8aa 8ca7a5 344e4f e8a12c aa572a d98b91 274731 dcd5c7 71933d 452924 785386'.split()
 rng=random.Random(3018)
 tx,ty,tz=map(int,target)
-for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,6:top-53]):
-    x,z,y=int(i)+tx-wide,int(j)+tz-span,int(k)+60
-    ix,jz,ky=x-x0,z-z0,y-54
+underground=shot in ('pillars','forge','bridge')
+bottom={'bridge':-7,'pillars':44,'forge':44}.get(shot,60)
+if underground:
+    sc.view_settings.exposure=1.1
+    # Diffuse fill in deep vaults. Light intensities here are illustrative.
+    for ox in (-13,0,13) if shot!='forge' else (0,):
+        bpy.ops.object.light_add(type='POINT',location=(tx+ox,-tz,ty+4))
+        light=bpy.context.object.data;light.color=(.42,.66,1.);light.energy=1200 if shot!='forge' else 240;light.shadow_soft_size=4
+for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,bottom+8:top+9]):
+    x,z,y=int(i)+tx-wide,int(j)+tz-span,int(k)+bottom
+    ix,jz,ky=x-x0,z-z0,y+8
     name=names[vox[ix,jz,ky]]
     if shot=='home' and (y<64 or not(-14<=x<=14 and 17<=z<=36) or y>66):continue
     if shot=='bag' and z<0:continue
     if y<top and shot not in ('home','hall') and name not in models and name!='lantern' and all(vox[ix+dx,jz+dz,ky+dy] and names[vox[ix+dx,jz+dz,ky+dy]] not in models and names[vox[ix+dx,jz+dz,ky+dy]] not in ('short_grass','wheat','dandelion','poppy','lantern','allium','oxeye_daisy','azure_bluet','cornflower','pink_tulip','red_tulip','standing_sign','spruce_fence','oak_fence') for dx,dz,dy in [(0,0,1),(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,-1)]):continue
+    if name in ('dwarf_lamp','sconce','hearth','vein','sea_lantern') and (underground or shot=='welcome'):
+        if name!='hearth' or y>0:
+            bpy.ops.object.light_add(type='POINT',location=(x+.5,-z-.5,y+1.12 if name!='sconce' else y-.15))
+            light=bpy.context.object.data
+            light.color=(.28,.64,1.) if name in ('sea_lantern','vein') else (1,.45,.12)
+            light.energy={'dwarf_lamp':210,'sconce':180,'sea_lantern':85,'vein':100,'hearth':160}[name]
+            light.shadow_soft_size=.74
     if name in models:
         if name=='pendant' and shot in ('library','council','hall'):
             bpy.ops.object.light_add(type='POINT',location=(x+.5,-z-.5,y-.23))
             light=bpy.context.object.data;light.color=(1,.76,.46);light.energy=155;light.shadow_soft_size=1.1
         for c in models[name]:
             a,b,l=c['origin'];u,v,t=c['uv']['up']['uv']+[0]
-            cube(x+.5+a/16,y+b/16,z+.5+l/16,*[s/16 for s in c['size']],palette[u//8+4*(v//8)],0,3.8 if name=='pendant' and u==8 and v==8 else 0)
+            cube(x+.5+a/16,y+b/16,z+.5+l/16,*[s/16 for s in c['size']],palette[u//8+4*(v//8)],0,4 if name in ('sconce','dwarf_lamp','pendant') and (u,v) in [(0,16),(8,8)] else 0)
         continue
     col=color(name);q=rng.randint(-2,2)
     if name.endswith('_fence'):
@@ -90,6 +113,14 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,6:top-5
         if shot=='hall' and -15<x<1 and 17<z<36:
             bpy.ops.object.light_add(type='POINT',location=(x+.5,-z-.5,y+.2))
             light=bpy.context.object.data;light.color=(1,.58,.23);light.energy=160;light.shadow_soft_size=.9
+    elif name in ['star_gate','khazad','vein']:
+        cube(x,y,z,1,1,1,'304658' if name!='vein' else '244861')
+        for side in (-.02,1.01):
+            for m in range(7):
+                for sign in (-1,1):
+                    cube(x+side,y+.1+.12*m,z+.48+sign*(3-abs(m-3))*.11,.03,.13,.09,
+                         '9bddff' if name!='khazad' else 'edb849',0,2.4 if name!='khazad' else .2)
+            cube(x+.1,y+.44,z+side,.8,.10,.03,'fbc468' if name=='khazad' else '7aeaff',0,1.2)
     elif name=='hearth':
         cube(x,y,z,1,1,1,'953a21',0,1.8)
         for t in range(3):cube(x+1,y+.14,z+.15+t*.25,.05,.35+t*.12,.16,'ffad39',0,4)
@@ -102,7 +133,7 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,6:top-5
         cube(x+.34,y+.4,z+.34,.32,.25,.32,col)
     elif name=='standing_sign':
         cube(x+.47,y,z+.47,.08,1,.08,'654323');cube(x,y+.52,z+.44,1,.5,.12,'b1854d')
-    elif name.endswith('_stairs') and name.startswith(('oxidized','quartz','dark_prismarine')):
+    elif name.endswith('_stairs') and name.startswith(('oxidized','quartz','dark_prismarine','birch','stone_brick')):
         cube(x,y,z,1,.5,1,col,q)
         cube(x+(.5 if names[vox[ix+1,jz,ky+1]].endswith('_stairs') else 0),y+.5,z,.5,.5,1,col,q)
     elif name in ['glass','white_stained_glass'] and shot in ('council','library'):
@@ -114,7 +145,7 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,6:top-5
         cube(x,y,z,1,rng.uniform(.45,.93),1,col,q)
     else:
         height=.06 if name.endswith('_carpet') else .5 if name.endswith(('_slab','bed')) else 1
-        cube(x,y,z,1,height,1,col,q,1.6 if name=='hearth' else .45 if name.endswith('glass') else 0)
+        cube(x,y,z,1,height,1,col,q,2 if name=='sea_lantern' else 1.6 if name=='hearth' else .45 if name.endswith('glass') else 0)
 mesh=bpy.data.meshes.new('Exported blocks')
 mesh.from_pydata(vertices,[],faces)
 for idx,ma in mats.values():mesh.materials.append(ma)

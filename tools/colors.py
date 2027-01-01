@@ -24,3 +24,8 @@ D.update(dark_prismarine='305a56',oxidized_cut_copper='348c83',polished_diorite=
     birch_door='e5c688',wisteria='ad76ca',capital='e8d6a8',flute='ece2c3',baluster='f7e4c4',
     reading_desk='b58b51',starwheel='e4b243',velvet='1b5549',pendant='edc87e',larder='996034',rosette='cc9b45')
 D.update(tuff='656963',sea_lantern='c4ecdc',gold_block='e5b34d',stripped_birch_log='ceb78d',deepslate_bricks='5a565f')
+D.update(mallorn='d89b2a',honey_leaf='b96818',sun_leaf='ffd057',iron_flute='524e48',iron_crown='a67c37',
+    polished_deepslate='444854',khazad='76633d',star_gate='96e7ff',vein='2698bc',stripped_birch_log='d2b579',
+    gem_crate='996439',dwarf_lamp='f7af3b',sconce='fdef94',harp='bc8a45',tool_rack='95776d',
+    stone_brick_stairs='918f8e',birch_stairs='e3c88a',cherry_planks='c8876e',leaf_rail='dec46c',leaf_couch='85973c',
+    ledger='859488',blackstone='272535')

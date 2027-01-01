@@ -196,9 +196,35 @@ def verify(vox,names,actors):
     detour=backtrack((1459-x0,48-z0,35),bypass)
     assert [1434,35,25] in detour or any(x==1434 and z<28 for x,y,z in detour)
     Path('build/bypass.json').write_text(json.dumps(detour))
-    reverse=trace((1510-x0,48-z0,67),valid&near&(xc>=1008))
+    target([1619,87,48],'First terrace',east)
+    target([1650,92,48],'Lorien high crossing',east)
+    target([1678,97,48],'East lookout',east)
+    assert at(1602,65,29)=='minecraft:water'
+    assert at(1650,97,13)=='me3a:starwheel'
+    assert at(1619,91,11)=='me3a:harp'
+    assert at(1615,90,86)=='minecraft:bed'
+    assert at(1654,96,81)=='minecraft:loom'
+    assert at(1682,98,48)=='me3a:starwheel'
+    # Constrain the upper walks to the actual links. Require BOTH directions
+    # on every bridge. A detour via another terrace cannot make these pass.
+    flets=[(1619,87,48),(1650,92,48),(1619,91,14),(1650,96,14),
+           (1619,90,82),(1650,96,82),(1678,97,48)]
+    links=[]
+    for i,j in [(0,1),(2,0),(3,1),(0,4),(1,5),(2,3),(4,5),(1,6)]:
+        a,b,c=flets[i];A,D,C=flets[j]
+        mask=valid&(xc>=a-1)&(xc<=A+1)&(zc>=c-1)&(zc<=C+1)
+        for src,dst in [(flets[i],flets[j]),(flets[j],flets[i])]:
+            u,h,v=src
+            seen=trace((u-x0,v-z0,h),mask)
+            target(dst,'Upper bridge '+str((i,j)),seen)
+            if src==flets[i]:
+                pts=backtrack((A-x0,C-z0,D),seen)
+                assert all(y>84 for x,y,z in pts)
+                links.extend(pts)
+    Path('build/links.json').write_text(json.dumps(links))
+    reverse=trace((1650-x0,48-z0,92),valid&near&(xc>=1008))
     target([1008,80,0],'Return to Rivendell',reverse)
-    point=(1510-x0,48-z0,67); path=[]
+    point=(1650-x0,48-z0,92); path=[]
     while point in east:
         i,j,y=point;path.append([i+x0,y,j+z0]);point=east[point]
     print('road steps',len(path)-1,'buildings',len(buildings),'rooms',sum(len(b['rooms']) for b in buildings),'errors',len(err))

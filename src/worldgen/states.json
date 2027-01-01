@@ -247,6 +247,9 @@
     "weirdo_direction": 0
   },
   "stone_bricks": {},
+  "stripped_birch_log": {
+    "pillar_axis": "y"
+  },
   "stripped_dark_oak_log": {
     "pillar_axis": "y"
   },
