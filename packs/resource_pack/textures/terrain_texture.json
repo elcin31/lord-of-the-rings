@@ -15,6 +15,24 @@
     },
     "me3a_hearth": {
       "textures": "textures/blocks/hearth"
+    },
+    "me3a_mallorn": {
+      "textures": "textures/blocks/mallorn"
+    },
+    "me3a_honey_leaf": {
+      "textures": "textures/blocks/honey_leaf"
+    },
+    "me3a_sun_leaf": {
+      "textures": "textures/blocks/sun_leaf"
+    },
+    "me3a_khazad": {
+      "textures": "textures/blocks/khazad"
+    },
+    "me3a_vein": {
+      "textures": "textures/blocks/vein"
+    },
+    "me3a_star_gate": {
+      "textures": "textures/blocks/star_gate"
     }
   }
 }

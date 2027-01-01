@@ -142,6 +142,8 @@ add('velvet','Кресло совета','Council chair',table[1:]+[C(0,7,0,16,9
 add('pendant','Висячая лампа','Pendant light',[C(7,11,7,9,16,9,14),C(3,10,3,13,12,13,2),
    C(4,3,4,12,10,12,5),C(3,2,3,13,4,13,2),C(6,0,6,10,2,10,8)]+
    [C(x,3,z,x+1,10,z+1,0) for x in (3,12) for z in (3,12)],0,15)
+from workshop import make
+make(add,save,C)
 dump(RP/'textures/terrain_texture.json' ,dict(resource_pack_name='ME3A',texture_name='atlas.terrain',padding=8,num_mip_levels=4,texture_data=materials))
 dump(RP/'blocks.json',{'format_version':'1.19.30',**{'me3a:'+p.stem:{'sound':'wood'} for p in (BP/'blocks').glob('*.json')}})
 dump(Path('build/block_names.json'),labels)

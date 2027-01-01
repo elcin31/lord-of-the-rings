@@ -64,7 +64,7 @@ def read(path,strict):
     return report
 if __name__=='__main__':
     before=read('releases/0.1.0/MiddleEarth-0.1.0-Skins.mcpack',False)
-    after=read('dist/MiddleEarth-0.2.0-Skins.mcpack',True)
+    after=read('releases/0.2.0/MiddleEarth-0.2.0-Skins.mcpack',True)
     assert list(after)[:7]==list(before) and len(after)==13
     assert all(after[k]['sha256']!=before[k]['sha256'] for k in before)
     Path('docs/skins').mkdir(exist_ok=True)

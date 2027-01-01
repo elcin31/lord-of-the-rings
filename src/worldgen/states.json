@@ -45,6 +45,11 @@
     "pillar_axis": "y"
   },
   "birch_planks": {},
+  "birch_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": false,
+    "weirdo_direction": 0
+  },
   "blackstone": {},
   "blast_furnace": {
     "minecraft:cardinal_direction": "south"

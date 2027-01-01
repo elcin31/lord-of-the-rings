@@ -8,7 +8,7 @@ from PIL import Image,ImageDraw,ImageFont
 from functools import lru_cache
 
 OUTPUT=Path('docs/skins')
-NEW=Path('dist/MiddleEarth-0.2.0-Skins.mcpack')
+NEW=Path('releases/0.2.0/MiddleEarth-0.2.0-Skins.mcpack')
 OLD=Path('releases/0.1.0/MiddleEarth-0.1.0-Skins.mcpack')
 # Classic meridian, at rest. Width, height and depth are in skin pixels.
 CLASSIC=[

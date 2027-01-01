@@ -1,9 +1,15 @@
 {
   "format_version": "1.19.30",
+  "me3a:mallorn": {
+    "sound": "wood"
+  },
   "me3a:bench": {
     "sound": "wood"
   },
   "me3a:tea_table": {
+    "sound": "wood"
+  },
+  "me3a:harp": {
     "sound": "wood"
   },
   "me3a:star_tile": {
@@ -21,13 +27,25 @@
   "me3a:umbrella": {
     "sound": "wood"
   },
+  "me3a:leaf_couch": {
+    "sound": "wood"
+  },
   "me3a:folio": {
     "sound": "wood"
   },
   "me3a:arch_w": {
     "sound": "wood"
   },
+  "me3a:khazad": {
+    "sound": "wood"
+  },
+  "me3a:iron_flute": {
+    "sound": "wood"
+  },
   "me3a:arch_se": {
+    "sound": "wood"
+  },
+  "me3a:sconce": {
     "sound": "wood"
   },
   "me3a:rosette": {
@@ -45,6 +63,9 @@
   "me3a:reading_desk": {
     "sound": "wood"
   },
+  "me3a:tool_rack": {
+    "sound": "wood"
+  },
   "me3a:pottery": {
     "sound": "wood"
   },
@@ -55,6 +76,9 @@
     "sound": "wood"
   },
   "me3a:starwheel": {
+    "sound": "wood"
+  },
+  "me3a:sun_leaf": {
     "sound": "wood"
   },
   "me3a:millstone": {
@@ -72,6 +96,12 @@
   "me3a:pendant": {
     "sound": "wood"
   },
+  "me3a:dwarf_lamp": {
+    "sound": "wood"
+  },
+  "me3a:star_gate": {
+    "sound": "wood"
+  },
   "me3a:runner": {
     "sound": "wood"
   },
@@ -79,6 +109,15 @@
     "sound": "wood"
   },
   "me3a:larder": {
+    "sound": "wood"
+  },
+  "me3a:honey_leaf": {
+    "sound": "wood"
+  },
+  "me3a:ledger": {
+    "sound": "wood"
+  },
+  "me3a:gem_crate": {
     "sound": "wood"
   },
   "me3a:arch_e": {
@@ -91,6 +130,15 @@
     "sound": "wood"
   },
   "me3a:velvet": {
+    "sound": "wood"
+  },
+  "me3a:vein": {
+    "sound": "wood"
+  },
+  "me3a:leaf_rail": {
+    "sound": "wood"
+  },
+  "me3a:iron_crown": {
     "sound": "wood"
   }
 }

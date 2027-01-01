@@ -131,8 +131,13 @@ def build():
     from .valley import extend as valley,ROAD as PASS,RIVER
     w,wood=valley(w)
     trees+=wood
+    from .range import extend as mountains,ROAD as HIGH
+    from .chambers import moria
+    w,wood=mountains(w)
+    trees+=wood
+    moria(w)
     dump(Path('docs/BUILDING_REGISTER.json'),w.buildings)
-    dump(Path('docs/WORLD_ATLAS.json'),dict(bounds=[w.x0,w.z0,w.x1,w.z1],seed=SEED,spawn=SPAWN,road=ROAD+EAST+PASS,rivers=RIVERS+[RIVER],
+    dump(Path('docs/WORLD_ATLAS.json'),dict(bounds=[w.x0,w.z0,w.x1,w.z1],seed=SEED,spawn=SPAWN,road=ROAD+EAST+PASS+HIGH,rivers=RIVERS+[RIVER],
         trees=trees,waypoints=w.sites,residents=w.people,biomes=[1,3,4,7,29]))
     import json
     Path('packs/behavior_pack/scripts/route.js').write_text(

@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image,ImageDraw
 from portraits import classic,draw_model,sheet,overlay,font,OUTPUT
 
-with zipfile.ZipFile('dist/MiddleEarth-0.2.0.mcworld') as arc:
+with zipfile.ZipFile('releases/0.2.0/MiddleEarth-0.2.0.mcworld') as arc:
     prefix='resource_packs/ME3A/'
     rp={p[len(prefix):]:arc.read(p) for p in arc.namelist() if p.startswith(prefix)}
 def obj(path):return json.loads(rp[path])

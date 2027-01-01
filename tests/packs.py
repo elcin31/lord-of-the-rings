@@ -13,9 +13,9 @@ def archive(p):
         assert z.testzip()==None and len(names)==len(set(names))
         assert not any(n.startswith('/') or '..' in n.split('/') for n in names)
         return {k:z.read(k) for k in names}
-world=archive(root/'MiddleEarth-0.2.0.mcworld')
-addon=archive(root/'MiddleEarth-0.2.0.mcaddon')
-skin=archive(root/'MiddleEarth-0.2.0-Skins.mcpack')
+world=archive(root/'MiddleEarth-0.3.0.mcworld')
+addon=archive(root/'MiddleEarth-0.3.0.mcaddon')
+skin=archive(root/'MiddleEarth-0.3.0-Skins.mcpack')
 ids=set()
 def check(pack):
     for k,data in pack.items():
@@ -27,7 +27,7 @@ def check(pack):
     m=json.loads(pack['manifest.json'])
     for obj in [m['header'],*m['modules']]:
         uid=uuid.UUID(obj['uuid'])
-        assert uid not in ids and obj['version']==[0,2,0]
+        assert uid not in ids and obj['version']==[0,3,0]
         ids.add(uid)
     assert m['format_version']==(1 if pack is skin else 2)
     if pack is not skin:assert m['header']['min_engine_version']==[1,26,70]
@@ -37,7 +37,7 @@ bm,rm,sm=map(check,[bp,rp,skin])
 for key,pack,manifest in [('behavior',bp,bm),('resource',rp,rm)]:
     folder=key+'_packs/ME3A/'
     assert {k[len(folder):]:d for k,d in world.items() if k.startswith(folder)}==pack
-    assert json.loads(world['world_'+key+'_packs.json'])==[dict(pack_id=manifest['header']['uuid'],version=[0,2,0])]
+    assert json.loads(world['world_'+key+'_packs.json'])==[dict(pack_id=manifest['header']['uuid'],version=[0,3,0])]
 assert bm['dependencies']==[dict(uuid=rm['header']['uuid'],version=rm['header']['version']),
                            dict(module_name='@minecraft/server',version='2.12.0'),dict(module_name='@minecraft/server-ui',version='2.4.0')]
 assert bm['modules'][1]['entry'] in bp and 'scripts/route.js' in bp

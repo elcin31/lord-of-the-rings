@@ -1,12 +1,12 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Middle-earth · The Third Age | Shire – Rivendell 0.2.0 · resources",
-    "description": "Shire – Rivendell | Шир – Ривенделл",
+    "name": "Middle-earth · The Third Age | Shire – Lothlórien 0.3.0 · resources",
+    "description": "Shire – Lothlórien | Шир – Лотлориэн",
     "uuid": "7057001c-4bdc-49df-a7af-9eda83b0e12d",
     "version": [
       0,
-      2,
+      3,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "03e5eff9-f83d-4774-94f1-c44cf2aba20a",
       "version": [
         0,
-        2,
+        3,
         0
       ]
     }

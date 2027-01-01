@@ -7,3 +7,4 @@ short_grass dandelion allium pink_tulip red_tulip oxeye_daisy cornflower poppy a
 barrel bookshelf bed crafting_table smoker blast_furnace cartography_table loom anvil composter cake lantern campfire standing_sign glowstone shroomlight sea_lantern gold_block copper_block lapis_block blackstone
 warped_door stripped_dark_oak_log polished_granite mud_bricks dark_oak_stairs acacia_stairs dark_oak_slab
 birch_door dark_prismarine dark_prismarine_stairs oxidized_cut_copper oxidized_cut_copper_stairs polished_diorite prismarine_bricks quartz_block quartz_pillar quartz_stairs snow white_stained_glass
+birch_stairs

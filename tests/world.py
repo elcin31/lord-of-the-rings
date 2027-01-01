@@ -99,23 +99,24 @@ def verify(vox,names,actors):
     # Conservative walk test. Doors may open, rugs pass, furniture is always solid.
     clear=np.array([s.endswith(('_carpet','_door',':runner',':air',':short_grass',':poppy',':dandelion',':cornflower',
             ':allium',':azure_bluet','_daisy','_tulip',':standing_sign')) for s in names])
-    support=np.array([s.split(':')[1] in 'grass_block quartz_block quartz_pillar polished_diorite calcite prismarine_bricks dark_prismarine star_tile cracked_stone_bricks stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
-    layer=vox[:,:,127:165]
+    support=np.array([s.split(':')[1] in 'grass_block polished_deepslate khazad stone_brick_stairs birch_stairs deepslate_bricks sea_lantern stripped_oak_log cherry_planks dark_oak_planks quartz_block quartz_pillar polished_diorite calcite prismarine_bricks dark_prismarine star_tile cracked_stone_bricks stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
+    LOW=32
+    layer=vox[:,:,LOW+63:185]
     walk=support[layer[:,:,:-2]]&clear[layer[:,:,1:-1]]&clear[layer[:,:,2:]]
     valid=walk.any(axis=2)
     # A bridge deck and a river bank can supply two valid heights at the
     # same X,Z. Search actual foot positions, never collapse a column.
     sx,sy,sz=atlas['spawn']
-    assert walk[sx-x0,sz-z0,sy-64]
+    assert walk[sx-x0,sz-z0,sy-LOW]
     def trace(seed,mask):
         q=deque([seed]); seen={seed:None}
         while q:
             i,j,h=q.popleft()
             for u,v in [(i+1,j),(i-1,j),(i,j-1),(i,j+1)]:
                 if not (0<=u<x1-x0 and 0<=v<z1-z0 and mask[u,v]):continue
-                for y in range(max(h-1,64),min(h+2,64+walk.shape[2])):
+                for y in range(max(h-1,LOW),min(h+2,LOW+walk.shape[2])):
                     dest=u,v,y
-                    if dest in seen or not walk[u,v,y-64]:continue
+                    if dest in seen or not walk[u,v,y-LOW]:continue
                     if y>h and not clear[vox[i,j,h+66]]:continue
                     if y<h and not clear[vox[u,v,y+66]]:continue
                     seen[dest]=i,j,h
@@ -132,17 +133,24 @@ def verify(vox,names,actors):
         assert all(at(x,Y,z)=='minecraft:air' for Y in (y,y+1))
     for person in atlas['residents']:
         x,y,z=person['pos']
-        if not walk[x-x0,z-z0,y-64]:err.append(('spawn',person,at(x,y-1,z)))
+        if not walk[x-x0,z-z0,y-LOW]:err.append(('spawn',person,at(x,y-1,z)))
     for b in buildings:
         for entrance in b['entrances']:
             target(entrance,b['id'])
-            assert at(*entrance).endswith('_door')
+            assert at(*entrance).endswith('_door') or (b['type']=='chamber' and at(*entrance)=='minecraft:air'),(b['id'],entrance)
         for room in b['rooms']:
             label=b['id']+' '+room['use']
             target(room['target'],label)
             x,y,z,X,Y,Z=room['bounds']
             floors=vox[x-x0:X-x0+1,z-z0:Z-z0+1,y+63]
             top=vox[x-x0:X-x0+1,z-z0:Z-z0+1,Y+65]
+            if 'void' in room:
+                i,j,I,J=room['void']
+                assert b['id']=='lode' and at(1396,10,5)=='minecraft:air'
+                floors=floors.copy()
+                floors[i-x:I-x+1,j-z:J-z+1]=1
+            if b['region']=='Moria':
+                assert all(at(i,Y+3,j)!='minecraft:air' for i in range(x,X+1) for j in range(z,Z+1)),label
             if not (np.all(floors) and np.all(top)):err.append(('shell',label))
             assert len(room['furniture'])>=3 and room['lights']
             for u,v,t,s in room['lights']+room['furniture']:
@@ -162,7 +170,35 @@ def verify(vox,names,actors):
     target([904,80,-38],'Western lookout')
     target([1008,85,44],'Garden gallery')
     target([12,65,18],'Citadel kit barrel access')
-    point=(1008-x0,-z0,80); path=[]
+    # Require both directions between the valley and the first eastern landing.
+    landmarks=[(1175,111,21),(1244,71,48),(1268,71,48),(1348,47,48),(1434,35,48),(1510,67,48)]
+    for p in landmarks:target(p,'Pass / Moria',east)
+    target([1379,35,21],'Hidden treasury')
+    target([1244,71,54],'Lakeshore')
+    assert all(at(1434,y,48)=='minecraft:air' for y in range(0,32))
+    assert at(1238,68,71)=='minecraft:water'
+    assert at(1348,47,42)=='minecraft:polished_deepslate'
+    assert at(1402,35,5)=='minecraft:deepslate_bricks'
+    assert at(1368,49,11)=='me3a:ledger'
+    assert at(1328,48,5)=='me3a:hearth'
+    assert at(1263,83,48)=='me3a:star_gate'
+    for a in range(1268,1502):
+        deck=[y for y in range(34,72) if walk[a-x0,48-z0,y-LOW]]
+        assert deck,(a,deck)
+        assert any(at(a,y,48)!='minecraft:air' for y in range(73,98)),('roof',a)
+    def backtrack(point,seen):
+        out=[]
+        while point in seen:
+            i,j,y=point;out.append([i+x0,y,j+z0]);point=seen[point]
+        return out[::-1]
+    bypass=trace((1407-x0,48-z0,35),valid&(xc>=1406)&(xc<=1460)&(zc>=22)&(zc<=51)&~((xc==1434)&(zc>=30)))
+    target([1459,35,48],'North detour',bypass)
+    detour=backtrack((1459-x0,48-z0,35),bypass)
+    assert [1434,35,25] in detour or any(x==1434 and z<28 for x,y,z in detour)
+    Path('build/bypass.json').write_text(json.dumps(detour))
+    reverse=trace((1510-x0,48-z0,67),valid&near&(xc>=1008))
+    target([1008,80,0],'Return to Rivendell',reverse)
+    point=(1510-x0,48-z0,67); path=[]
     while point in east:
         i,j,y=point;path.append([i+x0,y,j+z0]);point=east[point]
     print('road steps',len(path)-1,'buildings',len(buildings),'rooms',sum(len(b['rooms']) for b in buildings),'errors',len(err))
@@ -171,6 +207,6 @@ def verify(vox,names,actors):
     Path('build/route.json').write_text(json.dumps(path[::-1]))
     counts=np.bincount(vox.ravel())
     print('placed',int(counts[1:].sum()),'custom',sum(int(n) for n,s in zip(counts,names) if s.startswith('me3a:')))
-    np.savez_compressed('build/decoded.npz',vox=vox[:,:,118:],names=names)
+    np.savez_compressed('build/decoded.npz',vox=vox[:,:,56:],names=names)
 
 if __name__=='__main__':verify(*read_world(sys.argv[1]))
