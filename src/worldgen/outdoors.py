@@ -136,6 +136,8 @@ def landmarks(w,h):
       ('merchant',422,4,'Лина · Lina'),('host',427,-11,'Ясен · Ash'),
       ('pony',8,2,'Корица · Cinnamon'),('hare',-21,24,'Лист · Leaf'),('goose',91,7,'Иней · Frost'),
       ('minecraft:sheep',44,-72,'Мята · Mint'),('minecraft:chicken',-60,44,'Пух · Down'),
-      ('minecraft:horse',392,46,'Каштан · Chestnut'),('minecraft:horse',48,-80,'Овёс · Oats')]:
+      ('minecraft:horse',392,46,'Каштан · Chestnut'),('minecraft:horse',48,-80,'Овёс · Oats'),
+      ('hobbit',6,11,'Морошка · Cloudberry'),('gondor',434,-9,'Орвен · Orwen'),
+      ('dwarf',397,-7,'Брун · Brun')]:
         box(x,65,z,x,67,z,'air')
         w.people.append(dict(kind=job if ':' in job else 'me3a:'+job,pos=[x,65,z],name=name))

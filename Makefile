@@ -4,14 +4,14 @@ build:
 proof:
 	python tools/build.py --proof
 check:
-	python tests/world.py dist/*.mcworld
+	python tests/world.py dist/MiddleEarth-0.2.0.mcworld
 	python tests/packs.py
 	python tools/map.py
 	node tests/gameplay.mjs
 	npm run check
 	cd dist && sha256sum --check SHA256SUMS
 server:
-	python tests/server.py "$(BDS)" dist/*.mcworld
+	python tests/server.py "$(BDS)" dist/MiddleEarth-0.2.0.mcworld
 render:
 	for shot in bag home hall mill bree watch; do blender -b -t 2 --python-exit-code 1 -P tools/scene.py -- $$shot >build/$$shot.log 2>&1 || exit 1; done
 	blender -b -t 2 --python-exit-code 1 -P tools/export_previews.py

@@ -27,7 +27,14 @@ def house(w,p,i):
     def put(u,h,v,b,**state):
         x,y,z=xyz(u,h,v)
         w.put(x,y,z,b,**state)
-        if b=='barrel':w.entity(x,y,z,'Barrel',Items=n.List[n.Compound]([]),Findable=n.Byte(0))
+        if b=='barrel':
+            stock=n.List[n.Compound]([])
+            if (x,y,z)==(13,65,18):
+                for slot,key in enumerate(('citadel_helm','citadel_mail','citadel_tassets','citadel_boots',
+                                           'hill_mantle','forge_braids','vale_circlet'),9):
+                    stock.append(n.Compound(Name=n.String('me3a:'+key),Count=n.Byte(1),
+                                Damage=n.Short(0),Slot=n.Byte(slot),WasPickedUp=n.Byte(0)))
+            w.entity(x,y,z,'Barrel',Items=stock,Findable=n.Byte(0))
         if b in ('smoker','blast_furnace'):
             w.entity(x,y,z,'Smoker' if b=='smoker' else 'BlastFurnace',Items=n.List[n.Compound]([]))
         if b=='bed':w.entity(x,y,z,'Bed',color=n.Byte([14,13,11,4,10][i%5]))

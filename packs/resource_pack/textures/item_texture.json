@@ -19,6 +19,27 @@
     },
     "me3a_staff": {
       "textures": "textures/items/staff"
+    },
+    "me3a_hill_mantle": {
+      "textures": "textures/items/hill_mantle"
+    },
+    "me3a_citadel_mail": {
+      "textures": "textures/items/citadel_mail"
+    },
+    "me3a_forge_braids": {
+      "textures": "textures/items/forge_braids"
+    },
+    "me3a_vale_circlet": {
+      "textures": "textures/items/vale_circlet"
+    },
+    "me3a_citadel_helm": {
+      "textures": "textures/items/citadel_helm"
+    },
+    "me3a_citadel_tassets": {
+      "textures": "textures/items/citadel_tassets"
+    },
+    "me3a_citadel_boots": {
+      "textures": "textures/items/citadel_boots"
     }
   }
 }

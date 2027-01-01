@@ -87,4 +87,5 @@ def extend(base):
     w.put(594,65,-11,'standing_sign')
     w.entity(594,65,-11,'Sign',**sign('Заверть +X\nWeathertop\n702 93 −32'))
     w.sites.append(dict(ru='Заверть',en='Weathertop',pos=[702,93,-32]))
+    w.people.append(dict(kind='me3a:mage',pos=[705,93,-32],name='Рун · Rune'))
     return w,count

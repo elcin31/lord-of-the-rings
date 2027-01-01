@@ -13,21 +13,21 @@ def archive(p):
         assert z.testzip()==None and len(names)==len(set(names))
         assert not any(n.startswith('/') or '..' in n.split('/') for n in names)
         return {k:z.read(k) for k in names}
-world=archive(next(root.glob('*.mcworld')))
-addon=archive(next(root.glob('*.mcaddon')))
-skin=archive(next(root.glob('*.mcpack')))
+world=archive(root/'MiddleEarth-0.2.0.mcworld')
+addon=archive(root/'MiddleEarth-0.2.0.mcaddon')
+skin=archive(root/'MiddleEarth-0.2.0-Skins.mcpack')
 ids=set()
 def check(pack):
     for k,data in pack.items():
         if k.endswith('.json'):json.loads(data)
         if k.endswith('.png'):
             img=Image.open(io.BytesIO(data))
-            assert img.format=='PNG' and img.width in (32,64,256) and img.height in (32,64,256)
+            assert img.format=='PNG' and img.width in (32,64,128,256) and img.height in (32,64,128,256)
             img.verify()
     m=json.loads(pack['manifest.json'])
     for obj in [m['header'],*m['modules']]:
         uid=uuid.UUID(obj['uuid'])
-        assert uid not in ids and obj['version']==[0,1,0]
+        assert uid not in ids and obj['version']==[0,2,0]
         ids.add(uid)
     assert m['format_version']==(1 if pack is skin else 2)
     if pack is not skin:assert m['header']['min_engine_version']==[1,26,70]
@@ -37,7 +37,7 @@ bm,rm,sm=map(check,[bp,rp,skin])
 for key,pack,manifest in [('behavior',bp,bm),('resource',rp,rm)]:
     folder=key+'_packs/ME3A/'
     assert {k[len(folder):]:d for k,d in world.items() if k.startswith(folder)}==pack
-    assert json.loads(world['world_'+key+'_packs.json'])==[dict(pack_id=manifest['header']['uuid'],version=[0,1,0])]
+    assert json.loads(world['world_'+key+'_packs.json'])==[dict(pack_id=manifest['header']['uuid'],version=[0,2,0])]
 assert bm['dependencies']==[dict(uuid=rm['header']['uuid'],version=rm['header']['version']),
                            dict(module_name='@minecraft/server',version='2.12.0'),dict(module_name='@minecraft/server-ui',version='2.4.0')]
 assert bm['modules'][1]['entry'] in bp and 'scripts/route.js' in bp
@@ -85,7 +85,7 @@ for atlas in ['terrain','item']:
     reg=json.loads(rp['textures/'+atlas+'_texture.json'])['texture_data']
     for k,v in reg.items():
         assert v['textures']+'.png' in rp;tex[k]=v
-anims=json.loads(rp['animations/town.animation.json'])['animations']
+anims={k:v for path,data in rp.items() if path.startswith('animations/') for k,v in json.loads(data)['animations'].items()}
 ctrls=json.loads(rp['animation_controllers/town.json'])['animation_controllers']
 renders=json.loads(rp['render_controllers/town.json'])['render_controllers']
 entries=set()
@@ -102,6 +102,21 @@ for k,data in bp.items():
         assert c['minecraft:geometry'] in {*geo,'minecraft:geometry.full_block'}
     elif kind=='item':
         assert c['minecraft:display_name']['value'] in loc and c['minecraft:icon'] in tex
+        if 'minecraft:wearable' in c:
+            ad=json.loads(rp['attachables/'+key+'.json'])['minecraft:attachable']['description']
+            assert ad['identifier']==name and ad['render_controllers']==['controller.render.armor']
+            im=Image.open(io.BytesIO(rp[ad['textures']['default']+'.png']))
+            model=geo[ad['geometry']['default']]
+            assert im.size==(64,128)
+            slot=c['minecraft:wearable']['slot'].split('.')[-1]
+            bones={'head':{'head'},'chest':{'body','leftArm','rightArm'},'legs':{'leftLeg','rightLeg'},'feet':{'leftLeg','rightLeg'}}
+            assert {b['name'] for b in model['bones']}==bones[slot]
+            for bone in model['bones']:
+                assert len(bone['cubes'])>=2
+                for box in bone['cubes']:
+                    for face in box['uv'].values():
+                        u,v=face['uv']
+                        assert v>=64 and im.getpixel((u,v))[3]==255
     else:
         assert 'entity.'+name+'.name' in loc and 'item.spawn_egg.entity.'+name+'.name' in loc
         desc=json.loads(rp['entity/'+key+'.entity.json'])['minecraft:client_entity']['description']
@@ -109,6 +124,10 @@ for k,data in bp.items():
         model=geo[desc['geometry']['default']]
         im=Image.open(io.BytesIO(rp[desc['textures']['default']+'.png']))
         assert im.size==tuple(model['description']['texture_'+k] for k in ('width','height'))
+        if key+'.png' in skin:
+            assert 'me3a.'+key in loc
+            assert np.array_equal(np.array(im)[:64],np.array(Image.open(io.BytesIO(skin[key+'.png']))))
+            assert all(len(b['cubes'])>=2 for b in model['bones'])
         assert set(desc['render_controllers'])<=renders.keys()
         assert set(desc['animations'].values())<={*anims,*ctrls}
         for a in anims.values():assert a['bones'].keys()<={b['name'] for b in model['bones']}

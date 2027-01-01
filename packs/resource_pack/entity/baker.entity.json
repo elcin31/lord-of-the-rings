@@ -26,8 +26,8 @@
         "controller.render.me3a.town"
       ],
       "spawn_egg": {
-        "base_color": "#83392f",
-        "overlay_color": "#ffd288"
+        "base_color": "#922f30",
+        "overlay_color": "#f6bd61"
       }
     }
   }

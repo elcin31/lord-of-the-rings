@@ -58,6 +58,19 @@ max-threads=2
                         command(f'replaceitem block 13 65 18 slot.container {i} me3a:{key}')
                     command('replaceitem block 13 65 18 slot.container 6 minecraft:oak_boat')
                 command('testfor @e')
+                if not proof:
+                    # Probe vanilla equipment slots in a disposable copy. The stand
+                    # is outside the resident census and removed before every save.
+                    command('summon armor_stand KitTest 0 65 6')
+                    stand='@e[type=armor_stand,name=KitTest]'
+                    gear={'head':'citadel_helm','chest':'citadel_mail','legs':'citadel_tassets','feet':'citadel_boots'}
+                    for slot,item in gear.items():
+                        command(f'replaceitem entity {stand} slot.armor.{slot} 0 me3a:{item}')
+                    for slot,item in gear.items():
+                        command('testfor @e[type=armor_stand,hasitem={item=me3a:'+item+',location=slot.armor.'+slot+'}]')
+                    for slot in gear:
+                        command(f'replaceitem entity {stand} slot.armor.{slot} 0 air')
+                    command('kill '+stand)
                 command('tickingarea remove_all')
                 time.sleep(2)
                 command('stop')
@@ -73,7 +86,9 @@ max-threads=2
             assert 'Found Aster' in text
         else:
             assert text.count('Replaced slot.container slot')==7
+            assert text.count('Found KitTest')==4 and text.count('Replaced slot.armor.')==8
+            assert text.count('of KitTest with 1 * Air')==4
             found=next(s.split('Found ')[1] for s in text.splitlines() if ' INFO] Found ' in s)
             assert sorted(found.split(', '))==sorted(p['name'] for p in json.load(open('docs/WORLD_ATLAS.json'))['residents'])
             report=[line for line in text.splitlines() if re.search('Version: |Server started|Successfully found|Replaced slot| INFO] Found |Quit correctly|Remaining|Pack Stack',line)]
-            Path('docs/checks/bds-'+str(run)+'.txt').write_text('\n'.join(report)+'\n')
+            Path('docs/checks/bds-0.2.0-'+str(run)+'.txt').write_text('\n'.join(report)+'\n')

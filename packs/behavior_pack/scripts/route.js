@@ -134,5 +134,41 @@ export const residents = [
       -80
     ],
     "name": "Овёс · Oats"
+  },
+  {
+    "kind": "me3a:hobbit",
+    "pos": [
+      6,
+      65,
+      11
+    ],
+    "name": "Морошка · Cloudberry"
+  },
+  {
+    "kind": "me3a:gondor",
+    "pos": [
+      434,
+      65,
+      -9
+    ],
+    "name": "Орвен · Orwen"
+  },
+  {
+    "kind": "me3a:dwarf",
+    "pos": [
+      397,
+      65,
+      -7
+    ],
+    "name": "Брун · Brun"
+  },
+  {
+    "kind": "me3a:mage",
+    "pos": [
+      705,
+      93,
+      -32
+    ],
+    "name": "Рун · Rune"
   }
 ];

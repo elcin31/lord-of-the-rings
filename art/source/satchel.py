@@ -61,8 +61,16 @@ for key,(ru,en,power) in items.items():
         c.update({'me3a:activate':{},'minecraft:interact_button':True})
     dump(BP/('items/'+key+'.json'),{'format_version':'1.21.100','minecraft:item':dict(
         description=dict(identifier='me3a:'+key,menu_category=dict(category='equipment')),components=c)})
+from armory import register
+register(textures,labels)
 dump(RP/'textures/item_texture.json',dict(resource_pack_name='ME3A',texture_name='atlas.items',texture_data=textures))
 labels.update({
+'me3a.hobbit':['На кухне за зелёной дверью есть бочка с доспехами.','The barrel in the kitchen behind the green door holds armour.'],
+'me3a.elf':['Пойдёте на север от фонтана — услышите молот.','Go north from the fountain and listen for a hammer.'],
+'me3a.dwarf':['Воду для закалки берём у подножия водопада.','We draw quenching water at the foot of the falls.'],
+'me3a.gondor':['Серебро на шлеме ловит свет даже в сумерках.','Silver on the helm catches even the last light of day.'],
+'me3a.mage':['За восточной аркой тропа спускается в долину.','The trail descends into the valley past the eastern arch.'],
+'me3a.orc':['Здесь и камень помнит следы путников.','Even the rocks remember travellers here.'],
 'me3a.welcome':['Шир  •  Загляните в Бэг-Энд за зелёной дверью. Используйте атлас, чтобы открыть карту пути.','The Shire  •  Visit Bag End behind the green door. Use the atlas to open the route guide.'],
 'me3a.route':['Шир → Вода → Брендивайн → Бри\nВыберите место или идите на восток по дороге (+X).','Shire → Water → Brandywine → Bree\nChoose a stop or walk east along the road (+X).'],
 'me3a.only':['Этот атлас привязан к миру Шир – Бри.','This atlas is bound to the Shire – Bree world.'],
