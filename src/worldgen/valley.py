@@ -108,6 +108,30 @@ def extend(old):
     for a in range(926,951):
         for c in (-73,-52):
             if c==-73:w.put(a,110,c,'moss_block')
+    # Cleaved ribs of alternating rock project from the bluff between the
+    # falls. Each ledge tapers on approach to the jets. Roots hang below.
+    for a in range(922,955):
+        if 931<=a<=934 or 940<=a<=944:continue
+        ribs=2+int(2.4*(1+math.sin((a-919)*1.58)))
+        for y in range(64,110):
+            relief=max(1,ribs+round(1.59*math.sin(y*.29+a*.37)))
+            c=-54+relief
+            stone=['andesite','stone','tuff','stone','mossy_cobblestone'][(a//2+y//9)%5]
+            w.box(a,y,-54,a,y,c,stone)
+            if (y+a*3)%17==0 and y<107:
+                w.put(a,y,c+1,'moss_block')
+                w.put(a,y+1,c+1,'azalea_leaves_flowered')
+                w.put(a,y-1,c+1,'me3a:wisteria')
+        w.put(a,110,-53,'moss_block')
+        if a%3==0:w.put(a,111,-53,'azalea_leaves')
+    for a in (928,937,949):
+        tree(w,a,109,-58,r);count+=1
+    # Rim plantings frame the view without covering either walkway.
+    for a,c in ((915,-27),(914,-15),(954,-25),(960,-17),(953,-7),(959,-8),(916,10)):
+        y=int(h[a-start,c-w.z0])
+        if y<=103:
+            w.put(a,y,c,'grass_block')
+            tree(w,a,y,c,r);count+=1
     # A three-span river bridge and a narrower second crossing under the falls.
     def bridge(zc,mid,span,y,side):
         for a in range(mid-span,mid+span+1):
@@ -182,6 +206,23 @@ def extend(old):
             for j in range(-2,3):
                 if i*i+j*j<=9 and NAMES[w.get(a+i,79,c+j)]=='minecraft:grass_block' and w.get(a+i,80,c+j)==0:
                     w.put(a+i,80,c+j,r.choice(['pink_tulip','allium','azure_bluet','azalea_leaves_flowered']))
+    # A raised garden walk behind the main house. Both ends are reached
+    # by five gradually rising steps. No teleport, ladder or flight needed.
+    for a in range(981,1036):
+        level=79+min(5,a-981,1035-a)
+        w.box(a,level-1,42,a,level,46,'quartz_block')
+        for c in (42,46):
+            w.put(a,level+1,c,'me3a:baluster')
+            if a%6==0:
+                w.box(a,78,c,a,max(78,level-2),c,'quartz_pillar')
+                w.put(a,level+1,c,'me3a:capital')
+                w.put(a,level+2,c,'lantern')
+            if a%6==3:w.put(a,level-2,c,'me3a:wisteria')
+    for a in (970,1049):
+        w.box(a-1,79,6,a+1,79,45,'polished_diorite')
+        w.box(a-1,79,43,980 if a==970 else 1036,79,45,'polished_diorite')
+    for a in range(986,1032,5):
+        tree(w,a,79,50,r);count+=1
     halls(w)
     w.sites.extend([dict(ru='Мост через Бруинен',en='Bruinen Bridge',pos=[938,80,0]),
                     dict(ru='Ривенделл',en='Rivendell',pos=[1008,80,0]),

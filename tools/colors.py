@@ -23,3 +23,4 @@ D.update(dark_prismarine='305a56',oxidized_cut_copper='348c83',polished_diorite=
     dark_prismarine_stairs='2b5551',quartz_stairs='f5eede',oxidized_cut_copper_stairs='398d81',
     birch_door='e5c688',wisteria='ad76ca',capital='e8d6a8',flute='ece2c3',baluster='f7e4c4',
     reading_desk='b58b51',starwheel='e4b243',velvet='1b5549',pendant='edc87e',larder='996034',rosette='cc9b45')
+D.update(tuff='656963',sea_lantern='c4ecdc',gold_block='e5b34d',stripped_birch_log='ceb78d',deepslate_bricks='5a565f')

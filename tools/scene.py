@@ -11,9 +11,9 @@ x0,z0,*_=json.load(open('docs/WORLD_ATLAS.json'))['bounds']
 shot=sys.argv[-1]
 # All cameras point towards increasing z. The view looks south so east is left.
 cam,target,wide,span,top,lens={
- 'valley':((972,106,-19),(1006,86,17),69,75,124,39),
- 'falls':((955,91,23),(936,81,-21),61,75,124,30),
- 'council':((1006.3,82.5,20.2),(1008,82.7,30),14,15,99,21),
+ 'valley':((985,101,-13),(1006,87,17),89,85,124,27),
+ 'falls':((950,95,33),(936,83,-21),72,87,124,30),
+ 'council':((1008.3,82.8,20.8),(1008.3,83.5,30),25,19,99,20),
  'library':((998,82,21),(990,82.7,29),15,14,92,21),
  'bag':((6,70,0),(0,68,17),37,56,110,31),
  'mill':((114,85,-36),(78,74,-73),84,84,115,35),
@@ -102,6 +102,9 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,6:top-5
         cube(x+.34,y+.4,z+.34,.32,.25,.32,col)
     elif name=='standing_sign':
         cube(x+.47,y,z+.47,.08,1,.08,'654323');cube(x,y+.52,z+.44,1,.5,.12,'b1854d')
+    elif name.endswith('_stairs') and name.startswith(('oxidized','quartz','dark_prismarine')):
+        cube(x,y,z,1,.5,1,col,q)
+        cube(x+(.5 if names[vox[ix+1,jz,ky+1]].endswith('_stairs') else 0),y+.5,z,.5,.5,1,col,q)
     elif name in ['glass','white_stained_glass'] and shot in ('council','library'):
         cube(x+.435,y,z+.45,.13,1,.1,col)
         cube(x,y+.43,z+.45,1,.1,.1,col)

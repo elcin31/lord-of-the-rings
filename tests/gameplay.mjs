@@ -7,8 +7,8 @@ const source=readFileSync("packs/behavior_pack/scripts/main.js","utf8").replace(
 let use, chosen=6, startup, leave, death, talk;
 const events={}, saved=new Map(), people=[];
 const d={
-  getBlock({y}) {
-    return {typeId:y===62?"minecraft:gold_block":y===61?"minecraft:lapis_block":"minecraft:air", isAir:y>64};
+  getBlock({x,y,z}) {
+    return {typeId:y===62?"minecraft:gold_block":y===61?"minecraft:lapis_block":"minecraft:air", isAir:y>64 && !stops.some(([X,Y,Z])=>Math.floor(x)===X && Math.floor(z)===Z && y===Y-1)};
   },
   isChunkLoaded:()=>true,
   spawnEntity(kind,location) {const entity={id:String(people.length),location,typeId:kind}; people.push(entity);return entity;},
@@ -58,5 +58,7 @@ system.currentTick+=25;activate(a,"atlas");await new Promise(setImmediate);
 assert.equal(a.teleports.length,1);
 talk({player:a,target:people[0]});assert.equal(a.messages.length,2);
 activate(b,"ring");death({deadEntity:b});events[8]();assert.equal(b.effects.length,1);
+system.currentTick+=200;chosen=10;activate(b,"atlas");await new Promise(setImmediate);
+assert.deepEqual([b.teleports[0].x,b.teleports[0].y,b.teleports[0].z],[1008.5,80,.5]);
 leave({playerId:a.id});
 console.log("PASS doubles: once-only kit, spawn deduplication, separate effects, cooldowns, ring switch/death, dialogue and atlas.");

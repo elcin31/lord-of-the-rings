@@ -1,34 +1,45 @@
-[2027-01-01 10:41:46:121 INFO] Version: 1.26.70.3
-[2027-01-01 10:41:46:646 INFO] Pack Stack - [00] Middle-earth · The Third Age | Shire – Bree 0.2.0 · data (id: f1e0a9ea-4fc7-427e-bcc9-26be74fe5d6e, version: 0.2.0) @ worlds/Test/behavior_packs/ME3A
-[2027-01-01 10:41:49:977 INFO] Server started.
-[2027-01-01 10:41:54:039 INFO] Successfully found the block at 0,62,6.
-[2027-01-01 10:41:54:088 INFO] Successfully found the block at 0,65,6.
-[2027-01-01 10:41:54:138 INFO] Successfully found the block at 0,65,17.
-[2027-01-01 10:41:54:188 INFO] Successfully found the block at 1,66,17.
-[2027-01-01 10:41:54:240 INFO] Successfully found the block at -2,65,18.
-[2027-01-01 10:41:54:288 INFO] Successfully found the block at -13,65,21.
-[2027-01-01 10:41:54:339 INFO] Successfully found the block at 104,64,0.
-[2027-01-01 10:41:54:388 INFO] Successfully found the block at 239,64,0.
-[2027-01-01 10:41:54:439 INFO] Successfully found the block at 429,65,-17.
-[2027-01-01 10:41:54:491 INFO] Successfully found the block at 702,92,-32.
-[2027-01-01 10:41:54:538 INFO] Replaced slot.container slot 0 with 1 * item.me3a:atlas.name
-[2027-01-01 10:41:54:588 INFO] Replaced slot.container slot 1 with 1 * item.me3a:light.name
-[2027-01-01 10:41:54:638 INFO] Replaced slot.container slot 2 with 1 * item.me3a:ring.name
-[2027-01-01 10:41:54:688 INFO] Replaced slot.container slot 3 with 1 * item.me3a:knife.name
-[2027-01-01 10:41:54:738 INFO] Replaced slot.container slot 4 with 1 * item.me3a:sword.name
-[2027-01-01 10:41:54:788 INFO] Replaced slot.container slot 5 with 1 * item.me3a:staff.name
-[2027-01-01 10:41:54:838 INFO] Replaced slot.container slot 6 with 1 * Oak Boat
-[2027-01-01 10:41:54:888 INFO] Found Корица · Cinnamon, Тим · Tim, Ива · Ivy, Рябин · Rowan, Морошка · Cloudberry, Лист · Leaf, Пух · Down, Мята · Mint, Иней · Frost, Овёс · Oats, Рут · Ruth, Олден · Alden, Терн · Thorn, Каштан · Chestnut, Брун · Brun, Лина · Lina, Ясен · Ash, Орвен · Orwen, Рун · Rune
-[2027-01-01 10:41:54:988 INFO] Replaced slot.armor.head slot 0 of KitTest with 1 * item.me3a:citadel_helm.name
-[2027-01-01 10:41:55:038 INFO] Replaced slot.armor.chest slot 0 of KitTest with 1 * item.me3a:citadel_mail.name
-[2027-01-01 10:41:55:090 INFO] Replaced slot.armor.legs slot 0 of KitTest with 1 * item.me3a:citadel_tassets.name
-[2027-01-01 10:41:55:139 INFO] Replaced slot.armor.feet slot 0 of KitTest with 1 * item.me3a:citadel_boots.name
-[2027-01-01 10:41:55:188 INFO] Found KitTest
-[2027-01-01 10:41:55:239 INFO] Found KitTest
-[2027-01-01 10:41:55:289 INFO] Found KitTest
-[2027-01-01 10:41:55:339 INFO] Found KitTest
-[2027-01-01 10:41:55:391 INFO] Replaced slot.armor.head slot 0 of KitTest with 1 * Air
-[2027-01-01 10:41:55:441 INFO] Replaced slot.armor.chest slot 0 of KitTest with 1 * Air
-[2027-01-01 10:41:55:491 INFO] Replaced slot.armor.legs slot 0 of KitTest with 1 * Air
-[2027-01-01 10:41:55:541 INFO] Replaced slot.armor.feet slot 0 of KitTest with 1 * Air
+[2027-01-01 10:50:42:803 INFO] Version: 1.26.70.3
+[2027-01-01 10:50:43:155 INFO] Pack Stack - [00] Middle-earth · The Third Age | Shire – Rivendell 0.2.0 · data (id: f1e0a9ea-4fc7-427e-bcc9-26be74fe5d6e, version: 0.2.0) @ worlds/Test/behavior_packs/ME3A
+[2027-01-01 10:50:46:560 INFO] Server started.
+[2027-01-01 10:50:56:800 INFO] Successfully found the block at 0,62,6.
+[2027-01-01 10:50:56:849 INFO] Successfully found the block at 0,65,6.
+[2027-01-01 10:50:56:900 INFO] Successfully found the block at 0,65,17.
+[2027-01-01 10:50:56:949 INFO] Successfully found the block at 1,66,17.
+[2027-01-01 10:50:56:999 INFO] Successfully found the block at -2,65,18.
+[2027-01-01 10:50:57:049 INFO] Successfully found the block at -13,65,21.
+[2027-01-01 10:50:57:100 INFO] Successfully found the block at 104,64,0.
+[2027-01-01 10:50:57:150 INFO] Successfully found the block at 239,64,0.
+[2027-01-01 10:50:57:200 INFO] Successfully found the block at 429,65,-17.
+[2027-01-01 10:50:57:249 INFO] Successfully found the block at 702,92,-32.
+[2027-01-01 10:50:57:300 INFO] Successfully found the block at 938,79,0.
+[2027-01-01 10:50:57:350 INFO] Successfully found the block at 940,99,-53.
+[2027-01-01 10:50:57:399 INFO] Successfully found the block at 938,64,0.
+[2027-01-01 10:50:57:449 INFO] Successfully found the block at 935,79,-38.
+[2027-01-01 10:50:57:499 INFO] Successfully found the block at 1008,81,28.
+[2027-01-01 10:50:57:549 INFO] Successfully found the block at 1008,80,33.
+[2027-01-01 10:50:57:599 INFO] Successfully found the block at 988,83,22.
+[2027-01-01 10:50:57:650 INFO] Successfully found the block at 981,80,-21.
+[2027-01-01 10:50:57:700 INFO] Successfully found the block at 1042,80,-21.
+[2027-01-01 10:50:57:754 INFO] Successfully found the block at 980,80,31.
+[2027-01-01 10:50:57:804 INFO] Successfully found the block at 1036,81,28.
+[2027-01-01 10:50:57:855 INFO] Replaced slot.container slot 0 with 1 * item.me3a:atlas.name
+[2027-01-01 10:50:57:904 INFO] Replaced slot.container slot 1 with 1 * item.me3a:light.name
+[2027-01-01 10:50:57:955 INFO] Replaced slot.container slot 2 with 1 * item.me3a:ring.name
+[2027-01-01 10:50:58:005 INFO] Replaced slot.container slot 3 with 1 * item.me3a:knife.name
+[2027-01-01 10:50:58:055 INFO] Replaced slot.container slot 4 with 1 * item.me3a:sword.name
+[2027-01-01 10:50:58:104 INFO] Replaced slot.container slot 5 with 1 * item.me3a:staff.name
+[2027-01-01 10:50:58:155 INFO] Replaced slot.container slot 6 with 1 * Oak Boat
+[2027-01-01 10:50:58:204 INFO] Found Корица · Cinnamon, Ива · Ivy, Тим · Tim, Морошка · Cloudberry, Рябин · Rowan, Лист · Leaf, Пух · Down, Иней · Frost, Мята · Mint, Овёс · Oats, Рут · Ruth, Олден · Alden, Терн · Thorn, Каштан · Chestnut, Брун · Brun, Лина · Lina, Ясен · Ash, Орвен · Orwen, Рун · Rune, Медь · Copper, Ирис · Iris, Ольха · Alder, Звезда · Star
+[2027-01-01 10:50:58:305 INFO] Replaced slot.armor.head slot 0 of KitTest with 1 * item.me3a:citadel_helm.name
+[2027-01-01 10:50:58:355 INFO] Replaced slot.armor.chest slot 0 of KitTest with 1 * item.me3a:citadel_mail.name
+[2027-01-01 10:50:58:405 INFO] Replaced slot.armor.legs slot 0 of KitTest with 1 * item.me3a:citadel_tassets.name
+[2027-01-01 10:50:58:455 INFO] Replaced slot.armor.feet slot 0 of KitTest with 1 * item.me3a:citadel_boots.name
+[2027-01-01 10:50:58:505 INFO] Found KitTest
+[2027-01-01 10:50:58:554 INFO] Found KitTest
+[2027-01-01 10:50:58:605 INFO] Found KitTest
+[2027-01-01 10:50:58:654 INFO] Found KitTest
+[2027-01-01 10:50:58:705 INFO] Replaced slot.armor.head slot 0 of KitTest with 1 * Air
+[2027-01-01 10:50:58:755 INFO] Replaced slot.armor.chest slot 0 of KitTest with 1 * Air
+[2027-01-01 10:50:58:805 INFO] Replaced slot.armor.legs slot 0 of KitTest with 1 * Air
+[2027-01-01 10:50:58:855 INFO] Replaced slot.armor.feet slot 0 of KitTest with 1 * Air
 Quit correctly

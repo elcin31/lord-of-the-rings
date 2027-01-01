@@ -1,0 +1,5 @@
+[2027-01-01 10:51:14:677 INFO] Version: 1.26.70.3
+[2027-01-01 10:51:22:179 WARN] [Scripting] PROBE BARREL me3a:citadel_helm me3a:citadel_mail me3a:citadel_tassets me3a:citadel_boots me3a:hill_mantle me3a:forge_braids me3a:vale_circlet
+[2027-01-01 10:51:22:180 WARN] [Scripting] PROBE ROUTE positions=1165 rooms=116 stops=12 storedResidents=23 tick=602 elapsedMs=6700 differences=0 []
+[2027-01-01 10:51:22:914 WARN] [Scripting] PROBE WALK me3a:elf Ольха · Alder dxz=0.39
+Quit correctly

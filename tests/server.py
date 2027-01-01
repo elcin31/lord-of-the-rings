@@ -1,4 +1,5 @@
 """Start the official BDS in a disposable directory on an empty allowlist."""
+import numpy as np
 import json, os, re, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path
 src=Path(sys.argv[1]).resolve()
@@ -30,7 +31,23 @@ content-log-console-output-enabled=true
 content-log-file-enabled=true
 max-threads=2
 """)
-    for run in range(1 if proof else 2):
+    for run in range(1 if proof else 3):
+        if run==2:
+            # First two boots use the exact exported files. On a third boot,
+            # instrument this throwaway copy to compare server block IDs along
+            # the entire decoded walk to its expected pre-save columns.
+            scripts=folder/'behavior_packs/ME3A/scripts'
+            arr=np.load('build/decoded.npz')
+            vox,names=arr['vox'],arr['names'].tolist()
+            atlas=json.load(open('docs/WORLD_ATLAS.json'))
+            x0,z0,*_=atlas['bounds']
+            def probe(x,y,z):
+                return [x,y,z]+[names[i] for i in vox[x-x0,z-z0,y-55:y-52]]
+            walk=[probe(*p) for p in json.load(open('build/route.json'))]
+            rooms=[probe(*r['target']) for b in json.load(open('docs/BUILDING_REGISTER.json')) for r in b['rooms']]
+            (scripts/'positions.js').write_text('export const walk='+json.dumps(walk)+',rooms='+json.dumps(rooms)+';')
+            (scripts/'probe.js').write_bytes(Path('tests/probe.js').read_bytes())
+            with (scripts/'main.js').open('a') as f:f.write('\nimport "./probe.js";\n')
         log=Path('build')/f'run{run}.log'
         with log.open('w') as stream:
             p=subprocess.Popen(['./bedrock_server'],cwd=root,env={**os.environ,'LD_LIBRARY_PATH':'.'},
@@ -43,34 +60,47 @@ max-threads=2
                     if 'Server started.' in log.read_text() or p.poll()!=None:break
                     time.sleep(.25)
                 assert p.poll()==None and 'Server started.' in log.read_text(),log.read_text()[-2000:]
-                for idx,(x,z) in enumerate([(0,0)] if proof else [(0,0),(64,-80),(240,0),(432,0),(384,16),(-64,48),(104,0),(702,-32)]):
-                    command(f'tickingarea add circle {x} 65 {z} 2 a{idx}')
-                time.sleep(4)
-                command('testforblock 0 62 6 gold_block')
-                command('testforblock 0 65 6 air')
-                if proof:
-                    for x,z,b in [(-16,-16,'oak_planks'),(16,-16,'spruce_planks'),(16,16,'brick_block'),(-16,16,'stone_bricks')]:
-                        command(f'testforblock {x} 69 {z} {b}')
+                if run==2:
+                    # At most 96 chunks per area, covers all buildings and road.
+                    for idx,x in enumerate(range(-112,1073,128)):
+                        command(f'tickingarea add {x} 60 -96 {x+127} 104 95 road{idx}')
+                    for _ in range(105):
+                        msg=log.read_text()
+                        if 'PROBE ROUTE' in msg and 'PROBE WALK' in msg:break
+                        time.sleep(.25)
                 else:
-                    for x,y,z,b in [(0,65,17,'warped_door'),(1,66,17,'me3a:arch_e'),(-2,65,18,'me3a:herbs'),(-13,65,21,'me3a:hearth'),(104,64,0,'oak_log'),(239,64,0,'spruce_planks'),(429,65,-17,'spruce_door'),(702,92,-32,'me3a:star_tile')]:
-                        command(f'testforblock {x} {y} {z} {b}')
-                    for i,key in enumerate(['atlas','light','ring','knife','sword','staff']):
-                        command(f'replaceitem block 13 65 18 slot.container {i} me3a:{key}')
-                    command('replaceitem block 13 65 18 slot.container 6 minecraft:oak_boat')
-                command('testfor @e')
-                if not proof:
-                    # Probe vanilla equipment slots in a disposable copy. The stand
-                    # is outside the resident census and removed before every save.
-                    command('summon armor_stand KitTest 0 65 6')
-                    stand='@e[type=armor_stand,name=KitTest]'
-                    gear={'head':'citadel_helm','chest':'citadel_mail','legs':'citadel_tassets','feet':'citadel_boots'}
-                    for slot,item in gear.items():
-                        command(f'replaceitem entity {stand} slot.armor.{slot} 0 me3a:{item}')
-                    for slot,item in gear.items():
-                        command('testfor @e[type=armor_stand,hasitem={item=me3a:'+item+',location=slot.armor.'+slot+'}]')
-                    for slot in gear:
-                        command(f'replaceitem entity {stand} slot.armor.{slot} 0 air')
-                    command('kill '+stand)
+                    for idx,(x,z) in enumerate([(0,0)] if proof else [(0,0),(64,-80),(240,0),(432,0),(384,16),(-64,48),(104,0),(702,-32),(936,-20),(1008,0)]):
+                        command(f'tickingarea add circle {x} 65 {z} {4 if idx>=8 else 2} a{idx}')
+                    time.sleep(4 if proof else 10)
+                    command('testforblock 0 62 6 gold_block')
+                    command('testforblock 0 65 6 air')
+                    if proof:
+                        for x,z,b in [(-16,-16,'oak_planks'),(16,-16,'spruce_planks'),(16,16,'brick_block'),(-16,16,'stone_bricks')]:
+                            command(f'testforblock {x} 69 {z} {b}')
+                    else:
+                        for x,y,z,b in [(0,65,17,'warped_door'),(1,66,17,'me3a:arch_e'),(-2,65,18,'me3a:herbs'),(-13,65,21,'me3a:hearth'),(104,64,0,'oak_log'),(239,64,0,'spruce_planks'),(429,65,-17,'spruce_door'),(702,92,-32,'me3a:star_tile'),
+                            (938,79,0,'quartz_block'),(940,99,-53,'water'),(938,64,0,'water'),
+                            (935,79,-38,'quartz_block'),(1008,81,28,'me3a:starwheel'),(1008,80,33,'me3a:velvet'),
+                            (988,83,22,'bookshelf'),(981,80,-21,'anvil'),(1042,80,-21,'bed'),
+                            (980,80,31,'me3a:reading_desk'),(1036,81,28,'me3a:starwheel')]:
+                            command(f'testforblock {x} {y} {z} {b}')
+                        for i,key in enumerate(['atlas','light','ring','knife','sword','staff']):
+                            command(f'replaceitem block 13 65 18 slot.container {i} me3a:{key}')
+                        command('replaceitem block 13 65 18 slot.container 6 minecraft:oak_boat')
+                    command('testfor @e')
+                    if not proof:
+                        # Probe vanilla equipment slots in a disposable copy. The stand
+                        # is outside the resident census and removed before every save.
+                        command('summon armor_stand KitTest 0 65 6')
+                        stand='@e[type=armor_stand,name=KitTest]'
+                        gear={'head':'citadel_helm','chest':'citadel_mail','legs':'citadel_tassets','feet':'citadel_boots'}
+                        for slot,item in gear.items():
+                            command(f'replaceitem entity {stand} slot.armor.{slot} 0 me3a:{item}')
+                        for slot,item in gear.items():
+                            command('testfor @e[type=armor_stand,hasitem={item=me3a:'+item+',location=slot.armor.'+slot+'}]')
+                        for slot in gear:
+                            command(f'replaceitem entity {stand} slot.armor.{slot} 0 air')
+                        command('kill '+stand)
                 command('tickingarea remove_all')
                 time.sleep(2)
                 command('stop')
@@ -81,7 +111,15 @@ max-threads=2
 
         text=log.read_text()
         assert 'ERROR]' not in text and 'Quit correctly' in text
-        assert text.count('Successfully found the block at')==(6 if proof else 10)
+        if run==2:
+            report=[line for line in text.splitlines() if 'PROBE ' in line or 'Quit correctly' in line or 'Version: ' in line]
+            print(*report,sep='\n')
+            assert f"PROBE ROUTE positions={len(walk)} rooms={len(rooms)} stops={len(atlas['waypoints'])} storedResidents={len(atlas['residents'])} " in text
+            assert 'differences=0' in text and 'PROBE WALK' in text
+            assert 'PROBE BARREL me3a:citadel_helm me3a:citadel_mail me3a:citadel_tassets me3a:citadel_boots me3a:hill_mantle me3a:forge_braids me3a:vale_circlet' in text
+            Path('docs/checks/bds-0.2.0-probe.txt').write_text('\n'.join(report)+'\n')
+            continue
+        assert text.count('Successfully found the block at')==(6 if proof else 21)
         if proof:
             assert 'Found Aster' in text
         else:

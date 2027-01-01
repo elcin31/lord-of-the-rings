@@ -62,6 +62,7 @@ def halls(w):
             for t in (0,depth):
                 box(-7,1,t,7,H,t,'calcite')
                 face=-1 if t==0 else depth+1
+                box(-6,H-1,face,6,H-1,face,'quartz_block')
                 for u in (-6,-2,2,6):
                     post(u,face,H-1)
                     box(u,1,t,u,H-1,t,'quartz_pillar')
@@ -75,6 +76,7 @@ def halls(w):
                     if centre or t==depth:
                         put(centre,1,face,'me3a:planter')
                         put(centre,H-3,face,'me3a:pendant')
+                        put(centre,H-2,face,'dark_prismarine')
                 # Latticed gables, stepped white ribs and narrow spires.
                 for u in range(-6,7):
                     ridge=7-abs(u)
@@ -101,6 +103,34 @@ def halls(w):
                 put(s*2,2,-3,'lantern')
                 put(s,3,-1,'quartz_stairs',weirdo_direction=int(s>0),upside_down_bit=True)
                 put(s*2,4,-1,'me3a:wisteria')
+            # A projecting porch under the central gable, with a second
+            # tracery arch, crossing beams, pendants and green pennants.
+            put(0,5,-1,'quartz_pillar')
+            for side in (-1,1):
+                put(2*side,5,-1,'quartz_pillar')
+                if role in ('council','feast','archive','sky'):
+                    for v in range(2,depth-1,4):
+                        for j in range(3):
+                            put(side*(6-j),H-2+j,v,'stripped_oak_log')
+            if role=='council':
+                for side in (-1,1):
+                    post(side*3,-5,7)
+                    box(side*3,8,-5,side*3,8,-1,'quartz_block')
+                    for j in range(4):
+                        u=(3-j)*side
+                        box(u,8+j,-5,u,8+j,-1,'oxidized_cut_copper')
+                        put(u,8+j,-6,'quartz_block')
+                        put(u,7+j,-5,'quartz_stairs',weirdo_direction=int(side>0),upside_down_bit=True)
+                    box(side*6,4,-2,side*6,9,-2,'green_wool')
+                    put(side*6,6,-2,'me3a:rosette')
+                    put(side*6,10,-2,'stripped_oak_log')
+                    put(side*6,3,-2,'me3a:wisteria')
+                put(0,9,-5,'me3a:rosette')
+                put(0,8,-5,'me3a:pendant')
+            elif role in ('feast','archive'):
+                for u in (-6,-4,4,6):put(u,H-2,-2,'me3a:wisteria')
+                box(-6,H-1,-2,6,H-1,-2,'dark_prismarine')
+                for u in (-6,-2,2,6):put(u,H-1,-2,'quartz_block')
             # Both directions of the gallery remain passable from the terrace.
             for y in (1,2):put(0,y,0,'birch_door',upper_block_bit=y==2,
                                **{'minecraft:cardinal_direction':'south' if direction>0 else 'north'})
@@ -133,6 +163,14 @@ def halls(w):
                     furnish(3*s,1,depth-1,'cartography_table')
                     furnish(3*s,2,depth-1,'me3a:folio')
             if role=='council':
+                # Central crown of lights and a mosaic under the council ring.
+                for u in range(-5,6):
+                    for v in range(-5,6):
+                        if 13<=u*u+v*v<=18:put(u,0,10+v,'prismarine_bricks')
+                        if 7<=u*u+v*v<=11:put(u,H-4,10+v,'stripped_oak_log')
+                for u,v in ((-3,0),(3,0),(0,3),(0,-3)):
+                    box(u,H-3,10+v,u,H-1,10+v,'quartz_pillar')
+                    put(u,H-5,10+v,'me3a:pendant')
                 for u,v in [(0,5),(-3,6),(3,6),(-4,8),(4,8),(-4,12),(4,12),(-3,14),(3,14),(0,15)]:
                     furnish(u,1,v,'me3a:velvet')
                 for u in (-1,0,1):

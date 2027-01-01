@@ -160,6 +160,7 @@ def verify(vox,names,actors):
     target([938,80,0],'Bruinen crossing',east)
     target([1008,80,0],'Rivendell arrival',east)
     target([904,80,-38],'Western lookout')
+    target([1008,85,44],'Garden gallery')
     target([12,65,18],'Citadel kit barrel access')
     point=(1008-x0,-z0,80); path=[]
     while point in east:

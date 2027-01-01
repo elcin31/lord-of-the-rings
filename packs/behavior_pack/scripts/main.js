@@ -36,7 +36,7 @@ async function atlas(player) {
       player.sendMessage(message("wait"));
       return;
     }
-    player.teleport(dest, {dimension:d,rotation:{x:0,y:selection===7||selection===1||selection===2?180:0}});
+    player.teleport(dest, {dimension:d,rotation:{x:0,y:[1,2,7,9,11].includes(selection)?180:0}});
   } catch (e) {console.warn("ME3A atlas: "+e);}
 }
 
