@@ -11,6 +11,16 @@ x0,z0,*_=json.load(open('docs/WORLD_ATLAS.json'))['bounds']
 shot=sys.argv[-1]
 # Camera coordinates use the world X, Y, Z axes.
 cam,target,wide,span,top,lens={
+ 'cone':((2747,155,1228),(2701,91,1281),106,105,126,25),
+ 'spire':((2770,102,1128),(2840,93,1198),70,102,126,22),
+ 'greenfire':((2440,91,1514),(2430,83,1450),68,85,114,22),
+ 'stairsdark':((2465,111,1500),(2500,97,1452),67,66,125,22),
+ 'archive':((2840.5,87.6,1194.3),(2839,87.5,1205),11,14,94,20),
+ 'warroom':((2841,97,1206),(2840,97,1195),12,16,104,19),
+ 'cavern':((2500,57.4,1520.1),(2500,58,1534),17,19,76,17),
+ 'rim':((2715,135,1266),(2700,103,1284),55,56,126,27),
+ 'quays':((2232,90,1183),(2241,70,1226),75,60,101,25),
+ 'sails':((2245,74,1224),(2266,70,1237),45,43,98,22),
  'morannon':((2390,78,890),(2401,82,940),86,64,126,24),
  'udun':((2560,90,1042),(2515,72,1020),66,64,120,23),
  'foundry':((2531,69.1,1018),(2530,69,1007),12,16,79,20),
@@ -51,6 +61,9 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
 sc.render.engine='CYCLES';sc.cycles.samples=8 if shot in ("city","anduin","courtwhite","mark","moot","mead","plains") else 12;sc.cycles.max_bounces=3
 sc.cycles.use_denoising=False
+if shot in ('cone','rim','spire','greenfire','stairsdark','archive','warroom','cavern'):
+    sc.cycles.samples=6
+    sc.cycles.use_denoising=False
 sc.render.resolution_x=1200;sc.render.resolution_y=720;sc.render.resolution_percentage=100
 sc.world=bpy.data.worlds.new('Sky');sc.world.use_nodes=True
 sky=sc.world.node_tree.nodes.get('Background')
@@ -89,10 +102,11 @@ models={}
 for p in Path('packs/resource_pack/models/blocks').glob('*.geo.json'):
     models[p.stem.split('.')[0]]=json.load(open(p))['minecraft:geometry'][0]['bones'][0]['cubes']
 palette='744526 ae6e3c eebc59 435931 8d2e31 e5d8aa 8ca7a5 344e4f e8a12c aa572a d98b91 274731 dcd5c7 71933d 452924 785386'.split()
+directions={(x,y,z):f for path in ('build/stairs.json','build/southstairs.json') for x,y,z,f in json.load(open(path))}
 rng=random.Random(3018)
 tx,ty,tz=map(int,target)
-underground=shot in ('foundry','pillars','forge','bridge','throne','study','crystal','thronewhite')
-bottom={'thronewhite':94,'study':95,'crystal':53,'throne':82,'bridge':-7,'pillars':44,'forge':44}.get(shot,60)
+underground=shot in ('archive','warroom','cavern','foundry','pillars','forge','bridge','throne','study','crystal','thronewhite')
+bottom={'cavern':52,'archive':84,'warroom':94,'thronewhite':94,'study':95,'crystal':53,'throne':82,'bridge':-7,'pillars':44,'forge':44}.get(shot,60)
 if underground:
     sc.view_settings.exposure=1.1
     sky.inputs[1].default_value=.009
@@ -165,7 +179,9 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,bottom+
         cube(x+.47,y,z+.47,.08,1,.08,'654323');cube(x,y+.52,z+.44,1,.5,.12,'b1854d')
     elif name.endswith('_stairs') and name.startswith(('oxidized','quartz','dark_prismarine','birch','stone_brick')):
         cube(x,y,z,1,.5,1,col,q)
-        cube(x+(.5 if names[vox[ix+1,jz,ky+1]].endswith('_stairs') else 0),y+.5,z,.5,.5,1,col,q)
+        direction=directions.get((x,y,z))
+        if direction in (2,3):cube(x,y+.5,z+(.5 if direction==2 else 0),1,.5,.5,col,q)
+        else:cube(x+(.5 if direction==0 or (direction is None and names[vox[ix+1,jz,ky+1]].endswith('_stairs')) else 0),y+.5,z,.5,.5,1,col,q)
     elif name in ['glass','white_stained_glass'] and shot in ('council','library'):
         cube(x+.435,y,z+.45,.13,1,.1,col)
         cube(x,y+.43,z+.45,1,.1,.1,col)
@@ -175,7 +191,7 @@ for i,j,k in np.argwhere(vox[tx-wide-x0:tx+wide-x0,tz-span-z0:tz+span-z0,bottom+
         cube(x,y,z,1,rng.uniform(.45,.93),1,col,q)
     else:
         height=.06 if name.endswith('_carpet') else .5 if name.endswith(('_slab','bed')) else 1
-        cube(x,y,z,1,height,1,col,q,3 if name=='lava' else 1.1 if name=='magma' else 2 if name=='sea_lantern' else 1.6 if name=='hearth' else .45 if name.endswith('glass') else 0)
+        cube(x,y,z,1,height,1,col,q,3 if name=='lava' else 1.1 if name=='magma' else 2 if name in ('sea_lantern','fen_tile') else 1.6 if name=='hearth' else .45 if name.endswith('glass') else 0)
 mesh=bpy.data.meshes.new('Exported blocks')
 mesh.from_pydata(vertices,[],faces)
 for idx,ma in mats.values():mesh.materials.append(ma)

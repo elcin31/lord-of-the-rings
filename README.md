@@ -1,18 +1,20 @@
 # MIDDLE-EARTH · THE THIRD AGE
-**0.4.0 · Через Фангорн и Рохан в Хельмову Падь и Изенгард** / Minecraft Bedrock 26.70
+**0.5.0 · Из Рохана через Гондор в Мордор** / Minecraft Bedrock 26.70
 
-Неофициальная карта для свободного исследования в Creative. Откройте **MCWORLD** и идите от Бэг-Энда через Бри и Ривенделл на перевал Карадрас. Спуск от озера ведёт в вырубленные под горой залы Мории. За восточными вратами дорога пересекает ручей и поднимается в золотые кроны. От наземной развилки Лотлориэна путь на юг теперь ведёт к энту, конным дворам Рохана и двум крепостям. Полёт и бой по желанию.
+Неофициальная авторская карта для свободного исследования в Creative. Откройте **MCWORLD**. От Бэг-Энда можно пройти пешком через Морию к Рохану, подняться в Белую башню и выйти к кратеру через Чёрные врата или Кирит-Унгол. Атлас доступен сразу. Сюжетных замков, добычи ресурсов и обязательных боёв нет.
 
-![Золотой Чертог. Blender по блокам из MCWORLD](docs/previews/mead.jpg)
+| Белый город | Тёмная башня |
+|---|---|
+| ![Минас-Тирит](docs/previews/city.jpg) | ![Барад-дур](docs/previews/spire.jpg) |
 
-*Проекция экспортированного мира в Blender. Клиентских снимков пока нет.*
+*Рендеры Blender по данным LevelDB. На клиенте изображение будет отличаться.*
 
 | Скачать | Назначение |
 |---|---|
-| **[Мир MCWORLD](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0/MiddleEarth-0.4.0.mcworld)** | Для игры. Включает карту, скрипты, модели, текстуры и оба пакета |
-| [Аддон MCADDON](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0/MiddleEarth-0.4.0.mcaddon) | Для использования предметов, декора и существ в другом мире |
-| [Скины MCPACK](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0/MiddleEarth-0.4.0-Skins.mcpack) | 13 самостоятельных классических обликов |
-| [SHA256SUMS](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0/SHA256SUMS) | Контрольные суммы трёх файлов |
+| **[Мир MCWORLD](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/45afa29f4b5485c5b6664eeaceeecf92cfbe7704/releases/0.5.0/MiddleEarth-0.5.0.mcworld)** | Для игры. Включает карту, скрипты, модели, текстуры и оба пакета |
+| [Аддон MCADDON](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/45afa29f4b5485c5b6664eeaceeecf92cfbe7704/releases/0.5.0/MiddleEarth-0.5.0.mcaddon) | Для использования предметов, декора и существ в другом мире |
+| [Скины MCPACK](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/45afa29f4b5485c5b6664eeaceeecf92cfbe7704/releases/0.5.0/MiddleEarth-0.5.0-Skins.mcpack) | 13 самостоятельных классических обликов |
+| [SHA256SUMS](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/45afa29f4b5485c5b6664eeaceeecf92cfbe7704/releases/0.5.0/SHA256SUMS) | Контрольные суммы трёх файлов |
 
 ### Вход в мир
 1. Сохраните MCWORLD. На Android в «Файлах» выберите «Открыть с помощью Minecraft», на Windows откройте файл двойным щелчком через Minecraft for Windows. Проверьте, что браузер сохранил расширение `.mcworld`.
@@ -34,52 +36,25 @@
 * Южнее большого моста на `1510 67 996` выбирайте юг к Медусельду или запад к крепостям. У загонов на `1497 67 1010` и `1558 67 1103` ищите Зарю и Сокола. В бочке караульной `1493 67 1105` лежит носимый гребень всадника. На вершине холма за площадью Эдораса `1510 85 1190` стоит Золотой Чертог.
 * От развилки Вестфолда `1280 67 996` идите на юг через ворота. Внутри крепости лестницы слева и справа поднимаются на Длинную стену. За двором спускайтесь к Агларонду. В западной стене у воды есть проход в кладовую.
 * Для Изенгарда вернитесь к развилке, идите на запад до X 1240 и поворачивайте на север. Внутри Ортханка лестница находится справа от входа, у восточной стены. На площадках разворачивайтесь до выхода на крышу.
-* Импортируйте 0.4.0 как отдельный мир. Персональные правки старого сохранения автоматически не переносятся. UUID сохранены. 13 скинов из 0.2.0 устанавливать заново не нужно.
 
-[Сравнение версий и образы жителей](docs/COMPARISON.md) · [Результаты тестов](docs/REPORT.md) · [Предыдущий выпуск](releases/0.3.0) · [Чекпойнт до постройки крепостей](checkpoints/0.3.1)
+### Дорога на восток
 
-На Linux Bedrock Dedicated Server прошли проверки прежних и новых маршрутов после сохранения, а также переходов в ранее выгруженные чанки. Клиентский импорт, визуальная проверка в игре, кооператив и производительность на телефоне остаются открытыми. Сохраните отдельную копию перед редактированием мира в Creative.
+* От конюшен Эдораса идите на восток по Z 996. От Пеленнора на `2020 67 1370` на юг поднимаются четыре террасы. В караульной на `2000 77 1454` лежит венец. Из тронного зала поднимайтесь по лестницам на востоке до площадки Y 117.
+* От Пеленнора идите на восток к руинам Осгилиата. Перейдите Андуин. У убежища в Итилиэне следуйте на восток до X 2408, затем к северу на Z 1480. На развилке выберите одну из двух дорог.
+* **Северная дорога** проходит рядом с затоном Андуина. Идите до Z 884, поверните к Чёрным вратам, а за ними к Удуну. Забрало плавильщика лежит в бочке `2531 67 1007`. Дальше на восток и на юг до Горгорота.
+* **Восточная дорога** проходит мимо Минас-Моргула и заставы Кирит-Унгол. У заставы справа спуск в логово. Касание звезды `2502 55 1522` вызывает Опаловую пряху. Для завершения коснитесь звезды повторно или выйдите из зала. Путь к башне идёт в обход пещеры.
+* На `2592 67 1180` обе дороги встречаются. На востоке по X 2700 сверните к югу на лестницу кратера либо продолжайте через мост к Барад-дуру. Для подъёма на крышу чередуйте пролёты на востоке башни.
 
-[Отчёт и ограничения](docs/REPORT.md) · [Атлас](docs/WORLD_ATLAS.md) · [Все планы помещений](docs/Interiors.png) · [Реестр](docs/BUILDING_REGISTER.json) · [Изобразительные решения](docs/ART_BIBLE.md) · [Сборка](docs/BUILD.md) · [Полное ТЗ](docs/MIDDLE-EARTH-TZ-RU.md) · [Источники](ASSET_CREDITS.md)
+Импортируйте 0.5.0 отдельным миром. Сохраните прежний мир для доступа к своим постройкам. Автоматического переноса правок нет.
 
-![Проверенный путь от Шира до Эдораса, проекция LevelDB](docs/Map.png)
+[Отчёт и ограничения](docs/REPORT.md) · [Атлас и координаты](docs/WORLD_ATLAS.md) · [Сравнение версий](docs/COMPARISON.md) · [Планы](docs/Interiors.png) · [Сборка](docs/BUILD.md) · [Авторство](ASSET_CREDITS.md) · [Архив](releases)
 
-![Хельмова Падь и Ортханк в разрезе](docs/Towers.png)
+![Проверенные пути](docs/Map.png)
 
-![Разрез горы и маршруты на разных уровнях](docs/East.png)
+## English
 
-### Виды из экспортированной базы
-Виды получены в Blender по блокам из MCWORLD. Мельница, Бри, разрез и Заверть показаны по версии 0.1.0. Материалы и освещение упрощены, жителей в кадре нет. Клиентских скриншотов пока нет.
+Open **MCWORLD** in Minecraft Bedrock 26.70. The Creative world includes its own packs. A fresh import does not migrate your edits. Keep the previous save. MCADDON supplies content for another world. MCPACK contains thirteen optional Classic skins.
 
-| Фангорн | Рохан | Медусельд |
-|---|---|---|
-| ![Круг](docs/previews/moot.jpg) | ![Мост](docs/previews/plains.jpg) | ![Трон](docs/previews/throne.jpg) |
-| ![Ворота](docs/previews/fort.jpg) | ![Агларонд](docs/previews/crystal.jpg) | ![Ортханк](docs/previews/orthanc.jpg) |
+Start at Bag End, use the atlas or follow the road. Go east from the Edoras stables to the four terraces of Minas Tirith. Cross Osgiliath into Ithilien. At X 2408, Z 1480, go north for the river quays and Black Gate or east for Minas Morgul and Cirith Ungol. The cave trial is optional. Tap the star at X 2502, Y 55, Z 1522 to start or stop it. From Gorgoroth take the stairs south at X 2700, Z 1180 to the crater, or continue east to the tower. The entire route is open without combat.
 
-| Карадрас | Вход в гору | Мост |
-|---|---|---|
-| ![Тропа](docs/previews/caradhras.jpg) | ![Арка](docs/previews/gate.jpg) | ![Пропасть](docs/previews/bridge.jpg) |
-| ![Лестница](docs/previews/steps.jpg) | ![Кроны](docs/previews/gold.jpg) | ![Зал встречи](docs/previews/welcome.jpg) |
-
-| Бэг-Энд | Мельница | Бри |
-|---|---|---|
-| ![Вход](docs/previews/bag.jpg) | ![Мельница](docs/previews/mill.jpg) | ![Таверна](docs/previews/bree.jpg) |
-| ![Разрез норы](docs/previews/home.jpg) | ![Очаг](docs/previews/hall.jpg) | ![Вершина](docs/previews/watch.jpg) |
-
-| У Бруинена | Долина |
-|---|---|
-| ![Мосты](docs/previews/falls.jpg) | ![Дом](docs/previews/valley.jpg) |
-| ![Библиотека](docs/previews/library.jpg) | ![Совет](docs/previews/council.jpg) |
-
-![Южные обитатели из встроенного RP 0.4.0](docs/skins/south.png)
-
-![Офлайн-проекция экипировки из RP](docs/skins/armour.png)
-
-### English quick start
-Open the **MCWORLD** download above with Minecraft Bedrock 26.70 using Files on Android or Minecraft for Windows on desktop. After import, select the new world under Play → Worlds. Creative mode, the terrain and both packs are included. Keep a backup before editing. Spawn is at `0 65 6`. Allow about two seconds for the kit. Use the atlas in the air or walk east along the road. Bag End is at `0 65 17`, Bree at `430 65 0`, Weathertop at `702 93 -32` and Rivendell at `1008 80 0`. Hold the atlas near eastern junctions for local directions. Walk up to Caradhras at `1175 111 21`, go down through the West Gate at `1268 71 48` and cross the chasm at `1434 35 48` or use the north bypass at Z 25. Beyond the East Gate and stream, climb to the tree platforms at `1619 87 48`. To start or cancel an optional encounter, use the rosette at `1403 35 75` in the side court. Creative immunity remains active. Open the kitchen barrel at `13 65 18` for the four-piece Citadel set and three accessories. Move items between your inventory and the matching armour slots to equip or remove them. Import 0.4.0 as a new world. Player edits do not migrate.
-
-For the new southern branch, start at `1576 67 58` near the foot of the Lórien stairs. Travel south to meet Burl in Fangorn. Reach the Rohan crossroads at `1510 67 996`. Ride south to Edoras or turn west and follow the road to `1280 67 996`. Keep south to reach the wall and caves. Head west to X 1240, then north for Isengard. The horse crest is in the guardhouse barrel at `1493 67 1105`. The two Rohan horses spawn saddled. Steering and UI need client testing.
-
-To use the content in a separate world, open the **MCADDON** and activate its resource and behavior packs. The geography, automatic cast and atlas destinations belong to the MCWORLD. To try the optional **MCPACK**, open it with Minecraft, then look in Dressing Room → Classic Skins. Where local skin import is available, choose a Classic 64×64 PNG from the skins directory. Platform restrictions may apply.
-
-The route extends from the Shire through Moria to Lothlórien. Two dedicated-server loads and an instrumented third boot passed. Client import, UI, visuals, touch controls, co-op and mobile performance still need device tests. An unofficial fan project, unaffiliated with Mojang, Microsoft or the rights holders.
+Validated against Linux Bedrock Dedicated Server 1.26.70.3 and the exported LevelDB. Client import, UI, two real players, Android and Windows performance remain unverified. These are offline Blender views.

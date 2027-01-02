@@ -1,0 +1,15 @@
+# 0.4.0 · Из Лотлориэна в Вестфолд
+
+[**Скачать MCWORLD**](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0/MiddleEarth-0.4.0.mcworld) · [MCADDON](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0/MiddleEarth-0.4.0.mcaddon) · [MCPACK](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0/MiddleEarth-0.4.0-Skins.mcpack) · [SHA256SUMS](https://raw.githubusercontent.com/elcin31/lord-of-the-rings/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0/SHA256SUMS)
+
+**Для игры откройте MCWORLD в Minecraft Bedrock 26.70.** Карта, скрипты, модели, текстуры и оба пакета уже внутри. Это отдельный импорт. Изменения игрока в предыдущей карте не переносятся. В MCPACK сохранены все 13 обликов Classic.
+
+От наземной развилки Лотлориэна `1576 67 58` идите на юг к энту и через мост к фермам. У развилки `1510 67 996` южная дорога поднимается к Медусельду. У западной караульной в бочке `1493 67 1105` лежит гребень всадника. Ищите двух осёдланных лошадей у загонов.
+
+Западная дорога от ферм ведёт к Вестфолду. На `1280 67 996` сверните на юг к Длинной стене и пещерам Агларонда. Чтобы попасть в Изенгард, идите на запад до X 1240 и поворачивайте на север. Внутри Ортханка лестница справа от входа. На крышу можно подняться без полёта. Все 37 остановок атласа открыты сразу.
+
+**Проверка скачанного файла.** На официальном Linux BDS 1.26.70.3 проверены переходы в четыре ранее выгруженные области и чтение после перезапуска. В старом мире сверены 128 помещений, на юге проверены 24 новые цели в помещениях и пути к ним. На стыке проверены 29 позиций в обе стороны. Тест переходов использовал стойку для брони. Клиентский импорт, управление с устройства, совместная игра и FPS пока не проверены. Изображения рассчитаны вне игры.
+
+[Карта](https://github.com/elcin31/lord-of-the-rings/blob/ef2214b7c83a8e66440012a0aece0f7bb75a7e4c/docs/Map.png) · [Разрез](https://github.com/elcin31/lord-of-the-rings/blob/ef2214b7c83a8e66440012a0aece0f7bb75a7e4c/docs/Towers.png) · [Сравнение и рендеры](https://github.com/elcin31/lord-of-the-rings/blob/ef2214b7c83a8e66440012a0aece0f7bb75a7e4c/docs/COMPARISON.md) · [Отчёт](https://github.com/elcin31/lord-of-the-rings/blob/ef2214b7c83a8e66440012a0aece0f7bb75a7e4c/docs/REPORT.md) · [Код](https://github.com/elcin31/lord-of-the-rings/tree/ef2214b7c83a8e66440012a0aece0f7bb75a7e4c) · [Архивы](https://github.com/elcin31/lord-of-the-rings/tree/1866eb85af637d3b2e5654b24f596d5cad1ea96d/releases/0.4.0)
+
+**English.** Open MCWORLD as a new Creative world in Bedrock 26.70. Both packs are embedded. Player edits do not migrate. Head south from Lórien through Fangorn. From the Rohan farms continue south to Edoras or turn west for Helm’s Deep and Isengard. Server checks cover the online download, cold destinations and reload. Client controls, devices, multiplayer and frame rates remain untested.

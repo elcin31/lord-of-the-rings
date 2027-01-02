@@ -1,0 +1,17 @@
+southern doors 26
+chunks 7045 biomes Counter({3: 2779, 1: 2443, 4: 1321, 29: 306, 7: 196}) states 247 actors Counter({'Barrel': 521, 'Bed': 164, 'Sign': 105, 'Campfire': 35, 'BlastFurnace': 24, 'Smoker': 18})
+furthest X 1683
+road steps 1886 buildings 98 rooms 185 errors 0
+stair blocks 3772 Moria steps 68
+Local bidirectional walks {'west stairs': 18, 'east stairs': 18, 'wall': 109, 'horn': 58, 'treasury': 81, 'orthanc': 96, 'ring stair 1224': 16, 'ring stair 1256': 16, 'fork': 273, 'horses': 168, 'Rohan to Pelennor': 916, 'four terraces': 140, 'white tower': 53, 'crossing': 100, 'river road': 484, 'Ithilien north': 814, 'the gate': 216, 'Udun': 148, 'watch 2377': 56, 'watch 2415': 56, 'upper quays': 107, 'slipway': 48, 'Morgul': 102, 'Cirith Ungol': 126, 'web cave': 51, 'road above the den': 142, 'south pass': 368, 'Udun road': 212, 'ash bridge': 248, 'crater': 95, 'dark tower': 102}
+South survey 20374 samples 151 landings / entrances / room targets, saddle steps 1332
+placed 258198724 custom 138302
+CRC, SHA256, UUIDs, embedded packs, manifests, registries, skins, UV bounds, localization: OK
+files 312 108 193 19 definitions 100 models 81 labels 263
+0.4.2 regression: pack and module UUIDs, 13 skins, 10 retained attachables, previous entities, animations, atlas and spawns retained
+blocks, items, entities, clips: 56 16 28 14
+upper basin lava sources 3767 hot blocks 6006
+contained sources 5176
+road samples clear of nearby heat 3939 3x3 clear landings 20
+room contents [('claw0', 26, 6), ('claw1', 20, 6), ('fang0', 22, 6), ('fang1', 20, 6), ('ashbeds', 22, 6), ('casting', 29, 6), ('coffers', 26, 6), ('fen0', 17, 6), ('fen1', 41, 6), ('fen2', 17, 6), ('pass0', 20, 6), ('pass1', 22, 6), ('pass2', 26, 6), ('rations', 26, 6), ('dispatch', 32, 6), ('ashcourt', 49, 6), ('dur0', 34, 6), ('dur1', 20, 6), ('dur2', 41, 6), ('dur3', 33, 6), ('dur4', 17, 6), ('ferryman', 17, 4), ('rigging', 17, 4)]
+0.4.1 chunks unchanged 5744 edited at joins [(2352, 1504), (2368, 1504), (2384, 1504)]

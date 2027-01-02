@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw
 from portraits import classic,draw_model,sheet,overlay,font,OUTPUT
 
 east='--east' in sys.argv
-with zipfile.ZipFile('dist/MiddleEarth-0.4.0.mcworld' if '--south' in sys.argv else 'releases/0.3.0/MiddleEarth-0.3.0.mcworld' if east else 'releases/0.2.0/MiddleEarth-0.2.0.mcworld') as arc:
+with zipfile.ZipFile('dist/MiddleEarth-0.5.0.mcworld' if '--shadow' in sys.argv else 'releases/0.4.0/MiddleEarth-0.4.0.mcworld' if '--south' in sys.argv else 'releases/0.3.0/MiddleEarth-0.3.0.mcworld' if east else 'releases/0.2.0/MiddleEarth-0.2.0.mcworld') as arc:
     prefix='resource_packs/ME3A/'
     rp={p[len(prefix):]:arc.read(p) for p in arc.namelist() if p.startswith(prefix)}
 def obj(path):return json.loads(rp[path])
@@ -113,7 +113,7 @@ def south_detail():
     im,d=sheet(4,2,'Гребень всадника и энт   /   0.4.0','Сверху Classic и шлем из RP     •     Снизу расчёт двух клипов Кряжа     •     Вне Minecraft')
     desc,png,bones=load('horse_crest',True)
     texture=png.convert('RGBA')
-    with zipfile.ZipFile('dist/MiddleEarth-0.4.0-Skins.mcpack') as arc:
+    with zipfile.ZipFile('releases/0.4.0/MiddleEarth-0.4.0-Skins.mcpack') as arc:
         skin=Image.open(io.BytesIO(arc.read('watch.png')))
         texture.paste(skin,(0,0))
     helmet=pose(bones)
@@ -128,7 +128,33 @@ def south_detail():
         plate(im,d,png,boxes,i,1,39,('Покой' if i<2 else 'Шаг')+'   /   '+str(i%2+1),scale)
     im.save(OUTPUT/'south-detail.png')
 
+def shadow():
+    im,d=sheet(5,2,'Гондор и Мордор   /   рост и силуэт','MCWORLD 0.5.0    •    Проекции реальных геометрий и текстур RP    •    Передний и задний ракурс вне игры')
+    for i,(key,title) in enumerate([('warden','Страж'),('illuminator','Переписчица'),('smelter','Плавильщик'),
+                                     ('reedguard','Болотный страж'),('spindle','Опаловая пряха')]):
+        desc,png,bones=load(key)
+        for j,yaw in enumerate((30,210)):
+            plate(im,d,png,pose(bones),i,j,yaw,title,6.1 if key=='spindle' else 7.7)
+    im.save(OUTPUT/'shadow.png')
+    im,d=sheet(4,2,'Забрало и пряха   /   рельеф и шаг','MCWORLD 0.5.0    •    Верхний ряд показывает слот головы    •    Нижний ряд рассчитан по выражениям анимации RP')
+    _,png,bones=load('slag_mask',True)
+    texture=png.convert('RGBA')
+    with zipfile.ZipFile('dist/MiddleEarth-0.5.0-Skins.mcpack') as arc:
+        texture.paste(Image.open(io.BytesIO(arc.read('watch.png'))),(0,0))
+    for i,yaw in enumerate([28,208,28,208]):
+        plate(im,d,texture,classic()+([] if i<2 else pose(bones)),i,0,yaw,'Classic' if i<2 else 'Classic + забрало',7.9)
+    desc,png,bones=load('spindle')
+    for i,(t,distance) in enumerate([(0,0),(.7,0),(0,90/102),(0,270/102)]):
+        clip=desc['animations']['idle' if i<2 else 'walk']
+        result=plate(im,d,png,pose(bones,clip,t,distance),i,1,39,('Покой' if i<2 else 'Шаг')+'   /   '+str(i%2+1),6.1)
+        if i%2:assert result.tobytes()!=prior
+        prior=result.tobytes()
+    im.save(OUTPUT/'shadow-detail.png')
+
 if __name__=='__main__':
+    if '--shadow' in sys.argv:
+        shadow()
+        sys.exit()
     if '--south' in sys.argv:south_detail()
     if east or '--south' in sys.argv:eastern('--south' in sys.argv)
     else:wardrobe();cast();walking()

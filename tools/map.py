@@ -16,7 +16,7 @@ def top(arr):
     hei=arr.shape[2]-1-np.argmax(arr[:,:,::-1]!=0,axis=2)
     return np.take_along_axis(arr,hei[:,:,None],axis=2)[:,:,0],hei
 def plotmap():
-    idx,y=top(vox[:,:448])
+    idx,y=top(vox[:1904,:448])
     pal=np.array([ImageColor.getrgb('#'+color(k)) for k in names])
     shade=np.clip(1+.059*(y-np.roll(y,1,1))+.045*(y-np.roll(y,1,0)),.68,1.30)
     a=np.clip(pal[idx]*shade[:,:,None],0,255).astype('uint8')
