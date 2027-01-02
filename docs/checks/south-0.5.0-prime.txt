@@ -1,0 +1,15 @@
+[2027-01-02 11:44:34:312 INFO] Version: 1.26.70.3
+[2027-01-02 11:44:44:327 INFO] Found Корица · Cinnamon, Тим · Tim, Ива · Ivy, Рябин · Rowan, Морошка · Cloudberry, Лист · Leaf, Смотритель · Keeper, Сажа · Cinder, Грач · Rook, Кремень · Flint, Клин · Wedge, Кряж · Burl, Заря · Dawn, Остролист · Holly, Лён · Flax, Чабрец · Thyme, Сокол · Hawk, Буря · Gale, Страж · Argent, Переписчица · Vellum, Пряности · Pepper, Знаменосец · Banner, Следопыт · Reed
+[2027-01-02 11:44:44:377 INFO] Successfully found the block at 1576,64,239.
+[2027-01-02 11:44:44:427 INFO] Successfully found the block at 1576,64,240.
+[2027-01-02 11:44:44:527 INFO] Replaced slot.armor.head slot 0 of RidingTest with 1 * item.me3a:horse_crest.name
+[2027-01-02 11:44:44:577 INFO] Found RidingTest
+[2027-01-02 11:44:44:627 INFO] Replaced slot.armor.head slot 0 of RidingTest with 1 * Air
+[2027-01-02 11:44:44:677 INFO] Replaced slot.armor.head slot 0 of RidingTest with 1 * item.me3a:swan_crown.name
+[2027-01-02 11:44:44:727 INFO] Found RidingTest
+[2027-01-02 11:44:44:777 INFO] Replaced slot.armor.head slot 0 of RidingTest with 1 * Air
+[2027-01-02 11:44:44:827 INFO] Replaced slot.armor.head slot 0 of RidingTest with 1 * item.me3a:slag_mask.name
+[2027-01-02 11:44:44:877 INFO] Found RidingTest
+[2027-01-02 11:44:44:927 INFO] Replaced slot.armor.head slot 0 of RidingTest with 1 * Air
+[2027-01-02 11:44:52:342 INFO] Found Паромщик · Keel, Смотритель · Rasp, Парусница · Luff, Смена · Soot, Весовщик · Scale, Литейщик · Dross, Страж ключа · Rill, Караульный · Flake, Ключник · Lock, Летописец · Silt, Гонец · Sable
+Quit correctly

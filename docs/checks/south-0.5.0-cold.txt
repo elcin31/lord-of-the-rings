@@ -1,0 +1,28 @@
+[2027-01-02 11:44:20:029 INFO] Version: 1.26.70.3
+[2027-01-02 11:44:24:769 WARN] [Scripting] DTEST LAND index=20 initial=false ok=true xyz=1619.5,87,48.5 yaw=-90
+[2027-01-02 11:44:25:119 WARN] [Scripting] DTEST LAND index=28 initial=false ok=true xyz=1510.5,85,1190.5 yaw=0
+[2027-01-02 11:44:25:469 WARN] [Scripting] DTEST LAND index=34 initial=false ok=true xyz=1240.5,67,907.5 yaw=-180
+[2027-01-02 11:44:25:869 WARN] [Scripting] DTEST LAND index=33 initial=false ok=true xyz=1280.5,57,1216.5 yaw=0
+[2027-01-02 11:44:26:220 WARN] [Scripting] DTEST LAND index=37 initial=false ok=true xyz=1800.5,67,1016.5 yaw=0
+[2027-01-02 11:44:26:570 WARN] [Scripting] DTEST LAND index=38 initial=false ok=true xyz=2020.5,67,1370.5 yaw=0
+[2027-01-02 11:44:26:769 WARN] [Scripting] DTEST LAND index=39 initial=false ok=true xyz=2020.5,67,1417.5 yaw=0
+[2027-01-02 11:44:26:971 WARN] [Scripting] DTEST LAND index=40 initial=false ok=true xyz=2020.5,77,1441.5 yaw=0
+[2027-01-02 11:44:27:169 WARN] [Scripting] DTEST LAND index=41 initial=false ok=true xyz=2020.5,87,1465.5 yaw=0
+[2027-01-02 11:44:27:369 WARN] [Scripting] DTEST LAND index=42 initial=false ok=true xyz=2020.5,97,1510.5 yaw=0
+[2027-01-02 11:44:27:572 WARN] [Scripting] DTEST LAND index=43 initial=false ok=true xyz=2020.5,117,1530.5 yaw=-180
+[2027-01-02 11:44:27:920 WARN] [Scripting] DTEST LAND index=44 initial=false ok=true xyz=2200.5,67,1510.5 yaw=-90
+[2027-01-02 11:44:28:169 WARN] [Scripting] DTEST LAND index=45 initial=false ok=true xyz=2240.5,67,1510.5 yaw=-90
+[2027-01-02 11:44:28:469 WARN] [Scripting] DTEST LAND index=46 initial=false ok=true xyz=2362.5,67,1512.5 yaw=0
+[2027-01-02 11:44:28:819 WARN] [Scripting] DTEST LAND index=47 initial=false ok=true xyz=2400.5,71,914.5 yaw=0
+[2027-01-02 11:44:29:019 WARN] [Scripting] DTEST LAND index=48 initial=false ok=true xyz=2377.5,91,940.5 yaw=0
+[2027-01-02 11:44:29:319 WARN] [Scripting] DTEST LAND index=49 initial=false ok=true xyz=2530.5,67,1030.5 yaw=-180
+[2027-01-02 11:44:29:621 WARN] [Scripting] DTEST LAND index=50 initial=false ok=true xyz=2426.5,67,1480.5 yaw=-180
+[2027-01-02 11:44:29:920 WARN] [Scripting] DTEST LAND index=51 initial=false ok=true xyz=2500.5,79,1480.5 yaw=-180
+[2027-01-02 11:44:30:220 WARN] [Scripting] DTEST LAND index=52 initial=false ok=true xyz=2592.5,67,1180.5 yaw=-90
+[2027-01-02 11:44:30:621 WARN] [Scripting] DTEST LAND index=53 initial=false ok=true xyz=2840.5,65,1180.5 yaw=0
+[2027-01-02 11:44:30:820 WARN] [Scripting] DTEST LAND index=54 initial=false ok=true xyz=2840.5,115,1200.5 yaw=0
+[2027-01-02 11:44:31:122 WARN] [Scripting] DTEST LAND index=55 initial=false ok=true xyz=2700.5,111,1275.5 yaw=0
+[2027-01-02 11:44:31:421 WARN] [Scripting] DTEST LAND index=56 initial=false ok=true xyz=2240.5,69,1220.5 yaw=0
+[2027-01-02 11:44:33:769 WARN] [Scripting] DTEST cleanup=0
+[2027-01-02 11:44:33:769 WARN] [Scripting] DTEST OK
+Quit correctly

@@ -1,0 +1,18 @@
+[2027-01-02 11:44:54:707 INFO] Version: 1.26.70.3
+[2027-01-02 11:45:08:218 WARN] [Scripting] DTEST MOUNT Заря · Dawn is_tamed,is_saddled,rideable,can_power_jump=[true,true,true,true] seats=1
+[2027-01-02 11:45:15:509 WARN] [Scripting] DTEST barrel=me3a:horse_crest
+[2027-01-02 11:45:31:141 WARN] [Scripting] DTEST PASS direction=1 checked=21
+[2027-01-02 11:45:31:141 WARN] [Scripting] DTEST PASS direction=-1 checked=21
+[2027-01-02 11:45:40:787 WARN] [Scripting] DTEST MOUNT Сокол · Hawk is_tamed,is_saddled,rideable,can_power_jump=[true,true,true,true] seats=1
+[2027-01-02 11:45:45:039 WARN] [Scripting] DTEST SEAM direction=1 checked=29
+[2027-01-02 11:45:45:040 WARN] [Scripting] DTEST SEAM direction=-1 checked=29
+[2027-01-02 11:45:50:287 WARN] [Scripting] DTEST tower=me3a:swan_crown
+[2027-01-02 11:45:56:734 WARN] [Scripting] DTEST SPINDLE initial=10 otherTrial=10 tagged=6 moved=2.40
+[2027-01-02 11:45:59:840 WARN] [Scripting] DTEST EAST direction=1 checked=29
+[2027-01-02 11:45:59:840 WARN] [Scripting] DTEST EAST direction=-1 checked=29
+[2027-01-02 11:46:03:586 WARN] [Scripting] DTEST visor=me3a:slag_mask
+[2027-01-02 11:46:08:835 WARN] [Scripting] DTEST LIGHT {"walks":{"min":7,"n":3095,"dark":0},"stairs":{"min":6,"n":2158,"dark":0},"Isengard":{"min":8,"n":6,"dark":0},"entrances":{"min":8,"n":59,"dark":0},"branch":{"min":10,"n":1660,"dark":0},"Helm":{"min":7,"n":8,"dark":0},"Rohan":{"min":9,"n":10,"dark":0},"riding":{"min":12,"n":778,"dark":0},"Gondor road":{"min":13,"n":1794,"dark":0},"Gondor":{"min":8,"n":9,"dark":0},"Mordor road":{"min":9,"n":2284,"dark":0},"Ithilien":{"min":11,"n":1,"dark":0},"Mordor":{"min":9,"n":21,"dark":0},"paddock":{"min":15,"n":78,"dark":0},"Fangorn":{"min":15,"n":317,"dark":0},"seam":{"min":13,"n":229,"dark":0},"Anduin":{"min":11,"n":2,"dark":0}}
+[2027-01-02 11:46:08:835 WARN] [Scripting] DTEST SOUTH samples=23956 stairStates=2366 pads=35 stored=28 movement={"elder":"0.33"} errors=0 []
+[2027-01-02 11:46:08:835 WARN] [Scripting] DTEST OK
+Quit correctly
+0/10 ticking areas in use.
