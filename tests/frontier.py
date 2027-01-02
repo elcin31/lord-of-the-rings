@@ -41,6 +41,8 @@ for kind,first,out in [('waypoints',22,'sites'),('residents',30,'actors')]:
     for i,rec in enumerate(atlas[kind][first:],first):
         x,y,z=rec['pos']
         band(x,z)[out].append(i)
+# Separate neighbouring probes so the previous area's unload cannot overlap a new read.
+order=sorted(bands.values(),key=lambda b:tuple(((t+16)//96)%3 for t in b['extent'][:2]))
 for phase in (['reload'] if '--reload' in sys.argv else ['cold','reload']):
     with tempfile.TemporaryDirectory(dir='build') as temp:
         root=Path(temp).resolve()
@@ -67,7 +69,7 @@ max-threads=2
         for step in (['cold'] if phase=='cold' else ['prime','reload']):
             if step!='prime':
                 scripts=folder/'behavior_packs/ME3A/scripts'
-                (scripts/'survey.js').write_text('export const cold='+json.dumps(step=='cold')+', batches='+json.dumps(list(bands.values()))+';')
+                (scripts/'survey.js').write_text('export const cold='+json.dumps(step=='cold')+', batches='+json.dumps(order)+';')
                 (scripts/'frontier.js').write_bytes(Path('tests/frontier.js').read_bytes())
                 with (scripts/'main.js').open('a') as f:f.write('\nimport "./frontier.js";\n')
             log=Path('build')/f'd-{step}.log'
@@ -104,18 +106,18 @@ max-threads=2
                         command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 air')
                         command('kill @e[name=RidingTest]')
                         command('tickingarea remove_all');time.sleep(2)
-                        for i,(x,z) in enumerate([(2377,940),(2510,1020),(2426,1446),(2500,1452),(2850,1185)]):
+                        for i,(x,z) in enumerate([(2377,940),(2510,1020),(2426,1446),(2500,1452),(2850,1185),(2240,1220)]):
                             command(f'tickingarea add circle {x} 70 {z} 3 dark{i}')
                         time.sleep(6)
                         command('testfor @e')
                         command('tickingarea remove_all');time.sleep(2)
                     else:
                         if step=='reload':
-                            for k,banddata in enumerate(bands.values()):
+                            for k,banddata in enumerate(order):
                                 waitfor('DTEST NEED '+str(k)+'\n','DTEST FAIL','ERROR]')
                                 if any(t in log.read_text() for t in ('DTEST FAIL','ERROR]')):break
                                 x,z,X,Z=banddata['extent']
-                                command(f'tickingarea add {x} 60 {z} {X} 110 {Z} band{k}')
+                                command(f'tickingarea add {x} 60 {z} {X} 110 {Z} band{k} true')
                                 command(f'scriptevent me3a:band_ready band{k}')
                                 waitfor('DTEST DONE '+str(k)+'\n','DTEST FAIL','ERROR]')
                                 command(f'tickingarea remove band{k}')
@@ -125,6 +127,9 @@ max-threads=2
                     if p.poll() is None:p.kill()
             s=log.read_text()
             report=[row for row in s.splitlines() if 'DTEST NEED' not in row and 'DTEST DONE' not in row and any(k in row for k in ('Version: ','DTEST','Quit correctly','ERROR]','Replaced slot','Successfully found',' INFO] Found '))]
+            if step=='reload':
+                assert s.splitlines().count('0/10 ticking areas in use.')>=len(order)
+                report.append([line for line in s.splitlines() if '0/10 ticking areas in use.' in line][-1])
             print(*report,sep='\n',flush=True)
             assert 'ERROR]' not in s and 'Quit correctly' in s
             if step=='prime':assert s.count('Successfully found')==2 and s.count('Found RidingTest')==3 and s.count('of RidingTest with 1 * Air')==3

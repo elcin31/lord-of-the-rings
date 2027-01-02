@@ -40,7 +40,16 @@ async function survey(){
       while(!confirmed.has(name))await pause(1);
       const ready=([x,y,z])=>d.isChunkLoaded({x,y,z}) && [-1,0,1].every(dy=>d.getBlock({x,y:y+dy,z})!==undefined);
       let stable=0;
-      for(let j=0;j<90 && stable<2;j++){
+      for(let j=0;j<120 && stable<2;j++){
+        // A console area may be accepted while a handful of its chunks are unloading.
+        // Re-add the exact same rectangle. Never skip a sample or treat a timeout as success.
+        if(j===28 || j===72){
+          report("RETRY "+name+" missing="+JSON.stringify(b.samples.find(p=>!ready(p))?.slice(0,3)));
+          d.runCommand("tickingarea remove "+name);
+          await pause(12);
+          d.runCommand("tickingarea add "+x+" 60 "+z+" "+X+" 110 "+Z+" "+name+" true");
+          stable=0;
+        }
         await pause(5);
         stable=b.samples.every(ready) && b.sites.every(i=>ready(stops[i])) && b.actors.every(i=>ready(residents[i].pos)) ? stable+1:0;
       }

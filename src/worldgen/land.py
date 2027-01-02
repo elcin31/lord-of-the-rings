@@ -146,6 +146,8 @@ def build():
     w,wood=shadow(w);trees+=wood
     from .gorgoroth import extend as basin
     w,wood=basin(w);trees+=wood
+    from .backwater import extend as quays
+    w,wood=quays(w);trees+=wood
     dump(Path('docs/BUILDING_REGISTER.json'),w.buildings)
     dump(Path('docs/WORLD_ATLAS.json'),dict(bounds=[w.x0,w.z0,w.x1,w.z1],seed=SEED,spawn=SPAWN,road=ROAD+EAST+PASS+HIGH,rivers=RIVERS+[RIVER],
         regions=w.regions,paths=w.paths,trees=trees,waypoints=w.sites,residents=w.people,biomes=[1,3,4,7,29]))

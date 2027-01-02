@@ -40,6 +40,54 @@ def council(w,r,x,y,z):
     r.place(x,y+1,z+5,'me3a:velvet')
     for j in range(5):w.put(x,y+2+j,z+6,STAMP if j%2 else RED)
 
+def dispatch(w,r,x,y,z):
+    # Sorting wall, courier stools and route tables.
+    for i in (-4,-3,-2,2,3,4):
+        for j in (1,2,3):r.place(x+i,y+j,z-7,'barrel' if (i+j)%3 else 'bookshelf')
+    for s in (-1,1):
+        for j in (-3,2):
+            r.place(x+3*s,y+1,z+j,'cartography_table')
+            r.place(x+3*s,y+2,z+j,'me3a:folio')
+            r.place(x+2*s,y+1,z+j,'me3a:bench')
+        r.place(x+s,y+1,z-6,'me3a:reading_desk')
+
+def gallery(w,r,x,y,z):
+    # Break the floor into inset miniature roads between map tables.
+    for i in range(-4,5):
+        w.put(x+i,y,z,IRON);w.put(x,y,z+i,IRON)
+    for s in (-1,1):
+        for j in (-4,2):
+            for i in range(2,5):
+                r.place(x+s*i,y+1,z+j,'cartography_table')
+                r.place(x+s*i,y+2,z+j,'me3a:ledger' if i%2 else 'me3a:folio')
+            for i in (2,3):r.place(x+s*i,y+1,z+j+1,'me3a:bench')
+        r.place(x+s*2,y+1,z+6,'me3a:reading_desk')
+    for i in range(-3,4):
+        w.box(x+i,y+2,z+7,x+i,y+4+(i+3)%3,z+7,'basalt')
+        w.put(x+i,y+5+(i+3)%3,z+7,STAMP if i%2 else 'magma')
+
+def mess(w,r,x,y,z):
+    for i in (-2,2):
+        for j in range(-4,5):
+            r.place(x+i,y+1,z+j,'dark_oak_planks')
+            r.place(x+i,y+2,z+j,'me3a:pottery' if j%2 else 'me3a:pie_table')
+            if j%2:r.place(x+i*3//2,y+1,z+j,'me3a:bench')
+        r.place(x+i,y+1,z+6,'me3a:larder')
+    for i in (-1,0,1):r.place(x+i,y+1,z+7,'me3a:hearth')
+
+def south_gate(w,key,x,y,z,tint,light):
+    # Face the approach as well as the flanking north walk.
+    b=next(b for b in w.buildings if b['id']==key+'0')
+    v=z+8
+    b['entrances'].append([x,y+1,v])
+    w.box(x-1,y+1,v,x+1,y+4,v,'air')
+    for s in (-1,1):
+        w.box(x+2*s,y+1,v,x+2*s,y+6,v,tint)
+        w.put(x+2*s,y+4,v+1,light)
+    w.box(x-1,y+5,v,x+1,y+5,v,tint)
+    for a in range(v+1,1477):w.put(x,y,a,tint)
+    post(w,x+2,y+1,v+3,'Вход −Z\nDoor −Z\nЛестница +X\nStairs +X')
+
 def waters(w,r,x,y,z):
     for s in (-1,1):
         for j in (-4,-1,2):
@@ -66,6 +114,16 @@ def morgul(w):
     # Open west gate and a stepped water garden, with an icy light well at each end.
     turret(w,'fen',2426,66,1446,[('Аптекарская палата',waters),('Архив перевала',archive),
              ('Зал сигнальных зеркал',beacon)],JADE,FEN)
+    south_gate(w,'fen',2426,66,1446,JADE,FEN)
+    # A ribbed crown with a silver-green web spanning the two larger spires.
+    for j in range(-5,6):
+        w.put(2426+j,99+abs(j),1456,SEAL)
+        w.put(2426+j,99+abs(j),1436,SEAL)
+    for i in (0,1,2):
+        for s in (-1,1):
+            u=2426+(6+i)*s
+            w.box(u,96,1455,u,108-i*3,1455,JADE)
+            w.put(u,109-i*3,1455,FEN)
     for x in (2416,2422,2430,2438,2446):
         B(x,67,1422,x,81,1424,JADE)
         B(x,79,1422,x,83,1423,'prismarine_bricks')
@@ -111,6 +169,14 @@ def morgul(w):
 def cleft(w):
     Q=w.put;B=w.box
     turret(w,'pass',2500,78,1452,[('Застава Кирит-Унгола','watch'),('Караул обрыва','bunks'),('Склад провианта','stores')])
+    south_gate(w,'pass',2500,78,1452,RED,LAMP)
+    # Double hooked buttresses against the narrow face of the cleft.
+    for s in (-1,1):
+        for i in range(5):
+            u=2500+(5+i)*s
+            w.box(u,79,1462+i,u,102-3*i,1463+i,INK)
+            w.box(u,98-3*i,1464+i,u,101-3*i,1464+i,RED)
+            w.put(u,102-3*i,1464+i,LAMP)
     # Serrated bastion. An open stair descends from the *side* of the road.
     for v in (1430,1472):
         for u in range(2482,2529):
@@ -257,18 +323,18 @@ def spire(w):
             B(x,64,z,x,74+int(z%3==1),z,IRON)
             if z%6==0:B(x,64,z,x+s*2,80,z,'basalt');Q(x,81,z,LAMP)
     # Lower girdle, two secondary houses and the ring of staggered pinnacles.
-    for x,name,title,style in [(2821,'rations','Тёмная палата припасов','stores'),(2868,'dispatch','Палата гонцов','watch')]:
+    for x,name,title,style in [(2821,'rations','Тёмная палата припасов','stores'),(2868,'dispatch','Палата гонцов',dispatch)]:
         room(w,name,title,x,64,1165,style,1)
         for i in range(7):
             B(x-6+i,74,1157,x+6-i,74+i,1173,INK)
         for u in (-6,6):
             B(x+u,64,1157,x+u,88,1157,'basalt')
             B(x+u,64,1173,x+u,88,1173,'basalt');Q(x+u,89,1173,LAMP)
-    room(w,'ashcourt','Южный зал приёмов',2840,64,1228,council)
+    room(w,'ashcourt','Трапезная южного двора',2840,64,1228,mess)
     for s in (-1,1):
         B(2840+6*s,64,1219,2840+6*s,85,1237,INK)
         for i in range(7):B(2840+(6-i)*s,74,1219,2840+(6-i)*s,75+i,1237,RED if i%2 else INK)
-    turret(w,'dur',2840,64,1200,[('Картографическая палата',council),('Оружейная','watch'),
+    turret(w,'dur',2840,64,1200,[('Картографическая палата',gallery),('Оружейная','watch'),
         ('Архив цепей',archive),('Зал совета',council),('Высокий дозор',beacon)])
     # Three tiers of flying stone ribs taper into the central keep. Solid fins,
     # split crown and hanging copper sigils. No sealed floors behind windows.

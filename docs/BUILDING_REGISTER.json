@@ -36670,6 +36670,11 @@
         2426,
         67,
         1438
+      ],
+      [
+        2426,
+        67,
+        1454
       ]
     ],
     "rooms": [
@@ -37363,6 +37368,11 @@
         2500,
         79,
         1444
+      ],
+      [
+        2500,
+        79,
+        1460
       ]
     ],
     "rooms": [
@@ -38271,124 +38281,196 @@
         ],
         "furniture": [
           [
-            2865,
+            2864,
             65,
-            1168,
-            "me3a:tool_rack"
+            1158,
+            "minecraft:bookshelf"
+          ],
+          [
+            2864,
+            66,
+            1158,
+            "minecraft:barrel"
+          ],
+          [
+            2864,
+            67,
+            1158,
+            "minecraft:barrel"
           ],
           [
             2865,
             65,
-            1165,
-            "minecraft:anvil"
+            1158,
+            "minecraft:barrel"
           ],
           [
             2865,
-            65,
-            1162,
-            "me3a:tool_rack"
+            66,
+            1158,
+            "minecraft:barrel"
           ],
           [
             2865,
+            67,
+            1158,
+            "minecraft:bookshelf"
+          ],
+          [
+            2866,
             65,
-            1159,
+            1158,
+            "minecraft:barrel"
+          ],
+          [
+            2866,
+            66,
+            1158,
+            "minecraft:bookshelf"
+          ],
+          [
+            2866,
+            67,
+            1158,
+            "minecraft:barrel"
+          ],
+          [
+            2870,
+            65,
+            1158,
+            "minecraft:bookshelf"
+          ],
+          [
+            2870,
+            66,
+            1158,
+            "minecraft:barrel"
+          ],
+          [
+            2870,
+            67,
+            1158,
             "minecraft:barrel"
           ],
           [
             2871,
             65,
-            1168,
-            "me3a:tool_rack"
-          ],
-          [
-            2871,
-            65,
-            1165,
-            "minecraft:anvil"
-          ],
-          [
-            2871,
-            65,
-            1162,
-            "me3a:tool_rack"
-          ],
-          [
-            2871,
-            65,
-            1159,
+            1158,
             "minecraft:barrel"
           ],
           [
-            2866,
-            65,
-            1161,
-            "minecraft:dark_oak_planks"
+            2871,
+            66,
+            1158,
+            "minecraft:barrel"
           ],
           [
-            2866,
-            65,
-            1160,
-            "me3a:bench"
+            2871,
+            67,
+            1158,
+            "minecraft:bookshelf"
           ],
           [
-            2867,
+            2872,
             65,
-            1161,
-            "minecraft:dark_oak_planks"
+            1158,
+            "minecraft:barrel"
           ],
           [
-            2867,
-            65,
-            1160,
-            "me3a:bench"
+            2872,
+            66,
+            1158,
+            "minecraft:bookshelf"
           ],
           [
-            2868,
+            2872,
+            67,
+            1158,
+            "minecraft:barrel"
+          ],
+          [
+            2865,
             65,
-            1161,
+            1162,
             "minecraft:cartography_table"
           ],
           [
-            2868,
-            65,
-            1160,
-            "me3a:bench"
-          ],
-          [
-            2869,
-            65,
-            1161,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2869,
-            65,
-            1160,
-            "me3a:bench"
-          ],
-          [
-            2870,
-            65,
-            1161,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2870,
-            65,
-            1160,
-            "me3a:bench"
+            2865,
+            66,
+            1162,
+            "me3a:folio"
           ],
           [
             2866,
+            65,
+            1162,
+            "me3a:bench"
+          ],
+          [
+            2865,
+            65,
+            1167,
+            "minecraft:cartography_table"
+          ],
+          [
+            2865,
             66,
-            1161,
-            "me3a:ledger"
+            1167,
+            "me3a:folio"
+          ],
+          [
+            2866,
+            65,
+            1167,
+            "me3a:bench"
+          ],
+          [
+            2867,
+            65,
+            1159,
+            "me3a:reading_desk"
+          ],
+          [
+            2871,
+            65,
+            1162,
+            "minecraft:cartography_table"
+          ],
+          [
+            2871,
+            66,
+            1162,
+            "me3a:folio"
+          ],
+          [
+            2870,
+            65,
+            1162,
+            "me3a:bench"
+          ],
+          [
+            2871,
+            65,
+            1167,
+            "minecraft:cartography_table"
+          ],
+          [
+            2871,
+            66,
+            1167,
+            "me3a:folio"
+          ],
+          [
+            2870,
+            65,
+            1167,
+            "me3a:bench"
           ],
           [
             2869,
-            66,
-            1161,
-            "me3a:ledger"
+            65,
+            1159,
+            "me3a:reading_desk"
           ]
         ],
         "lights": [
@@ -38437,7 +38519,7 @@
   {
     "id": "ashcourt",
     "region": "Mordor",
-    "name": "Южный зал приёмов",
+    "name": "Трапезная южного двора",
     "type": "vault",
     "bounds": [
       2834,
@@ -38456,7 +38538,7 @@
     ],
     "rooms": [
       {
-        "use": "Южный зал приёмов",
+        "use": "Трапезная южного двора",
         "bounds": [
           2835,
           65,
@@ -38479,9 +38561,27 @@
           ],
           [
             2838,
+            66,
+            1224,
+            "me3a:pie_table"
+          ],
+          [
+            2838,
             65,
             1225,
             "minecraft:dark_oak_planks"
+          ],
+          [
+            2838,
+            66,
+            1225,
+            "me3a:pottery"
+          ],
+          [
+            2837,
+            65,
+            1225,
+            "me3a:bench"
           ],
           [
             2838,
@@ -38491,15 +38591,39 @@
           ],
           [
             2838,
+            66,
+            1226,
+            "me3a:pie_table"
+          ],
+          [
+            2838,
             65,
             1227,
             "minecraft:dark_oak_planks"
           ],
           [
             2838,
+            66,
+            1227,
+            "me3a:pottery"
+          ],
+          [
+            2837,
+            65,
+            1227,
+            "me3a:bench"
+          ],
+          [
+            2838,
             65,
             1228,
-            "minecraft:cartography_table"
+            "minecraft:dark_oak_planks"
+          ],
+          [
+            2838,
+            66,
+            1228,
+            "me3a:pie_table"
           ],
           [
             2838,
@@ -38509,15 +38633,45 @@
           ],
           [
             2838,
+            66,
+            1229,
+            "me3a:pottery"
+          ],
+          [
+            2837,
+            65,
+            1229,
+            "me3a:bench"
+          ],
+          [
+            2838,
             65,
             1230,
             "minecraft:dark_oak_planks"
           ],
           [
             2838,
+            66,
+            1230,
+            "me3a:pie_table"
+          ],
+          [
+            2838,
             65,
             1231,
             "minecraft:dark_oak_planks"
+          ],
+          [
+            2838,
+            66,
+            1231,
+            "me3a:pottery"
+          ],
+          [
+            2837,
+            65,
+            1231,
+            "me3a:bench"
           ],
           [
             2838,
@@ -38528,44 +38682,14 @@
           [
             2838,
             66,
-            1225,
-            "me3a:ledger"
-          ],
-          [
-            2837,
-            65,
-            1225,
-            "me3a:bench"
-          ],
-          [
-            2838,
-            66,
-            1228,
-            "me3a:gem_crate"
-          ],
-          [
-            2837,
-            65,
-            1228,
-            "me3a:bench"
-          ],
-          [
-            2838,
-            66,
-            1231,
-            "me3a:ledger"
-          ],
-          [
-            2837,
-            65,
-            1231,
-            "me3a:bench"
+            1232,
+            "me3a:pie_table"
           ],
           [
             2838,
             65,
             1234,
-            "me3a:tool_rack"
+            "me3a:larder"
           ],
           [
             2842,
@@ -38575,9 +38699,27 @@
           ],
           [
             2842,
+            66,
+            1224,
+            "me3a:pie_table"
+          ],
+          [
+            2842,
             65,
             1225,
             "minecraft:dark_oak_planks"
+          ],
+          [
+            2842,
+            66,
+            1225,
+            "me3a:pottery"
+          ],
+          [
+            2843,
+            65,
+            1225,
+            "me3a:bench"
           ],
           [
             2842,
@@ -38587,15 +38729,39 @@
           ],
           [
             2842,
+            66,
+            1226,
+            "me3a:pie_table"
+          ],
+          [
+            2842,
             65,
             1227,
             "minecraft:dark_oak_planks"
           ],
           [
             2842,
+            66,
+            1227,
+            "me3a:pottery"
+          ],
+          [
+            2843,
+            65,
+            1227,
+            "me3a:bench"
+          ],
+          [
+            2842,
             65,
             1228,
-            "minecraft:cartography_table"
+            "minecraft:dark_oak_planks"
+          ],
+          [
+            2842,
+            66,
+            1228,
+            "me3a:pie_table"
           ],
           [
             2842,
@@ -38605,15 +38771,45 @@
           ],
           [
             2842,
+            66,
+            1229,
+            "me3a:pottery"
+          ],
+          [
+            2843,
+            65,
+            1229,
+            "me3a:bench"
+          ],
+          [
+            2842,
             65,
             1230,
             "minecraft:dark_oak_planks"
           ],
           [
             2842,
+            66,
+            1230,
+            "me3a:pie_table"
+          ],
+          [
+            2842,
             65,
             1231,
             "minecraft:dark_oak_planks"
+          ],
+          [
+            2842,
+            66,
+            1231,
+            "me3a:pottery"
+          ],
+          [
+            2843,
+            65,
+            1231,
+            "me3a:bench"
           ],
           [
             2842,
@@ -38624,50 +38820,32 @@
           [
             2842,
             66,
-            1225,
-            "me3a:ledger"
-          ],
-          [
-            2843,
-            65,
-            1225,
-            "me3a:bench"
-          ],
-          [
-            2842,
-            66,
-            1228,
-            "me3a:gem_crate"
-          ],
-          [
-            2843,
-            65,
-            1228,
-            "me3a:bench"
-          ],
-          [
-            2842,
-            66,
-            1231,
-            "me3a:ledger"
-          ],
-          [
-            2843,
-            65,
-            1231,
-            "me3a:bench"
+            1232,
+            "me3a:pie_table"
           ],
           [
             2842,
             65,
             1234,
-            "me3a:tool_rack"
+            "me3a:larder"
+          ],
+          [
+            2839,
+            65,
+            1235,
+            "me3a:hearth"
           ],
           [
             2840,
             65,
-            1233,
-            "me3a:velvet"
+            1235,
+            "me3a:hearth"
+          ],
+          [
+            2841,
+            65,
+            1235,
+            "me3a:hearth"
           ]
         ],
         "lights": [
@@ -38754,85 +38932,91 @@
             2838,
             65,
             1196,
-            "minecraft:dark_oak_planks"
+            "minecraft:cartography_table"
+          ],
+          [
+            2838,
+            66,
+            1196,
+            "me3a:folio"
+          ],
+          [
+            2837,
+            65,
+            1196,
+            "minecraft:cartography_table"
+          ],
+          [
+            2837,
+            66,
+            1196,
+            "me3a:ledger"
+          ],
+          [
+            2836,
+            65,
+            1196,
+            "minecraft:cartography_table"
+          ],
+          [
+            2836,
+            66,
+            1196,
+            "me3a:folio"
           ],
           [
             2838,
             65,
             1197,
-            "minecraft:dark_oak_planks"
+            "me3a:bench"
           ],
           [
-            2838,
+            2837,
             65,
-            1198,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2838,
-            65,
-            1199,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2838,
-            65,
-            1200,
-            "minecraft:cartography_table"
-          ],
-          [
-            2838,
-            65,
-            1201,
-            "minecraft:dark_oak_planks"
+            1197,
+            "me3a:bench"
           ],
           [
             2838,
             65,
             1202,
-            "minecraft:dark_oak_planks"
+            "minecraft:cartography_table"
+          ],
+          [
+            2838,
+            66,
+            1202,
+            "me3a:folio"
+          ],
+          [
+            2837,
+            65,
+            1202,
+            "minecraft:cartography_table"
+          ],
+          [
+            2837,
+            66,
+            1202,
+            "me3a:ledger"
+          ],
+          [
+            2836,
+            65,
+            1202,
+            "minecraft:cartography_table"
+          ],
+          [
+            2836,
+            66,
+            1202,
+            "me3a:folio"
           ],
           [
             2838,
             65,
             1203,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2838,
-            65,
-            1204,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2838,
-            66,
-            1197,
-            "me3a:ledger"
-          ],
-          [
-            2837,
-            65,
-            1197,
             "me3a:bench"
-          ],
-          [
-            2838,
-            66,
-            1200,
-            "me3a:gem_crate"
-          ],
-          [
-            2837,
-            65,
-            1200,
-            "me3a:bench"
-          ],
-          [
-            2838,
-            66,
-            1203,
-            "me3a:ledger"
           ],
           [
             2837,
@@ -38844,91 +39028,97 @@
             2838,
             65,
             1206,
-            "me3a:tool_rack"
+            "me3a:reading_desk"
           ],
           [
             2842,
             65,
             1196,
-            "minecraft:dark_oak_planks"
+            "minecraft:cartography_table"
+          ],
+          [
+            2842,
+            66,
+            1196,
+            "me3a:folio"
+          ],
+          [
+            2843,
+            65,
+            1196,
+            "minecraft:cartography_table"
+          ],
+          [
+            2843,
+            66,
+            1196,
+            "me3a:ledger"
+          ],
+          [
+            2844,
+            65,
+            1196,
+            "minecraft:cartography_table"
+          ],
+          [
+            2844,
+            66,
+            1196,
+            "me3a:folio"
           ],
           [
             2842,
             65,
             1197,
-            "minecraft:dark_oak_planks"
+            "me3a:bench"
           ],
           [
-            2842,
+            2843,
             65,
-            1198,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2842,
-            65,
-            1199,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2842,
-            65,
-            1200,
-            "minecraft:cartography_table"
-          ],
-          [
-            2842,
-            65,
-            1201,
-            "minecraft:dark_oak_planks"
+            1197,
+            "me3a:bench"
           ],
           [
             2842,
             65,
             1202,
-            "minecraft:dark_oak_planks"
+            "minecraft:cartography_table"
+          ],
+          [
+            2842,
+            66,
+            1202,
+            "me3a:folio"
+          ],
+          [
+            2843,
+            65,
+            1202,
+            "minecraft:cartography_table"
+          ],
+          [
+            2843,
+            66,
+            1202,
+            "me3a:ledger"
+          ],
+          [
+            2844,
+            65,
+            1202,
+            "minecraft:cartography_table"
+          ],
+          [
+            2844,
+            66,
+            1202,
+            "me3a:folio"
           ],
           [
             2842,
             65,
             1203,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2842,
-            65,
-            1204,
-            "minecraft:dark_oak_planks"
-          ],
-          [
-            2842,
-            66,
-            1197,
-            "me3a:ledger"
-          ],
-          [
-            2843,
-            65,
-            1197,
             "me3a:bench"
-          ],
-          [
-            2842,
-            66,
-            1200,
-            "me3a:gem_crate"
-          ],
-          [
-            2843,
-            65,
-            1200,
-            "me3a:bench"
-          ],
-          [
-            2842,
-            66,
-            1203,
-            "me3a:ledger"
           ],
           [
             2843,
@@ -38940,13 +39130,7 @@
             2842,
             65,
             1206,
-            "me3a:tool_rack"
-          ],
-          [
-            2840,
-            65,
-            1205,
-            "me3a:velvet"
+            "me3a:reading_desk"
           ]
         ],
         "lights": [
@@ -39981,5 +40165,347 @@
     ],
     "status": "built; see validation report",
     "frame": "checks/dur4.png"
+  },
+  {
+    "id": "ferryman",
+    "region": "Anduin",
+    "name": "Гостевой дом паромщика",
+    "type": "house",
+    "bounds": [
+      2207,
+      68,
+      1228,
+      2219,
+      75,
+      1242
+    ],
+    "entrances": [
+      [
+        2213,
+        69,
+        1228
+      ]
+    ],
+    "rooms": [
+      {
+        "use": "Гостевой дом паромщика",
+        "bounds": [
+          2208,
+          69,
+          1229,
+          2218,
+          74,
+          1241
+        ],
+        "target": [
+          2213,
+          69,
+          1230
+        ],
+        "furniture": [
+          [
+            2209,
+            69,
+            1239,
+            "minecraft:bed"
+          ],
+          [
+            2209,
+            69,
+            1240,
+            "minecraft:bed"
+          ],
+          [
+            2211,
+            69,
+            1241,
+            "me3a:reading_desk"
+          ],
+          [
+            2211,
+            69,
+            1240,
+            "me3a:ottoman"
+          ],
+          [
+            2218,
+            69,
+            1230,
+            "minecraft:barrel"
+          ],
+          [
+            2218,
+            69,
+            1241,
+            "me3a:pie_table"
+          ],
+          [
+            2218,
+            69,
+            1231,
+            "me3a:tea_table"
+          ],
+          [
+            2218,
+            69,
+            1240,
+            "me3a:bench"
+          ],
+          [
+            2218,
+            69,
+            1232,
+            "me3a:bench"
+          ],
+          [
+            2218,
+            69,
+            1239,
+            "me3a:tea_table"
+          ],
+          [
+            2218,
+            69,
+            1233,
+            "me3a:pie_table"
+          ],
+          [
+            2218,
+            69,
+            1238,
+            "minecraft:barrel"
+          ],
+          [
+            2210,
+            69,
+            1230,
+            "minecraft:barrel"
+          ],
+          [
+            2210,
+            69,
+            1231,
+            "me3a:tea_table"
+          ],
+          [
+            2210,
+            69,
+            1232,
+            "me3a:bench"
+          ],
+          [
+            2215,
+            69,
+            1234,
+            "me3a:tea_table"
+          ],
+          [
+            2215,
+            69,
+            1235,
+            "me3a:bench"
+          ]
+        ],
+        "lights": [
+          [
+            2209,
+            72,
+            1230,
+            "me3a:beacon_lamp"
+          ],
+          [
+            2209,
+            72,
+            1240,
+            "me3a:beacon_lamp"
+          ],
+          [
+            2217,
+            72,
+            1230,
+            "me3a:beacon_lamp"
+          ],
+          [
+            2217,
+            72,
+            1240,
+            "me3a:beacon_lamp"
+          ]
+        ]
+      }
+    ],
+    "status": "built; see validation report",
+    "frame": "checks/ferryman.png"
+  },
+  {
+    "id": "rigging",
+    "region": "Anduin",
+    "name": "Мастерская парусов",
+    "type": "house",
+    "bounds": [
+      2261,
+      68,
+      1228,
+      2275,
+      75,
+      1240
+    ],
+    "entrances": [
+      [
+        2268,
+        69,
+        1228
+      ]
+    ],
+    "rooms": [
+      {
+        "use": "Мастерская парусов",
+        "bounds": [
+          2262,
+          69,
+          1229,
+          2274,
+          74,
+          1239
+        ],
+        "target": [
+          2268,
+          69,
+          1230
+        ],
+        "furniture": [
+          [
+            2263,
+            69,
+            1237,
+            "minecraft:bed"
+          ],
+          [
+            2263,
+            69,
+            1238,
+            "minecraft:bed"
+          ],
+          [
+            2266,
+            69,
+            1239,
+            "me3a:reading_desk"
+          ],
+          [
+            2266,
+            69,
+            1238,
+            "me3a:ottoman"
+          ],
+          [
+            2274,
+            69,
+            1230,
+            "minecraft:loom"
+          ],
+          [
+            2274,
+            69,
+            1239,
+            "me3a:pottery"
+          ],
+          [
+            2274,
+            69,
+            1231,
+            "minecraft:blue_wool"
+          ],
+          [
+            2274,
+            69,
+            1238,
+            "minecraft:white_wool"
+          ],
+          [
+            2274,
+            69,
+            1232,
+            "minecraft:white_wool"
+          ],
+          [
+            2274,
+            69,
+            1237,
+            "minecraft:blue_wool"
+          ],
+          [
+            2274,
+            69,
+            1233,
+            "me3a:pottery"
+          ],
+          [
+            2274,
+            69,
+            1236,
+            "minecraft:loom"
+          ],
+          [
+            2265,
+            69,
+            1230,
+            "minecraft:loom"
+          ],
+          [
+            2265,
+            69,
+            1231,
+            "minecraft:blue_wool"
+          ],
+          [
+            2265,
+            69,
+            1232,
+            "minecraft:white_wool"
+          ],
+          [
+            2270,
+            69,
+            1234,
+            "me3a:tea_table"
+          ],
+          [
+            2270,
+            69,
+            1235,
+            "me3a:bench"
+          ]
+        ],
+        "lights": [
+          [
+            2263,
+            72,
+            1230,
+            "me3a:beacon_lamp"
+          ],
+          [
+            2263,
+            72,
+            1238,
+            "me3a:beacon_lamp"
+          ],
+          [
+            2273,
+            72,
+            1230,
+            "me3a:beacon_lamp"
+          ],
+          [
+            2273,
+            72,
+            1238,
+            "me3a:beacon_lamp"
+          ]
+        ]
+      }
+    ],
+    "status": "built; see validation report",
+    "frame": "checks/rigging.png"
   }
 ]

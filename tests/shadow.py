@@ -2,7 +2,7 @@
 import json,sys,zipfile
 from pathlib import Path
 import numpy as np
-from scipy.ndimage import distance_transform_edt
+
 a=json.loads(Path('docs/WORLD_ATLAS.json').read_text())
 b=json.loads(Path('docs/BUILDING_REGISTER.json').read_text())
 x0,z0,_,_=a['bounds']
