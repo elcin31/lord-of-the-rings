@@ -23,6 +23,9 @@
     "facing_direction": 1,
     "open_bit": false
   },
+  "basalt": {
+    "pillar_axis": "y"
+  },
   "bed": {
     "direction": 0,
     "head_piece_bit": false,
@@ -141,18 +144,23 @@
     "hanging": false
   },
   "lapis_block": {},
+  "lava": {
+    "liquid_depth": 0
+  },
   "light_gray_terracotta": {},
   "lime_stained_glass": {},
   "loom": {
     "direction": 0
   },
   "magenta_carpet": {},
+  "magma": {},
   "mangrove_planks": {},
   "melon_block": {},
   "moss_block": {},
   "mossy_cobblestone": {},
   "mossy_stone_bricks": {},
   "mud_bricks": {},
+  "netherrack": {},
   "oak_fence": {
     "minecraft:connection_east": false,
     "minecraft:connection_north": false,
@@ -172,6 +180,7 @@
     "upside_down_bit": false,
     "weirdo_direction": 0
   },
+  "obsidian": {},
   "orange_stained_glass": {},
   "orange_terracotta": {},
   "oxeye_daisy": {},
@@ -203,6 +212,7 @@
     "weirdo_direction": 0
   },
   "red_carpet": {},
+  "red_nether_brick": {},
   "red_tulip": {},
   "red_wool": {},
   "sand": {},

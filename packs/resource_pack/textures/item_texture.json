@@ -20,6 +20,9 @@
     "me3a_staff": {
       "textures": "textures/items/staff"
     },
+    "me3a_slag_mask": {
+      "textures": "textures/items/slag_mask"
+    },
     "me3a_swan_crown": {
       "textures": "textures/items/swan_crown"
     },

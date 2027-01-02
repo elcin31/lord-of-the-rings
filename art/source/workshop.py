@@ -105,3 +105,20 @@ def make(add,save,C):
     add('beacon_lamp','Фонарь Белого города','White City lamp',
         [band(0,2,14,12),band(2,2,12,2),band(4,8,8,5),band(12,2,14,12),band(14,2,6,2)]+
         [C(x,3,z,x+2,13,z+2,7) for x in (2,12) for z in (2,12)],16,15)
+    # A broken ingot stamped with the red three-pronged tongs of Udun.
+    img=Image.new('RGB',(32,32),'#271d25')
+    p=ImageDraw.Draw(img)
+    for i in range(32):
+        p.line((i,1,i,30),['#211e27','#302630','#211b23','#311e23'][i%4])
+    for s in (-1,1):
+        p.line([(16,26),(16+s*9,13),(16+s*10,5),(16+s*5,10)],'#a02a19',4)
+        p.line([(16,25),(16+s*8,13),(16+s*10,5)],'#ff8640',1)
+        p.line([(16+s*4,25),(16+s*10,19)],'#a63c25',2)
+    p.polygon([(16,3),(19,14),(16,21),(13,14)],'#ffb53b')
+    p.rectangle((0,0,31,31),outline='#634035',width=2)
+    for i in (2,28):
+        for j in (2,28):p.rectangle((i,j,i+1,j+1),'#cd8f5a')
+    save('tongs',img);add('tongs','Чеканка Удуна','Udun forge mark')
+    add('coal_cage','Клеть с углями','Ember cage',
+        [band(0,2,16,0),band(2,2,12,7),band(4,8,9,5),band(12,2,15,0),band(14,2,7,7)]+
+        [C(x,1,z,x+2,15,z+2,0) for x in (2,7,12) for z in (2,7,12) if x!=7 or z!=7],16,15)

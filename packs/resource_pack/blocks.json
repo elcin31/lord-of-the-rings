@@ -24,6 +24,9 @@
   "me3a:star_tile": {
     "sound": "wood"
   },
+  "me3a:tongs": {
+    "sound": "wood"
+  },
   "me3a:arch_n": {
     "sound": "wood"
   },
@@ -55,6 +58,9 @@
     "sound": "wood"
   },
   "me3a:sconce": {
+    "sound": "wood"
+  },
+  "me3a:coal_cage": {
     "sound": "wood"
   },
   "me3a:rosette": {

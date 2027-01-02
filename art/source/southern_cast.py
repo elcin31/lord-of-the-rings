@@ -109,3 +109,21 @@ def register(labels):
         dump(BP/f'entities/{k}.json',bp)
     labels['me3a.warden']=['Венец хранится в караульной. От ворот поднимайтесь к дереву.','The diadem is in the guardhouse. Climb from the gates to the tree.']
     labels['me3a.illuminator']=['Дорога к Андуину уходит на восток от городской развилки.','The river road leaves the city crossroads to the east.']
+    c=replace(CAST['orc'],coat='81251d',lining='44201a',sleeve='462e30',trim='ee9337',hair='231e21')
+    tex=atlas('orc',c);brush=Painter('orc');brush.c=c;brush.pal=colors(c)
+    tex.paste(brush.create(),(0,0))
+    bones=rig('orc')
+    body,head=[b['cubes'] for b in bones[:2]]
+    head.extend(equipment('slag_mask')[0]['cubes'])
+    # Riveted apron, copper piping, asymmetric heat shield and chimney on the back.
+    for i in range(5):
+        add(body,0,9+i*1.98,-3.22,8.5-i*.45,2.25,1.14,'l',1+i%2)
+        for s in (-1,1):add(body,s*(3.74-i*.2),9.35+i*1.98,-3.45,.64,.64,.52,'g',3)
+        add(bones[3]['cubes'],6+i*.29,19.5+i,-3.67,6.32-i*.34,1.8,7.23,'m',i%3)
+    for i in range(3):
+        add(body,2,14+i*3.1,2,4,3.53,4.07,'g' if i==1 else 'b',1)
+        add(body,-2.36,14+i*3.1,2,3.91,3.4,4,'m',i)
+    add(body,2,23.12,2.87,2.7,4.24,2.65,'m',1)
+    bp=write('smelter','orc',('Плавильщик Удуна','Udun smelter'),c.coat,c.trim,bones,tex,labels)
+    dump(BP/'entities/smelter.json',bp)
+    labels['me3a.smelter']=['В бочке у задней стены литейной лежит запасное забрало. Не сходи с камня у разлива!','A spare visor is in the barrel against the back wall of the foundry. Stay on stone near the spill!']

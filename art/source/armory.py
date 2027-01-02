@@ -24,7 +24,15 @@ def register(textures,labels):
         textures['me3a_'+key]=dict(textures='textures/items/'+key)
         img=Image.new('RGBA',(32,32));d=ImageDraw.Draw(img)
         edge='#18213a';silver='#a4b1c8';pale='#fff4d2';navy='#253e61';gold='#efb94f'
-        if key=='swan_crown':
+        if key=='slag_mask':
+            d.polygon([(2,3),(9,9),(16,6),(23,9),(30,3),(27,17),(25,26),(16,30),(6,26),(4,16)],'#483940',edge)
+            d.line([(5,13),(16,10),(26,13)],'#f6772c',2)
+            for i in range(7):
+                x=7+3*i
+                d.line((x,19,x,27-abs(i-3)),'#cf985b' if i==3 else '#867373',2)
+            d.line((16,7,16,21),gold,2)
+            for x in (6,17):d.line((x,15,x+8,15),'#120a0a',2)
+        elif key=='swan_crown':
             for i in range(4):
                 for s in (-1,1):
                     x=16+s*(7+i*2)

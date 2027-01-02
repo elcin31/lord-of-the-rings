@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Middle-earth · The Third Age | Shire – Gondor 0.4.1 · data",
-    "description": "Shire – Gondor | Шир – Гондор",
+    "name": "Middle-earth · The Third Age | Shire – Udun 0.4.2 · data",
+    "description": "Shire – Udun | Шир – Удун",
     "uuid": "f1e0a9ea-4fc7-427e-bcc9-26be74fe5d6e",
     "version": [
       0,
       4,
-      1
+      2
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         4,
-        1
+        2
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         4,
-        1
+        2
       ]
     }
   ],
@@ -43,7 +43,7 @@
       "version": [
         0,
         4,
-        1
+        2
       ]
     },
     {
