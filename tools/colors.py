@@ -33,3 +33,5 @@ D.update(sun_pillar='996335',horse_tile='c6b573',bower_lamp='f2c874',polished_an
     hay_block='dea334',yellow_terracotta='bc7724',dark_oak_log='472b1a',green_wool='335f35',
     stripped_spruce_log='814e27',green_carpet='426b3b',campfire='fb9634',orange_stained_glass='c74f10')
 D.update(silver_bough='1d3454',beacon_lamp='f7da8d',quartz_pillar='eee6ce',white_stained_glass='c1dbeb')
+D.update(obsidian='251828',magma='d3420d',lava='ff5405',netherrack='612a28',basalt='38333d',red_nether_brick='7c211d',
+    tongs='af4023',coal_cage='ff8b38',lime_stained_glass='90f798',dark_oak_door='532f1a')

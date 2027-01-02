@@ -1,0 +1,16 @@
+[2027-01-02 11:25:51:326 INFO] Version: 1.26.70.3
+[2027-01-02 11:26:06:046 WARN] [Scripting] DTEST MOUNT Заря · Dawn is_tamed,is_saddled,rideable,can_power_jump=[true,true,true,true] seats=1
+[2027-01-02 11:26:10:148 WARN] [Scripting] DTEST barrel=me3a:horse_crest
+[2027-01-02 11:26:19:124 WARN] [Scripting] DTEST MOUNT Сокол · Hawk is_tamed,is_saddled,rideable,can_power_jump=[true,true,true,true] seats=1
+[2027-01-02 11:26:30:776 WARN] [Scripting] DTEST SEAM direction=1 checked=29
+[2027-01-02 11:26:30:777 WARN] [Scripting] DTEST SEAM direction=-1 checked=29
+[2027-01-02 11:26:34:524 WARN] [Scripting] DTEST EAST direction=1 checked=29
+[2027-01-02 11:26:34:525 WARN] [Scripting] DTEST EAST direction=-1 checked=29
+[2027-01-02 11:26:48:720 WARN] [Scripting] DTEST tower=me3a:swan_crown
+[2027-01-02 11:27:01:820 WARN] [Scripting] DTEST PASS direction=1 checked=21
+[2027-01-02 11:27:01:820 WARN] [Scripting] DTEST PASS direction=-1 checked=21
+[2027-01-02 11:27:04:120 WARN] [Scripting] DTEST visor=me3a:slag_mask
+[2027-01-02 11:27:04:121 WARN] [Scripting] DTEST LIGHT {"walks":{"min":7,"n":2507,"dark":0},"stairs":{"min":8,"n":1406,"dark":0},"Isengard":{"min":8,"n":6,"dark":0},"entrances":{"min":8,"n":41,"dark":0},"branch":{"min":10,"n":1660,"dark":0},"Helm":{"min":7,"n":8,"dark":0},"Rohan":{"min":9,"n":10,"dark":0},"paddock":{"min":15,"n":78,"dark":0},"riding":{"min":12,"n":778,"dark":0},"Fangorn":{"min":15,"n":317,"dark":0},"seam":{"min":13,"n":229,"dark":0},"Gondor road":{"min":13,"n":1719,"dark":0},"Gondor":{"min":8,"n":9,"dark":0},"Mordor road":{"min":9,"n":1185,"dark":0},"Ithilien":{"min":11,"n":1,"dark":0},"Mordor":{"min":9,"n":7,"dark":0}}
+[2027-01-02 11:27:04:121 WARN] [Scripting] DTEST SOUTH samples=19909 stairStates=1544 pads=28 stored=21 movement={"elder":"0.32"} errors=0 []
+[2027-01-02 11:27:04:121 WARN] [Scripting] DTEST OK
+Quit correctly
