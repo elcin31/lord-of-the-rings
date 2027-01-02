@@ -105,7 +105,7 @@ labels.update({
 'me3a.guide.pool':['Сад −Z   •   В кроны по лестнице +X','Garden −Z   •   Up to the canopy +X'],
 'me3a.guide.harp':['Дом арф −Z   •   Покои +Z   •   Галерея +X','Harps −Z   •   Bedrooms +Z   •   Gallery +X'],
 'me3a.guide.hall':['Зал встречи −Z   •   Ткацкая +Z   •   Дозор +X','Meeting hall −Z   •   Weaving +Z   •   Watch +X'],
-'me3a.only':['Этот атлас привязан к миру Шир – Лотлориэн.','This atlas is bound to the Shire – Lothlórien world.'],
+'me3a.only':['Для путешествий откройте мир Middle-earth · The Third Age.','Open the Middle-earth · The Third Age world to use the travel atlas.'],
 'me3a.wait':['Подождите немного.','Please wait a moment.'],
 'me3a.light':['Звезда • ночное зрение на 25 с','Star • night vision for 25 s'],
 'me3a.ring':['Дымка • 12 с, пока кольцо в руке','Mist • 12 s while held'],
@@ -117,6 +117,26 @@ labels.update({
 'me3a.watch':['За воротами держитесь дороги. У курганов легко сбиться.','Keep to the road beyond the gate. The barrows can be confusing.'],
 'me3a.smith':['Сталь для здешних подков я меняю на шерсть.','I trade wool for the steel I use in these horseshoes.'],
 'me3a.merchant':['На площади сегодня торгуют льном и мёдом.','Find linen and honey on the square today.']})
+# Stable resident slots, not the species. The same guard rig serves different posts.
+for idx,line in enumerate([
+    ('Серебряный венец хранится в бочке у задней стены караульной.', 'The diadem rests in a barrel against the back wall of the guardhouse.'),
+    ('Хочешь увидеть Андуин с высоты? В Белой башне поднимись на два пролёта.', 'For a view of the Anduin, climb two flights inside the White Tower.'),
+    ('У Белого дерева площадь открыта на север. Внизу видны все четыре террасы.', 'The square by the White Tree looks north across all four terraces.'),
+    ('Пряности приходят по реке. Пройди через Осгилиат и сверни на север у лесной развилки.', 'The spices arrive by river. Cross Osgiliath and turn north at the forest fork.'),
+    ('Иди на восток, затем на север до развилки. Прямо путь к Чёрным вратам, направо к зелёным огням.', 'Head east, then north to the fork. Go straight for the Black Gate or right for the green lights.'),
+    ('На верхнем дозоре видно, как дорога огибает отрог. Вниз ведут восточные пролёты.', 'See how the road curls around the spur from the upper watch. Take the eastern flights down.'),
+    ('В бочке у печей есть запасное забрало. Вынь его и надень в ячейку шлема.', 'The barrel beside the furnaces holds a spare visor. Put it in the head slot.'),
+    ('Моя смена начинается у ворот. Сначала на запад по тракту, затем на север.', 'My watch starts at the gate. First west on the road, then north.'),
+    ('Сюда свозят руду. Печи по ту сторону улицы выдают две трубы.', 'The ore comes here. Across the road, two chimneys mark the furnaces.'),
+    ('Над аптекой хранятся книги. Ещё выше стоят сигнальные зеркала.', 'The books are kept above the apothecary. The signal mirrors are higher still.'),
+    ('Спуск в логово к югу от дороги. Пока не коснёшься звезды, пряха не выйдет.', 'The den lies south of the road. The spinner stays hidden until you touch the star.'),
+    ('Пять маршей связывают двор с крышей. На каждом этаже переходи к соседнему пролёту.', 'Five flights lead from court to crown. Change to the other flight at each landing.'),
+    ('За лавовым мостом держись запада. У горы ступени уходят на юг к кромке.', 'Keep west beyond the lava bridge. At the mountain, the steps lead south to the rim.'),
+    ('Внизу чертят карты, а здесь мы храним старые списки караула.', 'They chart the roads downstairs. We keep the old watch rolls here.'),
+    ('Перейди мост к парусной мастерской. Спуск для лодки рядом с южным краном.', 'Cross to the sail loft. The boat slip is by the southern crane.'),
+    ('Синий край паруса видно с моста. В затоне можно грести до каменной перемычки.', 'Look for the blue hem of the sail from the bridge. You can row as far as the stone sill.')
+],42):
+    labels['me3a.local'+str(idx)]=list(line)
 for idx,site in enumerate(json.load(open('docs/WORLD_ATLAS.json'))['waypoints']):
     labels['me3a.stop'+str(idx)]=[site['ru'],site['en']]
 langs=['ru_RU','en_US']

@@ -52,6 +52,9 @@ def strings(pack):
     assert langs[0].keys()==langs[1].keys()
     return langs[0]
 loc=strings(rp)
+assert all('me3a.local'+str(i) in loc for i in range(42,58))
+for filename in ('main.js','route.js','travel.js'):
+    assert bp['scripts/'+filename]==Path('packs/behavior_pack/scripts',filename).read_bytes()
 assert loc==strings(bp)
 assert all('me3a.guide.'+k in loc for k in ('pass','lake','forge','records','mine','bypass','east','pool','harp','hall'))
 skloc=strings(skin)

@@ -134,3 +134,9 @@ system.currentTick+=21;
 webTap(b);system.currentTick+=21;webTap(b);assert(!b.hasTag("me3a_web")&&!people.at(-1).isValid);
 b.addTag("me3a_web");events[20]();assert(!b.hasTag("me3a_web"));
 console.log("PASS doubles: cave opt-in only, separate target tags, exclusion, exit, toggle and stale tag cleanup.");
+for(let i=42;i<58;++i) {
+  system.currentTick+=21;
+  talk({player:a,target:{typeId:residents[i].kind,nameTag:residents[i].name,isValid:true}});
+  assert.equal(a.messages.at(-1).rawtext[1].translate,"me3a.local"+i);
+}
+console.log("PASS doubles: distinct dialogue keys for all 16 eastern residents.");

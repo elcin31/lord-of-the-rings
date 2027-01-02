@@ -61,7 +61,9 @@ world.afterEvents.playerLeave.subscribe(({playerId})=>{rings.delete(playerId);de
 world.afterEvents.entityDie.subscribe(({deadEntity})=>{rings.delete(deadEntity.id);});
 world.beforeEvents.playerInteractWithEntity.subscribe(({player,target})=>{
   if (!target.typeId.startsWith("me3a:") || ["me3a:goose","me3a:hare","me3a:pony","me3a:geode","me3a:spindle","me3a:lamp_beetle"].includes(target.typeId)) return;
-  const text={rawtext:[{text:(target.nameTag||"")+"  "},message(target.typeId.slice(5))]};
+  const index=residents.findIndex(r=>r.kind===target.typeId && r.name===target.nameTag);
+  const line=inMap() && index>=42 && index<=57 ? "local"+index : target.typeId.slice(5);
+  const text={rawtext:[{text:(target.nameTag||"")+"  "},message(line)]};
   system.run(()=>{if(player.isValid && ready(player,"talk",20)) {
     player.sendMessage(text);
     if (target.typeId==="me3a:rowanheart" && target.isValid) {
