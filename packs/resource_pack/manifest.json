@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Middle-earth · The Third Age | Shire – Udun 0.4.2 · resources",
-    "description": "Shire – Udun | Шир – Удун",
+    "name": "Middle-earth · The Third Age | Shire – Mordor 0.5.0 · resources",
+    "description": "Shire – Mordor | Шир – Мордор",
     "uuid": "7057001c-4bdc-49df-a7af-9eda83b0e12d",
     "version": [
       0,
-      4,
-      2
+      5,
+      0
     ],
     "min_engine_version": [
       1,
@@ -21,8 +21,8 @@
       "uuid": "03e5eff9-f83d-4774-94f1-c44cf2aba20a",
       "version": [
         0,
-        4,
-        2
+        5,
+        0
       ]
     }
   ]

@@ -79,6 +79,7 @@ def read_world(path):
                     obj=n.File.parse(stream,byteorder='little')
                     pos=tuple(int(obj[k]) for k in 'xyz')
                     actors[pos]=str(obj['id'])
+                    if pos==(2531,67,1007):assert str(obj["Items"][0]["Name"])=="me3a:slag_mask"
                     if pos==(2000,77,1454):assert str(obj["Items"][0]["Name"])=="me3a:swan_crown"
                     if pos==(13,65,18):
                         assert {int(e['Slot']):str(e['Name']) for e in obj['Items'] if e['Count']==1}=={

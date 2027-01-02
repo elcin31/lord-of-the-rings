@@ -104,7 +104,7 @@ max-threads=2
                         command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 air')
                         command('kill @e[name=RidingTest]')
                         command('tickingarea remove_all');time.sleep(2)
-                        for i,(x,z) in enumerate([(2377,940),(2510,1020)]):
+                        for i,(x,z) in enumerate([(2377,940),(2510,1020),(2426,1446),(2500,1452),(2850,1185)]):
                             command(f'tickingarea add circle {x} 70 {z} 3 dark{i}')
                         time.sleep(6)
                         command('testfor @e')
@@ -129,5 +129,5 @@ max-threads=2
             assert 'ERROR]' not in s and 'Quit correctly' in s
             if step=='prime':assert s.count('Successfully found')==2 and s.count('Found RidingTest')==3 and s.count('of RidingTest with 1 * Air')==3
             else:assert 'DTEST OK' in s
-            if step=='reload':assert 'barrel=me3a:horse_crest' in s and 'tower=me3a:swan_crown' in s and s.count('EAST direction=')==2 and 'visor=me3a:slag_mask' in s and s.count('PASS direction=')==2
+            if step=='reload':assert 'barrel=me3a:horse_crest' in s and 'tower=me3a:swan_crown' in s and s.count('EAST direction=')==2 and 'visor=me3a:slag_mask' in s and s.count('PASS direction=')==2 and 'SPINDLE initial=' in s
             Path(f'docs/checks/south-{version}-{step}.txt').write_text('\n'.join(report)+'\n')

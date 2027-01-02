@@ -1,0 +1,87 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.me3a.spindle_idle": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "opal": {
+          "position": [
+            0,
+            "math.sin(query.life_time * 120.0) * 0.62",
+            0
+          ]
+        },
+        "face": {
+          "rotation": [
+            "math.sin(query.life_time * 74.0) * 5.0",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.me3a.spindle_walk": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "right0": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 102.0) * -20.0",
+            "math.cos(query.modified_distance_moved * 102.0) * -13.0",
+            0
+          ]
+        },
+        "right1": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 102.0) * 20.0",
+            "math.cos(query.modified_distance_moved * 102.0) * 13.0",
+            0
+          ]
+        },
+        "right2": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 102.0) * -20.0",
+            "math.cos(query.modified_distance_moved * 102.0) * -13.0",
+            0
+          ]
+        },
+        "right3": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 102.0) * 20.0",
+            "math.cos(query.modified_distance_moved * 102.0) * 13.0",
+            0
+          ]
+        },
+        "left0": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 102.0) * 20.0",
+            "math.cos(query.modified_distance_moved * 102.0) * 13.0",
+            0
+          ]
+        },
+        "left1": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 102.0) * -20.0",
+            "math.cos(query.modified_distance_moved * 102.0) * -13.0",
+            0
+          ]
+        },
+        "left2": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 102.0) * 20.0",
+            "math.cos(query.modified_distance_moved * 102.0) * 13.0",
+            0
+          ]
+        },
+        "left3": {
+          "rotation": [
+            "math.sin(query.modified_distance_moved * 102.0) * -20.0",
+            "math.cos(query.modified_distance_moved * 102.0) * -13.0",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

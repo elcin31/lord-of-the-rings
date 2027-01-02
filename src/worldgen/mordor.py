@@ -220,6 +220,14 @@ def turret(w,key,x,y,z,floors,tint=RED,light=LAMP):
     for dx in (-6,15):
         for j in range(-7,8):B(x+dx,cap+1,z+j,x+dx,cap+1+(j%3==0),z+j,INK)
     for j in range(-5,5):Q(x+6,cap+1,z+j,IRON);Q(x+14,cap+1,z+j,IRON)
+    if key not in ('fang','claw'):
+        # Guard the unused end of each switchback and close the blind top shaft.
+        for dx in (7,11,14):B(x+dx,y+1,z-5,x+dx,cap+1,z+4,ASH)
+        for i in range(len(floors)+1):
+            v=z+(-6 if i%2 else 5)
+            B(x+7,y+i*10+1,v,x+14,y+i*10+1,v,IRON)
+        a=(11 if len(floors)%2 else 8)
+        B(x+a,cap,z-5,x+a+2,cap,z+4,ASH)
     for dx in (-5,5,14):
         for j in (-7,7):Q(x+dx,cap+1,z+j,light)
 

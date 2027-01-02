@@ -19,7 +19,7 @@ async function survey(){
       const [x,y,z]=stops[i], loaded=d.isChunkLoaded({x,y,z});
       const ok=await travel(stand,i), v=stand.location, yaw=stand.getRotation().y;
       report("LAND index="+i+" initial="+loaded+" ok="+ok+" xyz="+[v.x,v.y,v.z]+" yaw="+yaw);
-      if(loaded || !ok || Math.hypot(v.x-x-.5,v.y-y,v.z-z-.5)>.05 || Math.abs(([34,43,49].includes(i)?Math.abs(yaw):yaw)-([20,44,45].includes(i)?-90:[34,43,49].includes(i)?180:0))>.01)
+      if(loaded || !ok || Math.hypot(v.x-x-.5,v.y-y,v.z-z-.5)>.05 || Math.abs(([34,43,49,50,51].includes(i)?Math.abs(yaw):yaw)-([20,44,45,52].includes(i)?-90:[34,43,49,50,51].includes(i)?180:0))>.01)
         throw Error('cold landing');
       await pause(2);
     }
@@ -58,6 +58,23 @@ async function survey(){
           if(steps!==29)errors.push(["east",steps]);
         }
         stand.remove();
+      }
+      if(x===2480 && z===1424){
+        // No real players on the server. Confirm in-engine target selection, pursuit and damage.
+        const prey=d.spawnEntity("minecraft:cow",{x:2500.5,y:55,z:1531.5});
+        const hunter=d.spawnEntity("me3a:spindle",{x:2500.5,y:55,z:1535.5});
+        prey.addEffect("slowness",500,{amplifier:10});
+        prey.addTag("me3a_trial");
+        const health=()=>prey.getComponent("minecraft:health").currentValue;
+        const initial=health(), start=hunter.location;
+        await pause(60);
+        const quiet=health();
+        prey.removeTag("me3a_trial");prey.addTag("me3a_web");
+        for(let i=0;i<80 && health()===quiet;i++)await pause(3);
+        const end=health(),delta=Math.hypot(hunter.location.x-start.x,hunter.location.z-start.z);
+        report("SPINDLE initial="+initial+" otherTrial="+quiet+" tagged="+end+" moved="+delta.toFixed(2));
+        if(initial!==quiet || end!==quiet-4)errors.push(["spindle",initial,quiet,end]);
+        prey.remove();hunter.remove();
       }
       if(x===2480 && z===944){
         report("visor="+d.getBlock({x:2531,y:67,z:1007}).getComponent("minecraft:inventory").container.getItem(0)?.typeId);

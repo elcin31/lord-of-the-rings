@@ -60,7 +60,7 @@ system.runInterval(()=>{
 world.afterEvents.playerLeave.subscribe(({playerId})=>{rings.delete(playerId);delay.delete(playerId);lastGuide.delete(playerId);});
 world.afterEvents.entityDie.subscribe(({deadEntity})=>{rings.delete(deadEntity.id);});
 world.beforeEvents.playerInteractWithEntity.subscribe(({player,target})=>{
-  if (!target.typeId.startsWith("me3a:") || ["me3a:goose","me3a:hare","me3a:pony","me3a:geode","me3a:lamp_beetle"].includes(target.typeId)) return;
+  if (!target.typeId.startsWith("me3a:") || ["me3a:goose","me3a:hare","me3a:pony","me3a:geode","me3a:spindle","me3a:lamp_beetle"].includes(target.typeId)) return;
   const text={rawtext:[{text:(target.nameTag||"")+"  "},message(target.typeId.slice(5))]};
   system.run(()=>{if(player.isValid && ready(player,"talk",20)) {
     player.sendMessage(text);
@@ -111,12 +111,12 @@ function town() {
 }
 system.runInterval(town,40);
 
-// One optional sparring partner in the side court. No difficulty or game mode changes.
-const tag="me3a_trial";
+// Trial arenas never change the difficulty or game mode. Only one active challenge per world.
+const tags=["me3a_trial","me3a_web"];
 let trial;
 function finishTrial() {
   if (!trial) return;
-  const {player,beetle}=trial;
+  const {player,beetle,tag}=trial;
   trial=undefined;
   if (beetle.isValid) beetle.remove();
   if (player.isValid) {
@@ -124,22 +124,27 @@ function finishTrial() {
     player.sendMessage(message("rest"));
   }
 }
-function inCourt(player) {
+function inCourt(player,web) {
   const {x,y,z}=player.location;
   return player.dimension.id===world.getDimension("overworld").id &&
-    x>=1391 && x<1414 && y>=35 && y<50 && z>=70 && z<95;
+    (web ? x>=2488 && x<2513 && y>=55 && y<69 && z>=1519 && z<1544 :
+      x>=1391 && x<1414 && y>=35 && y<50 && z>=70 && z<95);
 }
 world.beforeEvents.playerInteractWithBlock.subscribe(({player,block,isFirstEvent})=>{
-  if (!isFirstEvent || block.typeId!=="me3a:rosette" || block.x!==1403 || block.y!==35 || block.z!==75) return;
+  if (!isFirstEvent || block.typeId!=="me3a:rosette") return;
+  const web=block.x===2502 && block.y===55 && block.z===1522;
+  if (!web && (block.x!==1403 || block.y!==35 || block.z!==75)) return;
+  const tag=tags[Number(web)];
   system.run(()=>{
-    if (!inMap() || !player.isValid || !inCourt(player) || !ready(player,"trial",10)) return;
+    if (!inMap() || !player.isValid || !inCourt(player,web) || !ready(player,"trial",10)) return;
     if (trial) {
       if (trial.player.id===player.id) finishTrial();
       else player.sendMessage(message("wait"));
       return;
     }
-    const beetle=player.dimension.spawnEntity("me3a:geode",{x:1402.5,y:35,z:84.5});
-    trial={player,beetle,end:system.currentTick+1800};
+    const beetle=web ? player.dimension.spawnEntity("me3a:spindle",{x:2500.5,y:55,z:1534.5}) :
+        player.dimension.spawnEntity("me3a:geode",{x:1402.5,y:35,z:84.5});
+    trial={player,beetle,web,tag,end:system.currentTick+1800};
     player.addTag(tag);
     player.sendMessage(message("trial"));
   });
@@ -148,6 +153,8 @@ world.beforeEvents.playerInteractWithBlock.subscribe(({player,block,isFirstEvent
 const lastGuide=new Map();
 /** @type {[number,number,number,string][] } */
 const junctions=[
+  [2362,67,1512,"beyond"],[2408,67,1480,"blackgate"],[2400,71,927,"gatehouse"],
+  [2530,67,1030,"visor"],[2592,67,1180,"ash"],[2700,67,1180,"doom"],[2500,79,1480,"den"],
   [1558,67,996,"gondor"],[2020,67,1370,"fork_e"],[2020,97,1510,"tree"],
   [1280,67,996,"fork"],[1280,73,1121,"fort"],[1240,67,907,"ringwall"],
   [1576,67,58,"south"],[1552,71,692,"ruin"],[1536,71,780,"trees"],
@@ -176,11 +183,11 @@ function directions(p) {
 }
 system.runInterval(()=>{
   if (trial && (!trial.player.isValid || !trial.beetle.isValid ||
-      !inCourt(trial.player) || system.currentTick>=trial.end)) finishTrial();
+      !inCourt(trial.player,trial.web) || system.currentTick>=trial.end)) finishTrial();
   // Remove any stale opt-in after reconnect or a saved game restart.
   for (const p of world.getPlayers()) {
     directions(p);
-    if (p.id!==trial?.player.id && p.hasTag(tag)) p.removeTag(tag);
+    for (const tag of tags) if ((p.id!==trial?.player.id || tag!==trial.tag) && p.hasTag(tag)) p.removeTag(tag);
   }
 },20);
 world.afterEvents.entityDie.subscribe(({deadEntity})=>{

@@ -18,6 +18,9 @@
   "me3a:harp": {
     "sound": "wood"
   },
+  "me3a:fen_light": {
+    "sound": "wood"
+  },
   "me3a:bower_lamp": {
     "sound": "wood"
   },
@@ -40,6 +43,9 @@
     "sound": "wood"
   },
   "me3a:leaf_couch": {
+    "sound": "wood"
+  },
+  "me3a:fen_tile": {
     "sound": "wood"
   },
   "me3a:folio": {

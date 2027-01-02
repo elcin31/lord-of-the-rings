@@ -42,6 +42,9 @@
     },
     "me3a_tongs": {
       "textures": "textures/blocks/tongs"
+    },
+    "me3a_fen_tile": {
+      "textures": "textures/blocks/fen_tile"
     }
   }
 }

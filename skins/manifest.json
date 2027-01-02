@@ -1,13 +1,13 @@
 {
   "format_version": 1,
   "header": {
-    "name": "Middle-earth · The Third Age | Shire – Udun 0.4.2 · skin_pack",
-    "description": "Shire – Udun | Шир – Удун",
+    "name": "Middle-earth · The Third Age | Shire – Mordor 0.5.0 · skin_pack",
+    "description": "Shire – Mordor | Шир – Мордор",
     "uuid": "7791b5b3-ec5c-4425-84bf-11c46d570867",
     "version": [
       0,
-      4,
-      2
+      5,
+      0
     ]
   },
   "modules": [
@@ -16,8 +16,8 @@
       "uuid": "249bd8de-d6d7-46b9-9af0-7358f2fdf35a",
       "version": [
         0,
-        4,
-        2
+        5,
+        0
       ]
     }
   ]

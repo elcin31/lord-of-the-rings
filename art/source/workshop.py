@@ -122,3 +122,14 @@ def make(add,save,C):
     add('coal_cage','Клеть с углями','Ember cage',
         [band(0,2,16,0),band(2,2,12,7),band(4,8,9,5),band(12,2,15,0),band(14,2,7,7)]+
         [C(x,1,z,x+2,15,z+2,0) for x in (2,7,12) for z in (2,7,12) if x!=7 or z!=7],16,15)
+    img=Image.new('RGB',(32,32),'#132031')
+    p=ImageDraw.Draw(img)
+    for x in range(0,32,3):p.line((x,0,x,31),'#123039')
+    p.rectangle((0,0,31,31),outline='#507475',width=2)
+    for s in (-1,1):
+        p.line([(16,28),(16+s*11,16),(16+s*6,7),(16+s*5,14),(16,19)],'#60b9a2',2)
+        p.line([(16,23),(16+s*6,16)],'#a5ffc4',2)
+    p.polygon([(16,3),(18,10),(16,15),(14,10)],'#deffdd')
+    save('fen_tile',img);add('fen_tile','Печать тихой воды','Stillwater seal',light=10)
+    add('fen_light','Свет болот','Fen lantern',[band(0,2,16,0),band(2,2,11,8),band(4,8,7,9),band(12,2,11,8),band(14,2,7,0)]+
+        [C(x,1,z,x+2,15,z+2,7) for x in (2,12) for z in (2,12)],16,15)

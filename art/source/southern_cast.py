@@ -127,3 +127,5 @@ def register(labels):
     bp=write('smelter','orc',('Плавильщик Удуна','Udun smelter'),c.coat,c.trim,bones,tex,labels)
     dump(BP/'entities/smelter.json',bp)
     labels['me3a.smelter']=['В бочке у задней стены литейной лежит запасное забрало. Не сходи с камня у разлива!','A spare visor is in the barrel against the back wall of the foundry. Stay on stone near the spill!']
+    from shadow_cast import register as eastern
+    eastern(labels)
