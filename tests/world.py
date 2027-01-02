@@ -115,9 +115,9 @@ def verify(vox,names,actors,stairs):
     # Conservative walk test. Doors may open, rugs pass, furniture is always solid.
     clear=np.array([s.endswith(('_carpet','_door',':runner',':air',':short_grass',':poppy',':dandelion',':cornflower',
             ':allium',':azure_bluet','_daisy','_tulip',':standing_sign')) for s in names])
-    support=np.array([s.split(':')[1] in 'moss_block polished_andesite blackstone grass_block polished_deepslate khazad stone_brick_stairs birch_stairs deepslate_bricks sea_lantern stripped_oak_log cherry_planks dark_oak_planks quartz_block quartz_pillar polished_diorite calcite prismarine_bricks dark_prismarine star_tile cracked_stone_bricks stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
+    support=np.array([s.split(':')[1] in 'moss_block obsidian basalt red_nether_brick polished_andesite blackstone grass_block polished_deepslate khazad stone_brick_stairs birch_stairs deepslate_bricks sea_lantern stripped_oak_log cherry_planks dark_oak_planks quartz_block quartz_pillar polished_diorite calcite prismarine_bricks dark_prismarine star_tile cracked_stone_bricks stone_bricks andesite cobblestone mossy_cobblestone mossy_stone_bricks gravel coarse_dirt grass_path dirt spruce_planks oak_planks mangrove_planks birch_planks oak_log'.split() for s in names])
     LOW=32
-    layer=vox[:,:,LOW+63:185]
+    layer=vox[:,:,LOW+63:191]
     walk=support[layer[:,:,:-2]]&clear[layer[:,:,1:-1]]&clear[layer[:,:,2:]]
     valid=walk.any(axis=2)
     # A bridge deck and a river bank can supply two valid heights at the

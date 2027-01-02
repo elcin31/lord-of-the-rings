@@ -16,7 +16,7 @@ for k,line in atlas['paths'].items():
             for u in range(x-1,x+2):
                 ride.add((u,y,z));samples.setdefault((u,y,z),'')
             label='Fangorn' if 608<=z<872 else 'seam' if z<280 else 'riding'
-        else:label="Gondor road" if x>=1664 else "branch"
+        else:label="Mordor road" if x>=2288 and k!="osgiliath" else "Gondor road" if x>=1664 else "branch"
         samples[x,y,z]=label
 for b in json.load(open('docs/BUILDING_REGISTER.json'))[41:]:
     for r in b['rooms']:samples[tuple(r['target'])]=b['region']
@@ -99,7 +99,15 @@ max-threads=2
                         command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 me3a:swan_crown')
                         command('testfor @e[type=armor_stand,hasitem={item=me3a:swan_crown,location=slot.armor.head}]')
                         command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 air')
+                        command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 me3a:slag_mask')
+                        command('testfor @e[type=armor_stand,hasitem={item=me3a:slag_mask,location=slot.armor.head}]')
+                        command('replaceitem entity @e[name=RidingTest] slot.armor.head 0 air')
                         command('kill @e[name=RidingTest]')
+                        command('tickingarea remove_all');time.sleep(2)
+                        for i,(x,z) in enumerate([(2377,940),(2510,1020)]):
+                            command(f'tickingarea add circle {x} 70 {z} 3 dark{i}')
+                        time.sleep(6)
+                        command('testfor @e')
                         command('tickingarea remove_all');time.sleep(2)
                     else:
                         if step=='reload':
@@ -119,7 +127,7 @@ max-threads=2
             report=[row for row in s.splitlines() if 'DTEST NEED' not in row and 'DTEST DONE' not in row and any(k in row for k in ('Version: ','DTEST','Quit correctly','ERROR]','Replaced slot','Successfully found',' INFO] Found '))]
             print(*report,sep='\n',flush=True)
             assert 'ERROR]' not in s and 'Quit correctly' in s
-            if step=='prime':assert s.count('Successfully found')==2 and s.count('Found RidingTest')==2 and s.count('of RidingTest with 1 * Air')==2
+            if step=='prime':assert s.count('Successfully found')==2 and s.count('Found RidingTest')==3 and s.count('of RidingTest with 1 * Air')==3
             else:assert 'DTEST OK' in s
-            if step=='reload':assert 'barrel=me3a:horse_crest' in s and 'tower=me3a:swan_crown' in s and s.count('EAST direction=')==2
+            if step=='reload':assert 'barrel=me3a:horse_crest' in s and 'tower=me3a:swan_crown' in s and s.count('EAST direction=')==2 and 'visor=me3a:slag_mask' in s and s.count('PASS direction=')==2
             Path(f'docs/checks/south-{version}-{step}.txt').write_text('\n'.join(report)+'\n')

@@ -15,11 +15,11 @@ async function survey(){
   if(cold){
     await load("origin",-8,-8,8,8);
     const stand=d.spawnEntity("minecraft:armor_stand",{x:.5,y:65,z:6.5});
-    for(const i of [20,28,34,33,37,38,39,40,41,42,43,44,45,46]){
+    for(const i of [20,28,34,33,37,38,39,40,41,42,43,44,45,46,...stops.map((_,i)=>i).slice(47)]){
       const [x,y,z]=stops[i], loaded=d.isChunkLoaded({x,y,z});
       const ok=await travel(stand,i), v=stand.location, yaw=stand.getRotation().y;
       report("LAND index="+i+" initial="+loaded+" ok="+ok+" xyz="+[v.x,v.y,v.z]+" yaw="+yaw);
-      if(loaded || !ok || Math.hypot(v.x-x-.5,v.y-y,v.z-z-.5)>.05 || Math.abs(([34,43].includes(i)?Math.abs(yaw):yaw)-([20,44,45].includes(i)?-90:[34,43].includes(i)?180:0))>.01)
+      if(loaded || !ok || Math.hypot(v.x-x-.5,v.y-y,v.z-z-.5)>.05 || Math.abs(([34,43,49].includes(i)?Math.abs(yaw):yaw)-([20,44,45].includes(i)?-90:[34,43,49].includes(i)?180:0))>.01)
         throw Error('cold landing');
       await pause(2);
     }
@@ -56,6 +56,22 @@ async function survey(){
           }
           report("EAST direction="+sign+" checked="+steps);
           if(steps!==29)errors.push(["east",steps]);
+        }
+        stand.remove();
+      }
+      if(x===2480 && z===944){
+        report("visor="+d.getBlock({x:2531,y:67,z:1007}).getComponent("minecraft:inventory").container.getItem(0)?.typeId);
+      }
+      if(x===2384 && z===1424){
+        const stand=d.spawnEntity("minecraft:armor_stand",{x:2400.5,y:67,z:1510.5});
+        for (const sign of [1,-1]){
+          let steps=0;
+          for(let j=0;j<21;j++){
+            const u=sign>0?2388+j:2408-j;
+            if(stand.tryTeleport({x:u+.5,y:67,z:1510.5},{checkForBlocks:true}) && Math.abs(stand.location.x-u-.5)<.05)steps++;
+          }
+          report("PASS direction="+sign+" checked="+steps);
+          if(steps!==21)errors.push(["pass",steps]);
         }
         stand.remove();
       }

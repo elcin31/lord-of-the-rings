@@ -21,7 +21,7 @@ export async function travel(entity,selection) {
     const floor=d.getBlock({x,y:y-1,z});
     if (!floor || floor.isAir || floor.isLiquid ||
         ![0,1].every(dy=>d.getBlock({x,y:y+dy,z})?.isAir)) return false;
-    const yaw=[1,2,7,9,11,21,34,36,43].includes(selection)?180:[12,13,14,15,16,17,20,24,44,45].includes(selection)?-90:0;
+    const yaw=[1,2,7,9,11,21,34,36,43,49].includes(selection)?180:[12,13,14,15,16,17,20,24,44,45].includes(selection)?-90:0;
     return entity.tryTeleport(point,{dimension:d,checkForBlocks:true,keepVelocity:false,rotation:{x:0,y:yaw}});
   } finally {
     if (held) system.runTimeout(()=>{

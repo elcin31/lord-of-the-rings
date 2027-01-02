@@ -70,6 +70,14 @@ def check(atlas,buildings,at,stairs,valid,xc,zc,trace,target,backtrack,err,reach
     leg('white tower',[2020,97,1523],[2020,117,1530],(2009,1522,2036,1547))
     leg('crossing',[2200,67,1510],[2300,67,1510],(2199,1507,2301,1513))
     leg('river road',[2020,67,1370],[2362,67,1512],(2019,1364,2365,1514))
+    leg('Ithilien north',[2362,67,1512],[2330,71,884],(2306,881,2412,1514))
+    leg('the gate',[2330,71,884],[2400,67,1030],(2329,882,2403,1031))
+    leg('Udun',[2400,67,1030],[2530,67,1012],(2398,1010,2534,1033))
+    for x in (2377,2415):
+        leg('watch '+str(x),[x,71,928],[x,91,940],(x-6,927,x+15,948))
+    for pos,k in [((2531,67,1007),'barrel'),((2530,68,1005),'hearth'),((2400,87,935),'tongs'),
+                  ((2495,67,1008),'bed'),((2513,67,1043),'barrel')]:
+        assert at(*pos).endswith(':'+k),(pos,at(*pos))
     for pos,k in [((2000,77,1454),'barrel'),((2020,97,1543),'velvet'),((2020,107,1543),'starwheel'),
         ((2005,101,1510),'quartz_pillar'),((2240,63,1510),'water'),((2020,106,1479),'silver_bough')]:
         assert at(*pos).endswith(':'+k),(pos,at(*pos))
