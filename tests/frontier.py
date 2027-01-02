@@ -108,6 +108,7 @@ max-threads=2
                                 if any(t in log.read_text() for t in ('DTEST FAIL','ERROR]')):break
                                 x,z,X,Z=banddata['extent']
                                 command(f'tickingarea add {x} 60 {z} {X} 110 {Z} band{k}')
+                                command(f'scriptevent me3a:band_ready band{k}')
                                 waitfor('DTEST DONE '+str(k)+'\n','DTEST FAIL','ERROR]')
                                 command(f'tickingarea remove band{k}')
                         waitfor('DTEST OK','DTEST FAIL','ERROR]',limit=45)

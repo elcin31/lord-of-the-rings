@@ -4,6 +4,10 @@ import {travel} from "./travel.js";
 import {stops,residents} from "./route.js";
 import {cold,batches} from "./survey.js";
 const pause=n=>new Promise(resolve=>system.runTimeout(resolve,n));
+const confirmed=new Set();
+system.afterEvents.scriptEventReceive.subscribe(e=>{
+  if(e.id==="me3a:band_ready")confirmed.add(e.message.trim());
+});
 async function survey(){
   const d=world.getDimension('overworld'), tm=world.tickingAreaManager;
   const load=(name,x,z,X,Z)=>tm.createTickingArea(name,{dimension:d,from:{x,y:30,z},to:{x:X,y:121,z:Z}});
@@ -31,9 +35,16 @@ async function survey(){
       const [x,z,X,Z]=b.extent;
       const name="band"+k;
       report("NEED "+k);
-      while(!b.samples.every(([x,y,z])=>d.isChunkLoaded({x,y,z})) ||
-        !b.actors.every(i=>{const [x,y,z]=residents[i].pos;return d.isChunkLoaded({x,y,z});}))await pause(2);
-      await pause(9);
+      // Adjacent bands overlap. Old chunks can still be loaded before the harness
+      // adds this band. Wait for the command and require two stable block reads.
+      while(!confirmed.has(name))await pause(1);
+      const ready=([x,y,z])=>d.isChunkLoaded({x,y,z}) && [-1,0,1].every(dy=>d.getBlock({x,y:y+dy,z})!==undefined);
+      let stable=0;
+      for(let j=0;j<90 && stable<2;j++){
+        await pause(5);
+        stable=b.samples.every(ready) && b.sites.every(i=>ready(stops[i])) && b.actors.every(i=>ready(residents[i].pos)) ? stable+1:0;
+      }
+      if(stable!==2)throw Error("unloaded "+name+" "+JSON.stringify(b.samples.find(p=>!ready(p))));
       if (x===1616 && z===944) {
         const stand=d.spawnEntity("minecraft:armor_stand",{x:1664.5,y:65,z:996.5});
         for (const sign of [1,-1]){
